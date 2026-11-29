@@ -138,7 +138,7 @@ jobs:
           override: true
       - name: Download grcov
         run: |
-          curl -sL https://github.com/mozilla/grcov/releases/download/v0.8.18/grcov-x86_64-unknown-linux-gnu.tar.bz2 | tar jxf -
+          curl -sL https://github.com/mozilla/grcov/releases/download/v0.10.9/grcov-x86_64-unknown-linux-gnu.tar.bz2 | tar jxf -
           chmod +x ./grcov
       - name: Generate the coverage data
         run: |
@@ -154,7 +154,7 @@ jobs:
           LLVM_PROFILE_FILE: coverage/coverage-%p-%m.profraw
       - name: Generate the coverage reports
         run: |
-          ./grcov . -s . --binary-path ./target/debug/deps \
+          ./grcov . -s . --binary-path ./target/debug \
             -t lcov -o coverage.lcov --branch \
             --keep-only "src/*" \
             --keep-only "tests/*" \
@@ -162,7 +162,7 @@ jobs:
             --excl-line GRCOV_EXCL_LINE \
             --excl-start GRCOV_EXCL_START \
             --excl-stop GRCOV_EXCL_STOP
-          ./grcov . -s . --binary-path ./target/debug/deps \
+          ./grcov . -s . --binary-path ./target/debug \
             -t html --branch \
             --keep-only "src/*" \
             --keep-only "tests/*" \
