@@ -3,7 +3,7 @@
     <head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Grcov report - 609_quadratic_escaped_string_parsing.rs </title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"></head>
+        <link rel="stylesheet" href="../bulma.min.css"></head>
     <body>
         <div class="container">
     <nav class="breadcrumb is-right" aria-label="breadcrumbs">
@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-success">
-                <abbr title="34 / 36">94.44 %</abbr></p>
+                <abbr title="33 / 34">97.06 %</abbr></p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
         <div>
             <p class="heading">Functions</p>
             <p class="title has-text-success">
-                <abbr title="16 / 16">100 %</abbr></p>
+                <abbr title="16 / 16">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
         <div>
             <p class="heading">Branches</p>
             <p class="title has-text-success">
-                <abbr title="0 / 0">100 %</abbr></p>
+                <abbr title="0 / 0">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -53,7 +53,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! Regression test: parsing strings with many escapes must stay linear.</pre>
+                <pre class="has-background-white py-0 px-2">//! Regression test: parsing strings with many escapes must stay linear.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -69,7 +69,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;!</pre>
+                <pre class="has-background-white py-0 px-2">//!</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -85,7 +85,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! `Parser::escaped_byte_buf` used to call `find(&#x27;&quot;&#x27;)` once per escape. That call</pre>
+                <pre class="has-background-white py-0 px-2">//! `Parser::escaped_byte_buf` used to call `find(&#39;&quot;&#39;)` once per escape. That call</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -101,7 +101,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! scans to the closing quote, while the cursor only advances past one escape per</pre>
+                <pre class="has-background-white py-0 px-2">//! scans to the closing quote, while the cursor only advances past one escape per</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -117,7 +117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! iteration, so a string with N escapes rescanned the tail N times — quadratic.</pre>
+                <pre class="has-background-white py-0 px-2">//! iteration, so a string with N escapes rescanned the tail N times — quadratic.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -133,7 +133,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;!</pre>
+                <pre class="has-background-white py-0 px-2">//!</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -149,7 +149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! The assertion is on *scaling*, not on absolute time, so it stays meaningful on</pre>
+                <pre class="has-background-white py-0 px-2">//! The assertion is on *scaling*, not on absolute time, so it stays meaningful on</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -165,7 +165,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! slow&#x2F;noisy CI machines: doubling the input should roughly double the work</pre>
+                <pre class="has-background-white py-0 px-2">//! slow/noisy CI machines: doubling the input should roughly double the work</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -181,7 +181,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! (ratio ~2). Before the fix the ratio is ~4. The threshold sits far from both.</pre>
+                <pre class="has-background-white py-0 px-2">//! (ratio ~2). Before the fix the ratio is ~4. The threshold sits far from both.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -272,8 +272,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="620000">
-                620000
+                role="cell" aria-label="12">
+                12
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -303,13 +303,13 @@
                 <a href="#17">17</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="620000">
-                620000
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -437,7 +437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; No `black_box` (it needs Rust 1.66, MSRV is 1.64): the unwrapped</pre>
+                <pre class="has-background-white py-0 px-2">    // No `black_box` (it needs Rust 1.66, MSRV is 1.64): the unwrapped</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -453,7 +453,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; cross-crate `from_str` allocates, so the parse isn&#x27;t optimized away.</pre>
+                <pre class="has-background-white py-0 px-2">    // cross-crate `from_str` allocates, so the parse isn&#39;t optimized away.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -613,7 +613,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Warm up so allocator&#x2F;caches don&#x27;t skew the first sample.</pre>
+                <pre class="has-background-white py-0 px-2">    // Warm up so allocator/caches don&#39;t skew the first sample.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -629,7 +629,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    parse_millis(N &#x2F; 10);</pre>
+                <pre class="has-background-success-light py-0 px-2">    parse_millis(N / 10);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -709,7 +709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Guard against a uselessly small denominator on a very fast machine.</pre>
+                <pre class="has-background-white py-0 px-2">    // Guard against a uselessly small denominator on a very fast machine.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -789,7 +789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let ratio = double &#x2F; base;</pre>
+                <pre class="has-background-success-light py-0 px-2">    let ratio = double / base;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -895,13 +895,13 @@
                 <a href="#54">54</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        N * 2,</pre>
+                <pre class="has-background-white py-0 px-2">        N * 2,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -997,7 +997,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; The escaped path is shared with byte strings, and it is the only path that</pre>
+                <pre class="has-background-white py-0 px-2">/// The escaped path is shared with byte strings, and it is the only path that</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1013,7 +1013,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; allocates — keep a plain correctness check next to the scaling one.</pre>
+                <pre class="has-background-white py-0 px-2">/// allocates — keep a plain correctness check next to the scaling one.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1141,7 +1141,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; escape immediately before the closing quote, and an empty tail after it</pre>
+                <pre class="has-background-white py-0 px-2">    // escape immediately before the closing quote, and an empty tail after it</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1173,7 +1173,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; no escapes at all still takes the borrowed fast path</pre>
+                <pre class="has-background-white py-0 px-2">    // no escapes at all still takes the borrowed fast path</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1210,9 +1210,11 @@
         </div></div>
 </div>
         <footer class="footer">
-            <div class="content has-text-centered">
-                <p class="heading">Date: 2026-11-08 10:50</p>
-            </div>
+            
+                <div class="content has-text-centered">
+                    <p class="heading">Date: 2026-11-29 05:39</p>
+                </div>
+            
         </footer>
     </body>
 </html>

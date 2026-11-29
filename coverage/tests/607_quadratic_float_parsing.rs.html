@@ -3,7 +3,7 @@
     <head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Grcov report - 607_quadratic_float_parsing.rs </title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"></head>
+        <link rel="stylesheet" href="../bulma.min.css"></head>
     <body>
         <div class="container">
     <nav class="breadcrumb is-right" aria-label="breadcrumbs">
@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-success">
-                <abbr title="27 / 29">93.1 %</abbr></p>
+                <abbr title="27 / 28">96.43 %</abbr></p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
         <div>
             <p class="heading">Functions</p>
             <p class="title has-text-success">
-                <abbr title="12 / 12">100 %</abbr></p>
+                <abbr title="12 / 12">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
         <div>
             <p class="heading">Branches</p>
             <p class="title has-text-success">
-                <abbr title="0 / 0">100 %</abbr></p>
+                <abbr title="0 / 0">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -53,7 +53,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! Regression test: parsing number-heavy documents must stay linear.</pre>
+                <pre class="has-background-white py-0 px-2">//! Regression test: parsing number-heavy documents must stay linear.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -69,7 +69,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;!</pre>
+                <pre class="has-background-white py-0 px-2">//!</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -85,7 +85,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! `Parser::next_bytes_is_float` used to call `find(&quot;..&quot;)` on the whole remaining</pre>
+                <pre class="has-background-white py-0 px-2">//! `Parser::next_bytes_is_float` used to call `find(&quot;..&quot;)` on the whole remaining</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -101,7 +101,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! input while clamping the result to the current float-char run, which made every</pre>
+                <pre class="has-background-white py-0 px-2">//! input while clamping the result to the current float-char run, which made every</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -117,7 +117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! number scan to EOF on documents containing no `..` at all — quadratic overall.</pre>
+                <pre class="has-background-white py-0 px-2">//! number scan to EOF on documents containing no `..` at all — quadratic overall.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -133,7 +133,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;!</pre>
+                <pre class="has-background-white py-0 px-2">//!</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -149,7 +149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! The assertion is on *scaling*, not on absolute time, so it stays meaningful on</pre>
+                <pre class="has-background-white py-0 px-2">//! The assertion is on *scaling*, not on absolute time, so it stays meaningful on</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -165,7 +165,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! slow&#x2F;noisy CI machines: doubling the input should roughly double the work</pre>
+                <pre class="has-background-white py-0 px-2">//! slow/noisy CI machines: doubling the input should roughly double the work</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -181,7 +181,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! (ratio ~2). Before the fix the ratio is ~4. The threshold sits far from both.</pre>
+                <pre class="has-background-white py-0 px-2">//! (ratio ~2). Before the fix the ratio is ~4. The threshold sits far from both.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -272,8 +272,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="124000">
-                124000
+                role="cell" aria-label="12">
+                12
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -309,7 +309,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            s.push(&#x27;,&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">            s.push(&#39;,&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -320,8 +320,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="123988">
-                123988
+                role="cell" aria-label="12">
+                12
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -373,7 +373,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    s.push(&#x27;]&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">    s.push(&#39;]&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -485,7 +485,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; No `black_box` (it needs Rust 1.66, MSRV is 1.64): the unwrapped</pre>
+                <pre class="has-background-white py-0 px-2">    // No `black_box` (it needs Rust 1.66, MSRV is 1.64): the unwrapped</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -501,7 +501,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; cross-crate `from_str` allocates, so the parse isn&#x27;t optimized away.</pre>
+                <pre class="has-background-white py-0 px-2">    // cross-crate `from_str` allocates, so the parse isn&#39;t optimized away.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -661,7 +661,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Warm up so allocator&#x2F;caches don&#x27;t skew the first sample.</pre>
+                <pre class="has-background-white py-0 px-2">    // Warm up so allocator/caches don&#39;t skew the first sample.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -677,7 +677,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    parse_millis(N &#x2F; 10);</pre>
+                <pre class="has-background-success-light py-0 px-2">    parse_millis(N / 10);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -757,7 +757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Guard against a uselessly small denominator on a very fast machine.</pre>
+                <pre class="has-background-white py-0 px-2">    // Guard against a uselessly small denominator on a very fast machine.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -837,7 +837,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let ratio = double &#x2F; base;</pre>
+                <pre class="has-background-success-light py-0 px-2">    let ratio = double / base;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -943,13 +943,13 @@
                 <a href="#57">57</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        N * 2,</pre>
+                <pre class="has-background-white py-0 px-2">        N * 2,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1018,9 +1018,11 @@
         </div></div>
 </div>
         <footer class="footer">
-            <div class="content has-text-centered">
-                <p class="heading">Date: 2026-11-08 10:50</p>
-            </div>
+            
+                <div class="content has-text-centered">
+                    <p class="heading">Date: 2026-11-29 05:39</p>
+                </div>
+            
         </footer>
     </body>
 </html>

@@ -3,7 +3,7 @@
     <head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Grcov report - parse.rs </title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"></head>
+        <link rel="stylesheet" href="../bulma.min.css"></head>
     <body>
         <div class="container">
     <nav class="breadcrumb is-right" aria-label="breadcrumbs">
@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-success">
-                <abbr title="1232 / 1247">98.8 %</abbr></p>
+                <abbr title="1218 / 1232">98.86 %</abbr></p>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
         <div>
             <p class="heading">Branches</p>
             <p class="title has-text-success">
-                <abbr title="0 / 0">100 %</abbr></p>
+                <abbr title="0 / 0">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -389,7 +389,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    c.is_ascii_hexdigit() || c == &#x27;_&#x27;</pre>
+                <pre class="has-background-success-light py-0 px-2">    c.is_ascii_hexdigit() || c == &#39;_&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -453,7 +453,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    c.is_ascii_digit() || matches!(c, &#x27;e&#x27; | &#x27;E&#x27; | &#x27;.&#x27; | &#x27;+&#x27; | &#x27;-&#x27; | &#x27;_&#x27;)</pre>
+                <pre class="has-background-success-light py-0 px-2">    c.is_ascii_digit() || matches!(c, &#39;e&#39; | &#39;E&#39; | &#39;.&#39; | &#39;+&#39; | &#39;-&#39; | &#39;_&#39;)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -517,7 +517,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    c == &#x27;_&#x27; || is_xid_start(c)</pre>
+                <pre class="has-background-success-light py-0 px-2">    c == &#39;_&#39; || is_xid_start(c)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -581,7 +581,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    matches!(c, &#x27;.&#x27; | &#x27;+&#x27; | &#x27;-&#x27;) | is_xid_continue(c)</pre>
+                <pre class="has-background-success-light py-0 px-2">    matches!(c, &#39;.&#39; | &#39;+&#39; | &#39;-&#39;) | is_xid_continue(c)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -640,8 +640,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="149556543">
-                149556543
+                role="cell" aria-label="152294208">
+                152294208
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -677,7 +677,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x27; &#x27; | &#x27;\t&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">        &#39; &#39; | &#39;\t&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -693,7 +693,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\n&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\n&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -709,7 +709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\r&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\r&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -725,7 +725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\x0B&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\x0B&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -741,7 +741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\x0C&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\x0C&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -757,7 +757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\u{85}&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\u{85}&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -773,7 +773,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\u{200E}&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\u{200E}&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -789,7 +789,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\u{200F}&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\u{200F}&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -805,7 +805,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\u{2028}&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\u{2028}&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -821,7 +821,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            | &#x27;\u{2029}&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">            | &#39;\u{2029}&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -901,7 +901,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    matches!(c, &#x27; &#x27; | &#x27;\t&#x27; | &#x27;\n&#x27; | &#x27;\r&#x27;)</pre>
+                <pre class="has-background-success-light py-0 px-2">    matches!(c, &#39; &#39; | &#39;\t&#39; | &#39;\n&#39; | &#39;\r&#39;)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1093,7 +1093,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">pub struct Parser&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">pub struct Parser&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1109,7 +1109,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Bits set according to the [`Extensions`] enum.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Bits set according to the [`Extensions`] enum.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1141,7 +1141,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Set if the document starts with global attributes, like</pre>
+                <pre class="has-background-white py-0 px-2">    /// Set if the document starts with global attributes, like</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1157,7 +1157,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; `#![type = &quot;..&quot;]`, that do not affect parsing.</pre>
+                <pre class="has-background-white py-0 px-2">    /// `#![type = &quot;..&quot;]`, that do not affect parsing.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1189,7 +1189,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    src: &amp;&#x27;a str,</pre>
+                <pre class="has-background-white py-0 px-2">    src: &amp;&#39;a str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1269,7 +1269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] &#x2F;&#x2F; GRCOV_EXCL_LINE</pre>
+                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] // GRCOV_EXCL_LINE</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1701,7 +1701,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; constructor and parsing utilities</pre>
+                <pre class="has-background-white py-0 px-2">/// constructor and parsing utilities</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1717,7 +1717,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a&gt; Parser&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a&gt; Parser&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1733,7 +1733,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn new(src: &amp;&#x27;a str) -&gt; SpannedResult&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn new(src: &amp;&#39;a str) -&gt; SpannedResult&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2037,7 +2037,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Loop over all document attributes</pre>
+                <pre class="has-background-white py-0 px-2">        // Loop over all document attributes</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2095,13 +2095,13 @@
                 <a href="#129">129</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="46658">
-                46658
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                ParsedAttribute::Extensions(extensions) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                ParsedAttribute::Extensions(extensions) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2127,13 +2127,13 @@
                 <a href="#131">131</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="46658">
-                46658
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                }</pre>
+                <pre class="has-background-white py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2143,13 +2143,13 @@
                 <a href="#132">132</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1896">
-                1896
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                ParsedAttribute::Ignored =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                ParsedAttribute::Ignored =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2175,13 +2175,13 @@
                 <a href="#134">134</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1896">
-                1896
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                }</pre>
+                <pre class="has-background-white py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2565,7 +2565,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        matches!(c, &#x27;0&#x27;..=&#x27;9&#x27; | &#x27;+&#x27; | &#x27;-&#x27; | &#x27;.&#x27; | &#x27;b&#x27;) &amp;&amp; (c != &#x27;b&#x27; || self.src().starts_with(&quot;b&#x27;&quot;))</pre>
+                <pre class="has-background-success-light py-0 px-2">        matches!(c, &#39;0&#39;..=&#39;9&#39; | &#39;+&#39; | &#39;-&#39; | &#39;.&#39; | &#39;b&#39;) &amp;&amp; (c != &#39;b&#39; || self.src().starts_with(&quot;b&#39;&quot;))</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3109,7 +3109,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn src(&amp;self) -&gt; &amp;&#x27;a str {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn src(&amp;self) -&gt; &amp;&#39;a str {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3173,7 +3173,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn pre_ws_src(&amp;self) -&gt; &amp;&#x27;a str {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn pre_ws_src(&amp;self) -&gt; &amp;&#39;a str {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3237,7 +3237,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Whether no source has been consumed before the last whitespace,</pre>
+                <pre class="has-background-white py-0 px-2">    /// Whether no source has been consumed before the last whitespace,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3253,7 +3253,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; i.e. whether we are at the start of the top-level value.</pre>
+                <pre class="has-background-white py-0 px-2">    /// i.e. whether we are at the start of the top-level value.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3653,7 +3653,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Consumes a unit `()`, which may contain whitespace and comments</pre>
+                <pre class="has-background-white py-0 px-2">    /// Consumes a unit `()`, which may contain whitespace and comments</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3669,7 +3669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; between the parentheses. Does not change state if it fails.</pre>
+                <pre class="has-background-white py-0 px-2">    /// between the parentheses. Does not change state if it fails.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3749,7 +3749,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3797,7 +3797,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3813,7 +3813,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Errors for the unit should span all of it, like for `()`</pre>
+                <pre class="has-background-white py-0 px-2">                // Errors for the unit should span all of it, like for `()`</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4581,7 +4581,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; actual parsing of ron tokens</pre>
+                <pre class="has-background-white py-0 px-2">/// actual parsing of ron tokens</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4597,7 +4597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a&gt; Parser&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a&gt; Parser&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4736,8 +4736,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="645018">
-                645018
+                role="cell" aria-label="276263">
+                276263
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -4757,7 +4757,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if c == &#x27;_&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if c == &#39;_&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5301,7 +5301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.check_char(&#x27;_&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.check_char(&#39;_&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5589,7 +5589,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x27;+&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;+&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5653,7 +5653,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x27;-&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;-&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5717,7 +5717,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;b&#x27; if self.consume_str(&quot;b&#x27;&quot;) =&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;b&#39; if self.consume_str(&quot;b&#39;&quot;) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5733,7 +5733,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Parse a byte literal</pre>
+                <pre class="has-background-white py-0 px-2">                // Parse a byte literal</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5765,7 +5765,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    &#x27;\\&#x27; =&gt; match self.parse_escape(EscapeEncoding::Binary, true)? {</pre>
+                <pre class="has-background-success-light py-0 px-2">                    &#39;\\&#39; =&gt; match self.parse_escape(EscapeEncoding::Binary, true)? {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5781,7 +5781,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                        &#x2F;&#x2F; we know that this byte is an ASCII character</pre>
+                <pre class="has-background-white py-0 px-2">                        // we know that this byte is an ASCII character</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5909,7 +5909,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; an apostrophe must be escaped, so `b&#x27;&#x27;` and `b&#x27;&#x27;&#x27;` are not byte literals</pre>
+                <pre class="has-background-white py-0 px-2">                    // an apostrophe must be escaped, so `b&#39;&#39;` and `b&#39;&#39;&#39;` are not byte literals</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5925,7 +5925,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    &#x27;\&#x27;&#x27; =&gt; return Err(Error::ExpectedByteLiteral),</pre>
+                <pre class="has-background-success-light py-0 px-2">                    &#39;\&#39;&#39; =&gt; return Err(Error::ExpectedByteLiteral),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6005,7 +6005,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                if !self.consume_char(&#x27;\&#x27;&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                if !self.consume_char(&#39;\&#39;&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6341,7 +6341,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.src()[num_bytes..].starts_with([&#x27;i&#x27;, &#x27;u&#x27;]) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.src()[num_bytes..].starts_with([&#39;i&#39;, &#39;u&#39;]) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7856,8 +7856,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="11455">
-                11455
+                role="cell" aria-label="11773">
+                11773
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -7872,8 +7872,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="2041">
-                2041
+                role="cell" aria-label="11773">
+                11773
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -7887,13 +7887,13 @@
                 <a href="#491">491</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="11773">
+                11773
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    Err(Error::UnderscoreAtBeginning | Error::InvalidIntegerDigit { .. })</pre>
+                <pre class="has-background-success-light py-0 px-2">                    Err(Error::UnderscoreAtBeginning | Error::InvalidIntegerDigit { .. })</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7904,8 +7904,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="11455">
-                11455
+                role="cell" aria-label="11773">
+                11773
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -7919,13 +7919,13 @@
                 <a href="#493">493</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="11455">
-                11455
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    &#x2F;&#x2F; Advance past the number suffix</pre>
+                <pre class="has-background-white py-0 px-2">                    // Advance past the number suffix</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7952,8 +7952,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="11455">
-                11455
+                role="cell" aria-label="318">
+                318
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -8165,7 +8165,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Check whether [`Parser::any_number`] has a number literal to parse at</pre>
+                <pre class="has-background-white py-0 px-2">    /// Check whether [`Parser::any_number`] has a number literal to parse at</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8181,7 +8181,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; the cursor. The `inf` and `NaN` literals start with a letter, so they</pre>
+                <pre class="has-background-white py-0 px-2">    /// the cursor. The `inf` and `NaN` literals start with a letter, so they</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8197,7 +8197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; are not covered by [`Parser::is_number_start`].</pre>
+                <pre class="has-background-white py-0 px-2">    /// are not covered by [`Parser::is_number_start`].</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8255,13 +8255,13 @@
                 <a href="#514">514</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17360">
-                17360
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Some(c) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Some(c) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8783,13 +8783,13 @@
                 <a href="#547">547</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="352657">
-                352657
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Ok(integer) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Ok(integer) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9125,7 +9125,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Fall-back to parse an out-of-range integer as a float</pre>
+                <pre class="has-background-white py-0 px-2">        // Fall-back to parse an out-of-range integer as a float</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9205,7 +9205,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Return the more precise integer error</pre>
+                <pre class="has-background-white py-0 px-2">                // Return the more precise integer error</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9493,7 +9493,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#x27;\&#x27;&#x27;, Error::ExpectedChar)?;</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#39;\&#39;&#39;, Error::ExpectedChar)?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9557,7 +9557,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let c = if c == &#x27;\\&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        let c = if c == &#39;\\&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9589,7 +9589,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; we know that this byte is an ASCII character</pre>
+                <pre class="has-background-white py-0 px-2">                // we know that this byte is an ASCII character</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9653,7 +9653,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        } else if c == &#x27;\&#x27;&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        } else if c == &#39;\&#39;&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9669,7 +9669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; an apostrophe must be escaped, so `&#x27;&#x27;` and `&#x27;&#x27;&#x27;` are not chars</pre>
+                <pre class="has-background-white py-0 px-2">            // an apostrophe must be escaped, so `&#39;&#39;` and `&#39;&#39;&#39;` are not chars</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9765,7 +9765,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#x27;\&#x27;&#x27;, Error::ExpectedChar)?;</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#39;\&#39;&#39;, Error::ExpectedChar)?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9893,7 +9893,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#x27;,&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#39;,&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10037,7 +10037,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Only returns true if the char after `ident` cannot belong</pre>
+                <pre class="has-background-white py-0 px-2">    /// Only returns true if the char after `ident` cannot belong</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10053,7 +10053,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; to an identifier.</pre>
+                <pre class="has-background-white py-0 px-2">    /// to an identifier.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10245,7 +10245,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Check which type of struct we are currently parsing. The parsing state</pre>
+                <pre class="has-background-white py-0 px-2">    /// Check which type of struct we are currently parsing. The parsing state</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10261,7 +10261,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  is only changed in case of an error, to provide a better position.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  is only changed in case of an error, to provide a better position.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10277,7 +10277,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10293,7 +10293,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`NewtypeMode::NoParensMeanUnit`] detects (tuple) structs by a leading</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`NewtypeMode::NoParensMeanUnit`] detects (tuple) structs by a leading</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10309,7 +10309,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  opening bracket and reports a unit struct otherwise.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  opening bracket and reports a unit struct otherwise.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10325,7 +10325,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`NewtypeMode::InsideNewtype`] skips an initial check for unit structs,</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`NewtypeMode::InsideNewtype`] skips an initial check for unit structs,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10341,7 +10341,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  and means that any leading opening bracket is not considered to open</pre>
+                <pre class="has-background-white py-0 px-2">    ///  and means that any leading opening bracket is not considered to open</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10357,7 +10357,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  a (tuple) struct but to be part of the structs inner contents.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  a (tuple) struct but to be part of the structs inner contents.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10373,7 +10373,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10389,7 +10389,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`TupleMode::ImpreciseTupleOrNewtype`] only performs a cheap, O(1),</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`TupleMode::ImpreciseTupleOrNewtype`] only performs a cheap, O(1),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10405,7 +10405,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  single-identifier lookahead check to distinguish tuple structs from</pre>
+                <pre class="has-background-white py-0 px-2">    ///  single-identifier lookahead check to distinguish tuple structs from</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10421,7 +10421,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  non-tuple structs.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  non-tuple structs.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10437,7 +10437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`TupleMode::DifferentiateNewtype`] performs an expensive, O(N), look-</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`TupleMode::DifferentiateNewtype`] performs an expensive, O(N), look-</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10453,7 +10453,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  ahead over the entire next value tree, which can span the entirety of</pre>
+                <pre class="has-background-white py-0 px-2">    ///  ahead over the entire next value tree, which can span the entirety of</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10469,7 +10469,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  the remaining document in the worst case.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  the remaining document in the worst case.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10645,7 +10645,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if matches!(newtype, NewtypeMode::NoParensMeanUnit) &amp;&amp; !parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if matches!(newtype, NewtypeMode::NoParensMeanUnit) &amp;&amp; !parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10741,7 +10741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Check for `Ident()`, which could be</pre>
+                <pre class="has-background-white py-0 px-2">            // Check for `Ident()`, which could be</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10757,7 +10757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; - a zero-field struct or tuple (variant)</pre>
+                <pre class="has-background-white py-0 px-2">            // - a zero-field struct or tuple (variant)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10773,7 +10773,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; - an unwrapped newtype around a unit</pre>
+                <pre class="has-background-white py-0 px-2">            // - an unwrapped newtype around a unit</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10789,7 +10789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if matches!(newtype, NewtypeMode::NoParensMeanUnit) &amp;&amp; parser.check_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if matches!(newtype, NewtypeMode::NoParensMeanUnit) &amp;&amp; parser.check_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10917,7 +10917,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Definitely a struct with named fields</pre>
+                <pre class="has-background-white py-0 px-2">                    // Definitely a struct with named fields</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10933,7 +10933,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    Some(&#x27;:&#x27;) =&gt; return Ok(StructType::Named),</pre>
+                <pre class="has-background-success-light py-0 px-2">                    Some(&#39;:&#39;) =&gt; return Ok(StructType::Named),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10949,7 +10949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Definitely a tuple-like struct with fields</pre>
+                <pre class="has-background-white py-0 px-2">                    // Definitely a tuple-like struct with fields</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10965,7 +10965,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    Some(&#x27;,&#x27;) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                    Some(&#39;,&#39;) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11013,7 +11013,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        if parser.check_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                        if parser.check_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11029,7 +11029,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                            &#x2F;&#x2F; A one-element tuple could be a newtype</pre>
+                <pre class="has-background-white py-0 px-2">                            // A one-element tuple could be a newtype</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11077,7 +11077,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                        &#x2F;&#x2F; Definitely a tuple struct with more than one field</pre>
+                <pre class="has-background-white py-0 px-2">                        // Definitely a tuple struct with more than one field</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11125,7 +11125,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Either a newtype or a tuple struct</pre>
+                <pre class="has-background-white py-0 px-2">                    // Either a newtype or a tuple struct</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11141,7 +11141,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    Some(&#x27;)&#x27;) =&gt; return Ok(StructType::NewtypeTuple),</pre>
+                <pre class="has-background-success-light py-0 px-2">                    Some(&#39;)&#39;) =&gt; return Ok(StructType::NewtypeTuple),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11157,7 +11157,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Something else, let&#x27;s investigate further</pre>
+                <pre class="has-background-white py-0 px-2">                    // Something else, let&#39;s investigate further</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11349,7 +11349,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Skip ahead to see if the value is followed by another value</pre>
+                <pre class="has-background-white py-0 px-2">            // Skip ahead to see if the value is followed by another value</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11381,7 +11381,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Skip spurious braces in comments, strings, and characters</pre>
+                <pre class="has-background-white py-0 px-2">                // Skip spurious braces in comments, strings, and characters</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11456,8 +11456,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="58137755">
-                58137755
+                role="cell" aria-label="1860">
+                1860
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -11525,7 +11525,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; not a string, so backtrack</pre>
+                <pre class="has-background-white py-0 px-2">                    // not a string, so backtrack</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11557,7 +11557,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; prevent quadratic complexity backtracking for malformed string,</pre>
+                <pre class="has-background-white py-0 px-2">                    // prevent quadratic complexity backtracking for malformed string,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11573,7 +11573,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; e.g. with an invalid escape or without a terminating quote</pre>
+                <pre class="has-background-white py-0 px-2">                    // e.g. with an invalid escape or without a terminating quote</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11637,7 +11637,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; we have already checked for strings, which subsume base64 byte strings</pre>
+                <pre class="has-background-white py-0 px-2">                // we have already checked for strings, which subsume base64 byte strings</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11685,7 +11685,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; not a byte string, so backtrack</pre>
+                <pre class="has-background-white py-0 px-2">                    // not a byte string, so backtrack</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11717,7 +11717,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; prevent quadratic complexity backtracking for malformed byte string,</pre>
+                <pre class="has-background-white py-0 px-2">                    // prevent quadratic complexity backtracking for malformed byte string,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11733,7 +11733,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; e.g. with an invalid escape or without a terminating quote</pre>
+                <pre class="has-background-white py-0 px-2">                    // e.g. with an invalid escape or without a terminating quote</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11797,7 +11797,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Skip whitespace and comments directly after a skipped literal,</pre>
+                <pre class="has-background-white py-0 px-2">                // Skip whitespace and comments directly after a skipped literal,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11813,7 +11813,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; otherwise e.g. the `&#x2F;*,*&#x2F;` in `(&quot;a&quot;&#x2F;*,*&#x2F;)` would be read as a comma</pre>
+                <pre class="has-background-white py-0 px-2">                // otherwise e.g. the `/*,*/` in `(&quot;a&quot;/*,*/)` would be read as a comma</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11861,7 +11861,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                if matches!(c, &#x27;(&#x27; | &#x27;[&#x27; | &#x27;{&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                if matches!(c, &#39;(&#39; | &#39;[&#39; | &#39;{&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11893,7 +11893,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                } else if matches!(c, &#x27;)&#x27; | &#x27;]&#x27; | &#x27;}&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                } else if matches!(c, &#39;)&#39; | &#39;]&#39; | &#39;}&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11920,12 +11920,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="19422135">
-                19422135
+                role="cell" aria-label="19334700">
+                19334700
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                } else if c == &#x27;,&#x27; &amp;&amp; braces == 1 {</pre>
+                <pre class="has-background-success-light py-0 px-2">                } else if c == &#39;,&#39; &amp;&amp; braces == 1 {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11957,7 +11957,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    more_than_one = !parser.check_char(&#x27;)&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">                    more_than_one = !parser.check_char(&#39;)&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12149,7 +12149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Create a temporary working copy</pre>
+                <pre class="has-background-white py-0 px-2">        // Create a temporary working copy</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12239,13 +12239,13 @@
                 <a href="#763">763</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="167229">
-                167229
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x2F;&#x2F; Revert the parser to before the struct type check</pre>
+                <pre class="has-background-white py-0 px-2">            // Revert the parser to before the struct type check</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12272,8 +12272,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="167229">
-                167229
+                role="cell" aria-label="2495">
+                2495
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -12357,7 +12357,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Only returns true if the char after `ident` cannot belong</pre>
+                <pre class="has-background-white py-0 px-2">    /// Only returns true if the char after `ident` cannot belong</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12373,7 +12373,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; to an identifier.</pre>
+                <pre class="has-background-white py-0 px-2">    /// to an identifier.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12549,7 +12549,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn consume_struct_name(&amp;mut self, ident: &amp;&#x27;static str) -&gt; Result&lt;bool&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn consume_struct_name(&amp;mut self, ident: &amp;&#39;static str) -&gt; Result&lt;bool&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13045,7 +13045,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Parse a document attribute at the current cursor position.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Parse a document attribute at the current cursor position.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13077,7 +13077,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if !self.check_char(&#x27;#&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if !self.check_char(&#39;#&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13781,7 +13781,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Returns the extensions bit mask.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Returns the extensions bit mask.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13888,8 +13888,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="47542">
-                47542
+                role="cell" aria-label="15">
+                15
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -13989,7 +13989,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; If we have no comma but another item, return an error</pre>
+                <pre class="has-background-white py-0 px-2">            // If we have no comma but another item, return an error</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14069,7 +14069,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; If there&#x27;s no comma, assume the list ended.</pre>
+                <pre class="has-background-white py-0 px-2">            // If there&#39;s no comma, assume the list ended.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14085,7 +14085,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; If there is, it might be a trailing one, thus we only</pre>
+                <pre class="has-background-white py-0 px-2">            // If there is, it might be a trailing one, thus we only</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14101,7 +14101,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; continue the loop if we get an ident char.</pre>
+                <pre class="has-background-white py-0 px-2">            // continue the loop if we get an ident char.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14304,8 +14304,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="57798470">
-                57798470
+                role="cell" aria-label="9633759">
+                9633759
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -14933,7 +14933,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.check_char(&#x27;_&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.check_char(&#39;_&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15040,8 +15040,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="86599377">
-                86599377
+                role="cell" aria-label="9630449">
+                9630449
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -15056,8 +15056,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="832">
-                832
+                role="cell" aria-label="86599377">
+                86599377
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -15072,12 +15072,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="824">
-                824
+                role="cell" aria-label="832">
+                832
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                &#x27;_&#x27; if allow_underscore =&gt; continue,</pre>
+                <pre class="has-background-success-light py-0 px-2">                &#39;_&#39; if allow_underscore =&gt; continue,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15093,7 +15093,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x27;_&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                &#39;_&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15157,7 +15157,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                &#x27;0&#x27;..=&#x27;9&#x27; | &#x27;e&#x27; | &#x27;E&#x27; =&gt; allow_underscore = true,</pre>
+                <pre class="has-background-success-light py-0 px-2">                &#39;0&#39;..=&#39;9&#39; | &#39;e&#39; | &#39;E&#39; =&gt; allow_underscore = true,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15173,7 +15173,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                &#x27;.&#x27; =&gt; allow_underscore = false,</pre>
+                <pre class="has-background-success-light py-0 px-2">                &#39;.&#39; =&gt; allow_underscore = false,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15237,7 +15237,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; we know that the byte is an ASCII character here</pre>
+                <pre class="has-background-white py-0 px-2">            // we know that the byte is an ASCII character here</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15301,7 +15301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.src()[num_bytes..].starts_with(&#x27;f&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.src()[num_bytes..].starts_with(&#39;f&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15877,7 +15877,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn skip_identifier(&amp;mut self) -&gt; Option&lt;&amp;&#x27;a str&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn skip_identifier(&amp;mut self) -&gt; Option&lt;&amp;&#39;a str&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15909,7 +15909,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.check_str(&quot;b\&quot;&quot;) &#x2F;&#x2F; byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.check_str(&quot;b\&quot;&quot;) // byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15925,7 +15925,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;b&#x27;&quot;) &#x2F;&#x2F; byte literal</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;b&#39;&quot;) // byte literal</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15941,7 +15941,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br#&quot;) &#x2F;&#x2F; raw byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br#&quot;) // raw byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15957,7 +15957,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br\&quot;&quot;) &#x2F;&#x2F; raw byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br\&quot;&quot;) // raw byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15973,7 +15973,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r\&quot;&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r\&quot;&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15989,7 +15989,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r#\&quot;&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r#\&quot;&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16005,7 +16005,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r##&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r##&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16117,7 +16117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; maybe a raw identifier</pre>
+                <pre class="has-background-white py-0 px-2">            // maybe a raw identifier</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16293,7 +16293,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; maybe a normal identifier</pre>
+                <pre class="has-background-white py-0 px-2">            // maybe a normal identifier</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16319,13 +16319,13 @@
                 <a href="#1018">1018</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="224885">
-                224885
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                let len =</pre>
+                <pre class="has-background-white py-0 px-2">                let len =</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16501,7 +16501,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn identifier(&amp;mut self) -&gt; Result&lt;&amp;&#x27;a str&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn identifier(&amp;mut self) -&gt; Result&lt;&amp;&#39;a str&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16709,7 +16709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; If the next 2-3 bytes signify the start of a (raw) (byte) string</pre>
+                <pre class="has-background-white py-0 px-2">        // If the next 2-3 bytes signify the start of a (raw) (byte) string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16725,7 +16725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F;  literal, return an error.</pre>
+                <pre class="has-background-white py-0 px-2">        //  literal, return an error.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16757,7 +16757,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.check_str(&quot;b\&quot;&quot;) &#x2F;&#x2F; byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.check_str(&quot;b\&quot;&quot;) // byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16773,7 +16773,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;b&#x27;&quot;) &#x2F;&#x2F; byte literal</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;b&#39;&quot;) // byte literal</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16789,7 +16789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br#&quot;) &#x2F;&#x2F; raw byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br#&quot;) // raw byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16805,7 +16805,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br\&quot;&quot;) &#x2F;&#x2F; raw byte string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;br\&quot;&quot;) // raw byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16821,7 +16821,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r\&quot;&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r\&quot;&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16837,7 +16837,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r#\&quot;&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r#\&quot;&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16853,7 +16853,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r##&quot;) &#x2F;&#x2F; raw string</pre>
+                <pre class="has-background-success-light py-0 px-2">            || self.check_str(&quot;r##&quot;) // raw string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17029,7 +17029,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Note: it&#x27;s important to check this before advancing forward, so that</pre>
+                <pre class="has-background-white py-0 px-2">            // Note: it&#39;s important to check this before advancing forward, so that</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17045,7 +17045,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; the value-type deserializer can fall back to parsing it differently.</pre>
+                <pre class="has-background-white py-0 px-2">            // the value-type deserializer can fall back to parsing it differently.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17157,7 +17157,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        } else if first == &#x27;r&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        } else if first == &#39;r&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17701,7 +17701,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                &#x27;+&#x27; | &#x27;-&#x27; =&gt; 1,</pre>
+                <pre class="has-background-success-light py-0 px-2">                &#39;+&#39; | &#39;-&#39; =&gt; 1,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17765,7 +17765,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Trim at &quot;..&quot; to avoid treating range operators as float chars.</pre>
+                <pre class="has-background-white py-0 px-2">            // Trim at &quot;..&quot; to avoid treating range operators as float chars.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17781,7 +17781,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">            //</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17797,7 +17797,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Only search within the float-char run: the result is clamped to</pre>
+                <pre class="has-background-white py-0 px-2">            // Only search within the float-char run: the result is clamped to</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17813,7 +17813,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; `raw_float_len` anyway, so a match at or beyond it cannot change the</pre>
+                <pre class="has-background-white py-0 px-2">            // `raw_float_len` anyway, so a match at or beyond it cannot change the</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17829,7 +17829,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; outcome. Searching the whole remaining input made this O(remaining)</pre>
+                <pre class="has-background-white py-0 px-2">            // outcome. Searching the whole remaining input made this O(remaining)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17845,7 +17845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; per number, i.e. quadratic in the number count for documents that</pre>
+                <pre class="has-background-white py-0 px-2">            // per number, i.e. quadratic in the number count for documents that</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17861,7 +17861,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; contain no &quot;..&quot; at all (every number then scanned to EOF).</pre>
+                <pre class="has-background-white py-0 px-2">            // contain no &quot;..&quot; at all (every number then scanned to EOF).</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17877,7 +17877,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">            //</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17893,7 +17893,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; A &quot;..&quot; cannot straddle the end of the run: that would require</pre>
+                <pre class="has-background-white py-0 px-2">            // A &quot;..&quot; cannot straddle the end of the run: that would require</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17909,7 +17909,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; `src[raw_float_len] == &#x27;.&#x27;`, but &#x27;.&#x27; is a float char and would have</pre>
+                <pre class="has-background-white py-0 px-2">            // `src[raw_float_len] == &#39;.&#39;`, but &#39;.&#39; is a float char and would have</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17925,7 +17925,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; been part of the run. `any_number` above already uses this same</pre>
+                <pre class="has-background-white py-0 px-2">            // been part of the run. `any_number` above already uses this same</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17941,7 +17941,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; bounded-slice form.</pre>
+                <pre class="has-background-white py-0 px-2">            // bounded-slice form.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18159,13 +18159,13 @@
                 <a href="#1133">1133</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="80595212">
-                80595212
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        {</pre>
+                <pre class="has-background-white py-0 px-2">        {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18175,13 +18175,13 @@
                 <a href="#1134">1134</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="80595212">
-                80595212
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x2F;&#x2F; the last whitespace is disjoint from this one, we need to track a new one</pre>
+                <pre class="has-background-white py-0 px-2">            // the last whitespace is disjoint from this one, we need to track a new one</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18208,8 +18208,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="80595212">
-                80595212
+                role="cell" aria-label="69502496">
+                69502496
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -18661,7 +18661,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18799,13 +18799,13 @@
                 <a href="#1173">1173</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16">
-                16
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            .iter()</pre>
+                <pre class="has-background-white py-0 px-2">            .iter()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18847,13 +18847,13 @@
                 <a href="#1176">1176</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16">
-                16
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            .collect::&lt;String&gt;();</pre>
+                <pre class="has-background-white py-0 px-2">            .collect::&lt;String&gt;();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19045,7 +19045,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; FIXME @juntyr: remove in v0.13, since only byte_string_no_base64 will</pre>
+                <pre class="has-background-white py-0 px-2">        // FIXME @juntyr: remove in v0.13, since only byte_string_no_base64 will</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19061,7 +19061,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F;                be used</pre>
+                <pre class="has-background-white py-0 px-2">        //                be used</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19077,7 +19077,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#x27;&quot;&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#39;&quot;&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19205,7 +19205,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        } else if self.consume_char(&#x27;r&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        } else if self.consume_char(&#39;r&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19413,7 +19413,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn byte_string_no_base64(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn byte_string_no_base64(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19573,7 +19573,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn escaped_byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn escaped_byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19599,13 +19599,13 @@
                 <a href="#1223">1223</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10568">
-                10568
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19733,7 +19733,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn raw_byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn raw_byte_string(&amp;mut self) -&gt; Result&lt;ParsedByteStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19759,13 +19759,13 @@
                 <a href="#1233">1233</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3720">
-                3720
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19909,7 +19909,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19925,7 +19925,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#x27;&quot;&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#39;&quot;&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19957,7 +19957,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        } else if self.consume_char(&#x27;r&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        } else if self.consume_char(&#39;r&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20069,7 +20069,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn escaped_string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn escaped_string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20095,13 +20095,13 @@
                 <a href="#1254">1254</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="109381">
-                109381
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20245,7 +20245,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn raw_string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#x27;a&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn raw_string(&amp;mut self) -&gt; Result&lt;ParsedStr&lt;&#39;a&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20271,13 +20271,13 @@
                 <a href="#1265">1265</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4400">
-                4400
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Ok((bytes, advance)) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20421,7 +20421,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn escaped_byte_buf(&amp;mut self, encoding: EscapeEncoding) -&gt; Result&lt;(ParsedByteStr&lt;&#x27;a&gt;, usize)&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn escaped_byte_buf(&amp;mut self, encoding: EscapeEncoding) -&gt; Result&lt;(ParsedByteStr&lt;&#39;a&gt;, usize)&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20437,7 +20437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Checking for &#x27;&quot;&#x27; and &#x27;\\&#x27; separately is faster than searching for both at the same time</pre>
+                <pre class="has-background-white py-0 px-2">        // Checking for &#39;&quot;&#39; and &#39;\\&#39; separately is faster than searching for both at the same time</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20453,7 +20453,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let str_end = self.src().find(&#x27;&quot;&#x27;).ok_or(Error::ExpectedStringEnd)?;</pre>
+                <pre class="has-background-success-light py-0 px-2">        let str_end = self.src().find(&#39;&quot;&#39;).ok_or(Error::ExpectedStringEnd)?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20469,7 +20469,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let escape = self.src()[..str_end].find(&#x27;\\&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        let escape = self.src()[..str_end].find(&#39;\\&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20517,7 +20517,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Now check if escaping is used inside the string</pre>
+                <pre class="has-background-white py-0 px-2">            // Now check if escaping is used inside the string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20703,13 +20703,13 @@
                 <a href="#1292">1292</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4968">
-                4968
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                            len =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                            len =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20767,13 +20767,13 @@
                 <a href="#1296">1296</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4968">
-                4968
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                            }</pre>
+                <pre class="has-background-white py-0 px-2">                            }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20853,7 +20853,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Unlike the non-escaped case above, searching for &#x27;&quot;&#x27; and &#x27;\\&#x27;</pre>
+                <pre class="has-background-white py-0 px-2">                // Unlike the non-escaped case above, searching for &#39;&quot;&#39; and &#39;\\&#39;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20869,7 +20869,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; separately is *not* sound here: `find(&#x27;&quot;&#x27;)` scans all the way to</pre>
+                <pre class="has-background-white py-0 px-2">                // separately is *not* sound here: `find(&#39;&quot;&#39;)` scans all the way to</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20885,7 +20885,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; the closing quote, but the cursor only advances by one escape per</pre>
+                <pre class="has-background-white py-0 px-2">                // the closing quote, but the cursor only advances by one escape per</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20901,7 +20901,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; iteration, so a string with N escapes rescans the tail N times.</pre>
+                <pre class="has-background-white py-0 px-2">                // iteration, so a string with N escapes rescans the tail N times.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20917,7 +20917,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Only the first of &#x27;&quot;&#x27; &#x2F; &#x27;\\&#x27; is needed, and scanning just to the</pre>
+                <pre class="has-background-white py-0 px-2">                // Only the first of &#39;&quot;&#39; / &#39;\\&#39; is needed, and scanning just to the</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20933,7 +20933,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; nearest delimiter keeps the loop linear.</pre>
+                <pre class="has-background-white py-0 px-2">                // nearest delimiter keeps the loop linear.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20981,7 +20981,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    .find([&#x27;&quot;&#x27;, &#x27;\\&#x27;])</pre>
+                <pre class="has-background-success-light py-0 px-2">                    .find([&#39;&quot;&#39;, &#39;\\&#39;])</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21045,7 +21045,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; `next` indexes an ASCII byte, so byte indexing is valid here.</pre>
+                <pre class="has-background-white py-0 px-2">                // `next` indexes an ASCII byte, so byte indexing is valid here.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21061,7 +21061,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                if self.src().as_bytes()[next] == b&#x27;\\&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">                if self.src().as_bytes()[next] == b&#39;\\&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21087,13 +21087,13 @@
                 <a href="#1316">1316</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="55760400">
-                55760400
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                } else {</pre>
+                <pre class="has-background-white py-0 px-2">                } else {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21109,7 +21109,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Advance to the end of the string + 1 for the `&quot;`.</pre>
+                <pre class="has-background-white py-0 px-2">                    // Advance to the end of the string + 1 for the `&quot;`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21221,7 +21221,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Advance by the number of bytes of the string + 1 for the `&quot;`.</pre>
+                <pre class="has-background-white py-0 px-2">            // Advance by the number of bytes of the string + 1 for the `&quot;`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21301,7 +21301,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Consumes a string continuation after its leading `\`.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Consumes a string continuation after its leading `\`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21317,7 +21317,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21333,7 +21333,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Rust [normalizes CRLF before lexing](https:&#x2F;&#x2F;doc.rust-lang.org&#x2F;reference&#x2F;input-format.html#crlf-normalization),</pre>
+                <pre class="has-background-white py-0 px-2">    /// Rust [normalizes CRLF before lexing](https://doc.rust-lang.org/reference/input-format.html#crlf-normalization),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21349,7 +21349,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; so RON accepts CRLF directly too.</pre>
+                <pre class="has-background-white py-0 px-2">    /// so RON accepts CRLF directly too.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21413,7 +21413,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        } else if self.check_char(&#x27;\n&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        } else if self.check_char(&#39;\n&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21637,7 +21637,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn raw_byte_buf(&amp;mut self) -&gt; Result&lt;(ParsedByteStr&lt;&#x27;a&gt;, usize)&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn raw_byte_buf(&amp;mut self) -&gt; Result&lt;(ParsedByteStr&lt;&#39;a&gt;, usize)&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21653,7 +21653,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let num_hashes = self.next_chars_while_len(|c| c == &#x27;#&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        let num_hashes = self.next_chars_while_len(|c| c == &#39;#&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21717,7 +21717,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#x27;&quot;&#x27;, Error::ExpectedString)?;</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.expect_char(&#39;&quot;&#39;, Error::ExpectedString)?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21829,7 +21829,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Advance by the number of bytes of the byte string</pre>
+                <pre class="has-background-white py-0 px-2">        // Advance by the number of bytes of the byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21845,7 +21845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; + `num_hashes` + 1 for the `&quot;`.</pre>
+                <pre class="has-background-white py-0 px-2">        // + `num_hashes` + 1 for the `&quot;`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22197,7 +22197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; c is an ASCII character that can be losslessly cast to u8</pre>
+                <pre class="has-background-white py-0 px-2">        // c is an ASCII character that can be losslessly cast to u8</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22224,12 +22224,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1110114">
-                1110114
+                role="cell" aria-label="918160">
+                918160
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            c @ b&#x27;0&#x27;..=b&#x27;9&#x27; =&gt; Ok(c - b&#x27;0&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            c @ b&#39;0&#39;..=b&#39;9&#39; =&gt; Ok(c - b&#39;0&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22245,7 +22245,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            c @ b&#x27;a&#x27;..=b&#x27;f&#x27; =&gt; Ok(10 + c - b&#x27;a&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            c @ b&#39;a&#39;..=b&#39;f&#39; =&gt; Ok(10 + c - b&#39;a&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22261,7 +22261,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            c @ b&#x27;A&#x27;..=b&#x27;F&#x27; =&gt; Ok(10 + c - b&#x27;A&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            c @ b&#39;A&#39;..=b&#39;F&#39; =&gt; Ok(10 + c - b&#39;A&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22373,7 +22373,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;\&#x27;&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\&#x27;&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;\&#39;&#39; =&gt; EscapeCharacter::Ascii(b&#39;\&#39;&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22389,7 +22389,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;&quot;&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;&quot;&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;&quot;&#39; =&gt; EscapeCharacter::Ascii(b&#39;&quot;&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22405,7 +22405,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;\\&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\\&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;\\&#39; =&gt; EscapeCharacter::Ascii(b&#39;\\&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22421,7 +22421,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;n&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\n&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;n&#39; =&gt; EscapeCharacter::Ascii(b&#39;\n&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22437,7 +22437,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;r&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\r&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;r&#39; =&gt; EscapeCharacter::Ascii(b&#39;\r&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22453,7 +22453,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;t&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\t&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;t&#39; =&gt; EscapeCharacter::Ascii(b&#39;\t&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22469,7 +22469,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;0&#x27; =&gt; EscapeCharacter::Ascii(b&#x27;\0&#x27;),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;0&#39; =&gt; EscapeCharacter::Ascii(b&#39;\0&#39;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22485,7 +22485,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x27;x&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;x&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22501,7 +22501,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Fast exit for ascii escape in byte string</pre>
+                <pre class="has-background-white py-0 px-2">                // Fast exit for ascii escape in byte string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22597,7 +22597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; Fast exit for ascii character in UTF-8 string</pre>
+                <pre class="has-background-white py-0 px-2">                // Fast exit for ascii character in UTF-8 string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22709,7 +22709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Character literals are not allowed to use multiple byte</pre>
+                <pre class="has-background-white py-0 px-2">                    // Character literals are not allowed to use multiple byte</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22725,7 +22725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F;  escapes to build a unicode character</pre>
+                <pre class="has-background-white py-0 px-2">                    //  escapes to build a unicode character</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22821,7 +22821,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; UTF-8 character needs up to four bytes and we have already</pre>
+                <pre class="has-background-white py-0 px-2">                // UTF-8 character needs up to four bytes and we have already</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22837,7 +22837,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F;  consumed one, so at most three to go</pre>
+                <pre class="has-background-white py-0 px-2">                //  consumed one, so at most three to go</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22848,8 +22848,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4674">
-                4674
+                role="cell" aria-label="1868">
+                1868
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -22997,7 +22997,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; Check if we now have a valid UTF-8 character</pre>
+                <pre class="has-background-white py-0 px-2">                    // Check if we now have a valid UTF-8 character</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23157,7 +23157,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x27;u&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;u&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23173,7 +23173,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                self.expect_char(&#x27;{&#x27;, Error::InvalidEscape(&quot;Missing { in Unicode escape&quot;))?;</pre>
+                <pre class="has-background-success-light py-0 px-2">                self.expect_char(&#39;{&#39;, Error::InvalidEscape(&quot;Missing { in Unicode escape&quot;))?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23301,7 +23301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    if byte == &#x27;}&#x27; {</pre>
+                <pre class="has-background-success-light py-0 px-2">                    if byte == &#39;}&#39; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23599,13 +23599,13 @@
                 <a href="#1473">1473</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="18600">
+                18600
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x27;}&#x27;,</pre>
+                <pre class="has-background-success-light py-0 px-2">                    &#39;}&#39;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23631,13 +23631,13 @@
                 <a href="#1475">1475</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="18600">
+                18600
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">                )?;</pre>
+                <pre class="has-background-success-light py-0 px-2">                )?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23861,7 +23861,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#x27;&#x2F;&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.consume_char(&#39;/&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23893,7 +23893,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x27;&#x2F;&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                &#39;/&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23909,7 +23909,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    let bytes = self.next_chars_while_len(|c| c != &#x27;\n&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">                    let bytes = self.next_chars_while_len(|c| c != &#39;\n&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24069,7 +24069,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x27;*&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                &#39;*&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24133,7 +24133,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        let bytes = self.next_chars_while_len(|c| !matches!(c, &#x27;&#x2F;&#x27; | &#x27;*&#x27;));</pre>
+                <pre class="has-background-success-light py-0 px-2">                        let bytes = self.next_chars_while_len(|c| !matches!(c, &#39;/&#39; | &#39;*&#39;));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24261,7 +24261,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                        &#x2F;&#x2F; check whether &#x2F; or * and take action</pre>
+                <pre class="has-background-white py-0 px-2">                        // check whether / or * and take action</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24277,7 +24277,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        if self.consume_str(&quot;&#x2F;*&quot;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                        if self.consume_str(&quot;/*&quot;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24309,7 +24309,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        } else if self.consume_str(&quot;*&#x2F;&quot;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                        } else if self.consume_str(&quot;*/&quot;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24335,13 +24335,13 @@
                 <a href="#1519">1519</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="33798">
-                33798
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        } else {</pre>
+                <pre class="has-background-white py-0 px-2">                        } else {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24725,7 +24725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Returns `true` on overflow</pre>
+                <pre class="has-background-white py-0 px-2">    /// Returns `true` on overflow</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24773,7 +24773,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Returns `true` on overflow</pre>
+                <pre class="has-background-white py-0 px-2">    /// Returns `true` on overflow</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24821,7 +24821,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Returns `true` on overflow</pre>
+                <pre class="has-background-white py-0 px-2">    /// Returns `true` on overflow</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24944,8 +24944,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="82156">
-                82156
+                role="cell" aria-label="1541513">
+                1541513
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -25023,13 +25023,13 @@
                 <a href="#1562">1562</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="633706">
-                633706
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    Some(n) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                    Some(n) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25183,13 +25183,13 @@
                 <a href="#1572">1572</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="524747">
-                524747
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    Some(n) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                    Some(n) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25343,13 +25343,13 @@
                 <a href="#1582">1582</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="102294">
-                102294
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    Some(n) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                    Some(n) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25967,13 +25967,13 @@
                 <a href="#1621">1621</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="23870">
+                23870
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                            &lt;$ty&gt;::BITS,</pre>
+                <pre class="has-background-success-light py-0 px-2">                            &lt;$ty&gt;::BITS,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28069,7 +28069,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Casting a NaN with `as` gives an unspecified NaN, and some targets</pre>
+                <pre class="has-background-white py-0 px-2">        // Casting a NaN with `as` gives an unspecified NaN, and some targets</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28085,7 +28085,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; (e.g. riscv64) drop the sign, so build the f32 NaN by hand.</pre>
+                <pre class="has-background-white py-0 px-2">        // (e.g. riscv64) drop the sign, so build the f32 NaN by hand.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28597,7 +28597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] &#x2F;&#x2F; GRCOV_EXCL_LINE</pre>
+                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] // GRCOV_EXCL_LINE</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28693,7 +28693,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] &#x2F;&#x2F; GRCOV_EXCL_LINE</pre>
+                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] // GRCOV_EXCL_LINE</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28789,7 +28789,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">pub enum ParsedStr&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">pub enum ParsedStr&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28821,7 +28821,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    Slice(&amp;&#x27;a str),</pre>
+                <pre class="has-background-white py-0 px-2">    Slice(&amp;&#39;a str),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28869,7 +28869,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">pub enum ParsedByteStr&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">pub enum ParsedByteStr&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28901,7 +28901,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    Slice(&amp;&#x27;a [u8]),</pre>
+                <pre class="has-background-white py-0 px-2">    Slice(&amp;&#39;a [u8]),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28949,7 +28949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a&gt; ParsedStr&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a&gt; ParsedStr&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28965,7 +28965,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn try_from_bytes(bytes: ParsedByteStr&lt;&#x27;a&gt;) -&gt; Result&lt;Self, Utf8Error&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn try_from_bytes(bytes: ParsedByteStr&lt;&#39;a&gt;) -&gt; Result&lt;Self, Utf8Error&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -28991,13 +28991,13 @@
                 <a href="#1810">1810</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="13660">
-                13660
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            ParsedByteStr::Allocated(byte_buf) =&gt; Ok(ParsedStr::Allocated(</pre>
+                <pre class="has-background-white py-0 px-2">            ParsedByteStr::Allocated(byte_buf) =&gt; Ok(ParsedStr::Allocated(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29125,7 +29125,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a&gt; ParsedByteStr&lt;&#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a&gt; ParsedByteStr&lt;&#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29141,7 +29141,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn try_from_base64(str: &amp;ParsedStr&lt;&#x27;a&gt;) -&gt; Option&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn try_from_base64(str: &amp;ParsedStr&lt;&#39;a&gt;) -&gt; Option&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29157,7 +29157,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Adapted from MIT licensed Jenin Sutradhar&#x27;s base 64 decoder</pre>
+                <pre class="has-background-white py-0 px-2">        // Adapted from MIT licensed Jenin Sutradhar&#39;s base 64 decoder</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29173,7 +29173,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; https:&#x2F;&#x2F;github.com&#x2F;JeninSutradhar&#x2F;base64-Rust-Encoder-Decoder&#x2F;blob&#x2F;ee1fb08cbb78024ec8cf5e786815acb239169f02&#x2F;src&#x2F;lib.rs#L84-L128</pre>
+                <pre class="has-background-white py-0 px-2">        // https://github.com/JeninSutradhar/base64-Rust-Encoder-Decoder/blob/ee1fb08cbb78024ec8cf5e786815acb239169f02/src/lib.rs#L84-L128</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29221,7 +29221,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                b&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+&#x2F;&quot;;</pre>
+                <pre class="has-background-white py-0 px-2">                b&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29237,7 +29237,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            const PADDING: u8 = b&#x27;=&#x27;;</pre>
+                <pre class="has-background-white py-0 px-2">            const PADDING: u8 = b&#39;=&#39;;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29269,7 +29269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; fast reject for missing padding</pre>
+                <pre class="has-background-white py-0 px-2">            // fast reject for missing padding</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29381,7 +29381,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; fast reject for excessive padding</pre>
+                <pre class="has-background-white py-0 px-2">            // fast reject for excessive padding</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29461,7 +29461,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; fast reject for extraneous bytes after padding</pre>
+                <pre class="has-background-white py-0 px-2">            // fast reject for extraneous bytes after padding</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29541,7 +29541,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; fast reject for non-ASCII</pre>
+                <pre class="has-background-white py-0 px-2">            // fast reject for non-ASCII</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29701,7 +29701,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x27;decodeloop: loop {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;decodeloop: loop {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29807,13 +29807,13 @@
                 <a href="#1861">1861</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="168">
-                168
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        } else {</pre>
+                <pre class="has-background-white py-0 px-2">                        } else {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -29877,7 +29877,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        break &#x27;decodeloop;</pre>
+                <pre class="has-background-success-light py-0 px-2">                        break &#39;decodeloop;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30293,7 +30293,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] &#x2F;&#x2F; GRCOV_EXCL_LINE</pre>
+                <pre class="has-background-white py-0 px-2">#[derive(Copy, Clone)] // GRCOV_EXCL_LINE</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30581,7 +30581,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.decode_ascii_escape(), Ok(b&#x27;\x10&#x27;));</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.decode_ascii_escape(), Ok(b&#39;\x10&#39;));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30661,7 +30661,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        const SOURCE: &amp;str = &quot;   &#x2F;*hey*&#x2F; 42       &#x2F;*bye*&#x2F; 24  &quot;;</pre>
+                <pre class="has-background-white py-0 px-2">        const SOURCE: &amp;str = &quot;   /*hey*/ 42       /*bye*/ 24  &quot;;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30709,7 +30709,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42       &#x2F;*bye*&#x2F; 24  &quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42       /*bye*/ 24  &quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30789,7 +30789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42       &#x2F;*bye*&#x2F; 24  &quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42       /*bye*/ 24  &quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30869,7 +30869,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;       &#x2F;*bye*&#x2F; 24  &quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;       /*bye*/ 24  &quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -30981,7 +30981,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;       &#x2F;*bye*&#x2F; 24  &quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;       /*bye*/ 24  &quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -31365,7 +31365,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let mut bytes = Parser::new(&quot;  42  &#x2F;&#x2F;&quot;).unwrap();</pre>
+                <pre class="has-background-success-light py-0 px-2">        let mut bytes = Parser::new(&quot;  42  //&quot;).unwrap();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -31413,7 +31413,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42  &#x2F;&#x2F;&quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.src(), &quot;42  //&quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -31429,7 +31429,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;  42  &#x2F;&#x2F;&quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;  42  //&quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -31509,7 +31509,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;  &#x2F;&#x2F;&quot;);</pre>
+                <pre class="has-background-success-light py-0 px-2">        assert_eq!(bytes.pre_ws_src(), &quot;  //&quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -32495,13 +32495,13 @@
                 <a href="#2029">2029</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            err,</pre>
+                <pre class="has-background-success-light py-0 px-2">            err,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -32837,7 +32837,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    expected: String::from(&quot;the Rusty byte string b\&quot;\\x8a{\\xda\\x96\\&#x27;\&quot;&quot;),</pre>
+                <pre class="has-background-success-light py-0 px-2">                    expected: String::from(&quot;the Rusty byte string b\&quot;\\x8a{\\xda\\x96\\&#39;\&quot;&quot;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33061,7 +33061,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    expected: String::from(&quot;the Rusty byte string b\&quot;\\x8a{\\xda\\x96\\&#x27;\&quot;&quot;),</pre>
+                <pre class="has-background-success-light py-0 px-2">                    expected: String::from(&quot;the Rusty byte string b\&quot;\\x8a{\\xda\\x96\\&#39;\&quot;&quot;),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33247,13 +33247,13 @@
                 <a href="#2076">2076</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            SpannedError {</pre>
+                <pre class="has-background-success-light py-0 px-2">            SpannedError {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33263,13 +33263,13 @@
                 <a href="#2077">2077</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                code: Error::ExpectedByteString,</pre>
+                <pre class="has-background-success-light py-0 px-2">                code: Error::ExpectedByteString,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33279,13 +33279,13 @@
                 <a href="#2078">2078</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                span: Span {</pre>
+                <pre class="has-background-success-light py-0 px-2">                span: Span {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33295,13 +33295,13 @@
                 <a href="#2079">2079</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    start: Position { line: 1, col: 3 },</pre>
+                <pre class="has-background-success-light py-0 px-2">                    start: Position { line: 1, col: 3 },</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33311,13 +33311,13 @@
                 <a href="#2080">2080</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    end: Position { line: 1, col: 11 },</pre>
+                <pre class="has-background-success-light py-0 px-2">                    end: Position { line: 1, col: 11 },</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33327,13 +33327,13 @@
                 <a href="#2081">2081</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                }</pre>
+                <pre class="has-background-success-light py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33343,13 +33343,13 @@
                 <a href="#2082">2082</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4">
+                4
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            }</pre>
+                <pre class="has-background-success-light py-0 px-2">            }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -33402,9 +33402,11 @@
         </div></div>
 </div>
         <footer class="footer">
-            <div class="content has-text-centered">
-                <p class="heading">Date: 2026-11-08 10:50</p>
-            </div>
+            
+                <div class="content has-text-centered">
+                    <p class="heading">Date: 2026-11-29 05:39</p>
+                </div>
+            
         </footer>
     </body>
 </html>

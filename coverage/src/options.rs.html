@@ -3,7 +3,7 @@
     <head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Grcov report - options.rs </title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"></head>
+        <link rel="stylesheet" href="../bulma.min.css"></head>
     <body>
         <div class="container">
     <nav class="breadcrumb is-right" aria-label="breadcrumbs">
@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-warning">
-                <abbr title="108 / 144">75 %</abbr></p>
+                <abbr title="108 / 143">75.52 %</abbr></p>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
         <div>
             <p class="heading">Branches</p>
             <p class="title has-text-success">
-                <abbr title="0 / 0">100 %</abbr></p>
+                <abbr title="0 / 0">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -53,7 +53,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;! Roundtrip serde Options module.</pre>
+                <pre class="has-background-white py-0 px-2">//! Roundtrip serde Options module.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -405,7 +405,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; Roundtrip serde options.</pre>
+                <pre class="has-background-white py-0 px-2">/// Roundtrip serde options.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -421,7 +421,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -437,7 +437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; # Examples</pre>
+                <pre class="has-background-white py-0 px-2">/// # Examples</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -453,7 +453,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -469,7 +469,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; ```</pre>
+                <pre class="has-background-white py-0 px-2">/// ```</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -485,7 +485,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; use ron::{Options, extensions::Extensions};</pre>
+                <pre class="has-background-white py-0 px-2">/// use ron::{Options, extensions::Extensions};</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -501,7 +501,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -517,7 +517,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; let ron = Options::default()</pre>
+                <pre class="has-background-white py-0 px-2">/// let ron = Options::default()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -533,7 +533,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;     .with_default_extension(Extensions::IMPLICIT_SOME);</pre>
+                <pre class="has-background-white py-0 px-2">///     .with_default_extension(Extensions::IMPLICIT_SOME);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -549,7 +549,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -565,7 +565,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; let de: Option&lt;i32&gt; = ron.from_str(&quot;42&quot;).unwrap();</pre>
+                <pre class="has-background-white py-0 px-2">/// let de: Option&lt;i32&gt; = ron.from_str(&quot;42&quot;).unwrap();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -581,7 +581,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; let ser = ron.to_string(&amp;de).unwrap();</pre>
+                <pre class="has-background-white py-0 px-2">/// let ser = ron.to_string(&amp;de).unwrap();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -597,7 +597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -613,7 +613,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; assert_eq!(ser, &quot;42&quot;);</pre>
+                <pre class="has-background-white py-0 px-2">/// assert_eq!(ser, &quot;42&quot;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -629,7 +629,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; ```</pre>
+                <pre class="has-background-white py-0 px-2">/// ```</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -645,7 +645,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">#[derive(Clone, Debug, Serialize, Deserialize)] &#x2F;&#x2F; GRCOV_EXCL_LINE</pre>
+                <pre class="has-background-white py-0 px-2">#[derive(Clone, Debug, Serialize, Deserialize)] // GRCOV_EXCL_LINE</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -709,7 +709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Extensions that are enabled by default during serialization and</pre>
+                <pre class="has-background-white py-0 px-2">    /// Extensions that are enabled by default during serialization and</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -725,7 +725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -741,7 +741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; During serialization, these extensions do NOT have to be explicitly</pre>
+                <pre class="has-background-white py-0 px-2">    /// During serialization, these extensions do NOT have to be explicitly</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -757,7 +757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  enabled in the parsed RON.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  enabled in the parsed RON.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -773,7 +773,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; During deserialization, these extensions are used, but their explicit</pre>
+                <pre class="has-background-white py-0 px-2">    /// During deserialization, these extensions are used, but their explicit</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -789,7 +789,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  activation is NOT included in the output RON.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  activation is NOT included in the output RON.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -805,7 +805,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; No extensions are enabled by default.</pre>
+                <pre class="has-background-white py-0 px-2">    /// No extensions are enabled by default.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -837,7 +837,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Default recursion limit that is checked during serialization and</pre>
+                <pre class="has-background-white py-0 px-2">    /// Default recursion limit that is checked during serialization and</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -853,7 +853,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -869,7 +869,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; If set to `None`, infinite recursion is allowed and stack overflow</pre>
+                <pre class="has-background-white py-0 px-2">    /// If set to `None`, infinite recursion is allowed and stack overflow</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -885,7 +885,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;  errors can crash the serialization or deserialization process.</pre>
+                <pre class="has-background-white py-0 px-2">    ///  errors can crash the serialization or deserialization process.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -901,7 +901,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Defaults to `Some(128)`, i.e. 128 recursive calls are allowed.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Defaults to `Some(128)`, i.e. 128 recursive calls are allowed.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1141,7 +1141,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Enable `default_extension` by default during serialization and deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Enable `default_extension` by default during serialization and deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1253,7 +1253,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Do NOT enable `default_extension` by default during serialization and deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Do NOT enable `default_extension` by default during serialization and deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1365,7 +1365,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Set a maximum recursion limit during serialization and deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Set a maximum recursion limit during serialization and deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1477,7 +1477,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Disable the recursion limit during serialization and deserialization.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Disable the recursion limit during serialization and deserialization.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1493,7 +1493,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1509,7 +1509,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; If you expect to handle highly recursive datastructures, consider wrapping</pre>
+                <pre class="has-background-white py-0 px-2">    /// If you expect to handle highly recursive datastructures, consider wrapping</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1525,7 +1525,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; `ron` with [`serde_stacker`](https:&#x2F;&#x2F;docs.rs&#x2F;serde_stacker&#x2F;latest&#x2F;serde_stacker&#x2F;).</pre>
+                <pre class="has-background-white py-0 px-2">    /// `ron` with [`serde_stacker`](https://docs.rs/serde_stacker/latest/serde_stacker/).</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1653,7 +1653,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1669,7 +1669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a reader.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from a reader.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1829,7 +1829,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1845,7 +1845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a string.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from a string.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1861,7 +1861,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_str&lt;&#x27;a, T&gt;(&amp;self, s: &amp;&#x27;a str) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_str&lt;&#39;a, T&gt;(&amp;self, s: &amp;&#39;a str) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1893,7 +1893,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        T: de::Deserialize&lt;&#x27;a&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        T: de::Deserialize&lt;&#39;a&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1973,7 +1973,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1989,7 +1989,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from bytes.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from bytes.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2005,7 +2005,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes&lt;&#x27;a, T&gt;(&amp;self, s: &amp;&#x27;a [u8]) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes&lt;&#39;a, T&gt;(&amp;self, s: &amp;&#39;a [u8]) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2037,7 +2037,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        T: de::Deserialize&lt;&#x27;a&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        T: de::Deserialize&lt;&#39;a&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2117,7 +2117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2133,7 +2133,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a reader</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from a reader</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2149,7 +2149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and a seed.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and a seed.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2165,7 +2165,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; FIXME: panic is not actually possible, remove once utf8_chunks is stabilized</pre>
+                <pre class="has-background-white py-0 px-2">    // FIXME: panic is not actually possible, remove once utf8_chunks is stabilized</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2261,7 +2261,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        S: for&lt;&#x27;a&gt; de::DeserializeSeed&lt;&#x27;a, Value = T&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        S: for&lt;&#39;a&gt; de::DeserializeSeed&lt;&#39;a, Value = T&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2421,7 +2421,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Try to compute a good error position for the I&#x2F;O error</pre>
+                <pre class="has-background-white py-0 px-2">        // Try to compute a good error position for the I/O error</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2437,7 +2437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; FIXME: use [`utf8_chunks`](https:&#x2F;&#x2F;github.com&#x2F;rust-lang&#x2F;rust&#x2F;issues&#x2F;99543) once stabilised</pre>
+                <pre class="has-background-white py-0 px-2">        // FIXME: use [`utf8_chunks`](https://github.com/rust-lang/rust/issues/99543) once stabilised</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2709,7 +2709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2725,7 +2725,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a string</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from a string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2741,7 +2741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and a seed.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and a seed.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2757,7 +2757,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_str_seed&lt;&#x27;a, S, T&gt;(&amp;self, s: &amp;&#x27;a str, seed: S) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_str_seed&lt;&#39;a, S, T&gt;(&amp;self, s: &amp;&#39;a str, seed: S) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2789,7 +2789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        S: de::DeserializeSeed&lt;&#x27;a, Value = T&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        S: de::DeserializeSeed&lt;&#39;a, Value = T&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2880,8 +2880,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="8789">
-                8789
+                role="cell" aria-label="1617">
+                1617
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -2997,7 +2997,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">    /// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3013,7 +3013,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from bytes</pre>
+                <pre class="has-background-white py-0 px-2">    /// and deserializing a value of type `T` from bytes</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3029,7 +3029,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; and a seed.</pre>
+                <pre class="has-background-white py-0 px-2">    /// and a seed.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3045,7 +3045,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes_seed&lt;&#x27;a, S, T&gt;(&amp;self, s: &amp;&#x27;a [u8], seed: S) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes_seed&lt;&#39;a, S, T&gt;(&amp;self, s: &amp;&#39;a [u8], seed: S) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3077,7 +3077,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        S: de::DeserializeSeed&lt;&#x27;a, Value = T&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        S: de::DeserializeSeed&lt;&#39;a, Value = T&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3168,8 +3168,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="666">
-                666
+                role="cell" aria-label="274">
+                274
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -3285,7 +3285,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` into `writer`.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` into `writer`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3301,7 +3301,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3317,7 +3317,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; This function does not generate any newlines or nice formatting;</pre>
+                <pre class="has-background-white py-0 px-2">    /// This function does not generate any newlines or nice formatting;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3333,7 +3333,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; if you want that, you can use</pre>
+                <pre class="has-background-white py-0 px-2">    /// if you want that, you can use</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3349,7 +3349,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`to_writer_pretty`][Self::to_writer_pretty] instead.</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`to_writer_pretty`][Self::to_writer_pretty] instead.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3509,7 +3509,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` into `writer` in a pretty way.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` into `writer` in a pretty way.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3669,7 +3669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` into `writer`.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` into `writer`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3685,7 +3685,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3701,7 +3701,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; This function does not generate any newlines or nice formatting;</pre>
+                <pre class="has-background-white py-0 px-2">    /// This function does not generate any newlines or nice formatting;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3717,7 +3717,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; if you want that, you can use</pre>
+                <pre class="has-background-white py-0 px-2">    /// if you want that, you can use</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3733,7 +3733,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`to_io_writer_pretty`][Self::to_io_writer_pretty] instead.</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`to_io_writer_pretty`][Self::to_io_writer_pretty] instead.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3989,7 +3989,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` into `writer` in a pretty way.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` into `writer` in a pretty way.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4325,7 +4325,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` and returns it as string.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` and returns it as string.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4341,7 +4341,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4357,7 +4357,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; This function does not generate any newlines or nice formatting;</pre>
+                <pre class="has-background-white py-0 px-2">    /// This function does not generate any newlines or nice formatting;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4373,7 +4373,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; if you want that, you can use</pre>
+                <pre class="has-background-white py-0 px-2">    /// if you want that, you can use</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4389,7 +4389,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`to_string_pretty`][Self::to_string_pretty] instead.</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`to_string_pretty`][Self::to_string_pretty] instead.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4565,7 +4565,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Serializes `value` in the recommended RON layout in a pretty way.</pre>
+                <pre class="has-background-white py-0 px-2">    /// Serializes `value` in the recommended RON layout in a pretty way.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4757,7 +4757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F; Adapter from io::Write to fmt::Write that keeps the error</pre>
+                <pre class="has-background-white py-0 px-2">// Adapter from io::Write to fmt::Write that keeps the error</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4943,13 +4943,13 @@
                 <a href="#307">307</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            Err(e) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            Err(e) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5050,9 +5050,11 @@
         </div></div>
 </div>
         <footer class="footer">
-            <div class="content has-text-centered">
-                <p class="heading">Date: 2026-11-08 10:50</p>
-            </div>
+            
+                <div class="content has-text-centered">
+                    <p class="heading">Date: 2026-11-29 05:39</p>
+                </div>
+            
         </footer>
     </body>
 </html>

@@ -3,11 +3,11 @@
     <head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Grcov report - mod.rs </title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"></head>
+        <link rel="stylesheet" href="../../bulma.min.css"></head>
     <body>
         <div class="container">
     <nav class="breadcrumb is-right" aria-label="breadcrumbs">
-        <ul><li><a href="../../index.html">top_level</a></li><li><a href="./index.html">src&#x2F;de</a></li><li class="is-active"><a href="#">mod.rs</a></li>
+        <ul><li><a href="../../index.html">top_level</a></li><li><a href="./index.html">src/de</a></li><li class="is-active"><a href="#">mod.rs</a></li>
         </ul>
     </nav>
     <nav class="level">
@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-success">
-                <abbr title="851 / 908">93.72 %</abbr></p>
+                <abbr title="838 / 894">93.74 %</abbr></p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
         <div>
             <p class="heading">Functions</p>
             <p class="title has-text-danger">
-                <abbr title="10386 / 20352">51.03 %</abbr></p>
+                <abbr title="10394 / 20352">51.07 %</abbr></p>
         </div>
     </div>
 
@@ -32,7 +32,7 @@
         <div>
             <p class="heading">Branches</p>
             <p class="title has-text-success">
-                <abbr title="0 / 0">100 %</abbr></p>
+                <abbr title="0 / 0">100.0 %</abbr></p>
         </div>
     </div>
 
@@ -53,7 +53,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; Deserialization module.</pre>
+                <pre class="has-background-white py-0 px-2">/// Deserialization module.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -549,7 +549,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; The RON deserializer.</pre>
+                <pre class="has-background-white py-0 px-2">/// The RON deserializer.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -565,7 +565,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -581,7 +581,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; If you just want to simply deserialize a value,</pre>
+                <pre class="has-background-white py-0 px-2">/// If you just want to simply deserialize a value,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -597,7 +597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; you can use the [`from_str`] convenience function.</pre>
+                <pre class="has-background-white py-0 px-2">/// you can use the [`from_str`] convenience function.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -613,7 +613,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">pub struct Deserializer&lt;&#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">pub struct Deserializer&lt;&#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -629,7 +629,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    pub(crate) parser: Parser&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    pub(crate) parser: Parser&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -677,7 +677,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    last_identifier: Option&lt;&amp;&#x27;de str&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    last_identifier: Option&lt;&amp;&#39;de str&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -741,7 +741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de&gt; Deserializer&lt;&#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de&gt; Deserializer&lt;&#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -757,7 +757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Cannot implement trait here since output is tied to input lifetime &#x27;de.</pre>
+                <pre class="has-background-white py-0 px-2">    // Cannot implement trait here since output is tied to input lifetime &#39;de.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -789,7 +789,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_str(input: &amp;&#x27;de str) -&gt; SpannedResult&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_str(input: &amp;&#39;de str) -&gt; SpannedResult&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -853,7 +853,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes(input: &amp;&#x27;de [u8]) -&gt; SpannedResult&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes(input: &amp;&#39;de [u8]) -&gt; SpannedResult&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -917,7 +917,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_str_with_options(input: &amp;&#x27;de str, options: &amp;Options) -&gt; SpannedResult&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_str_with_options(input: &amp;&#39;de str, options: &amp;Options) -&gt; SpannedResult&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -927,13 +927,13 @@
                 <a href="#56">56</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="679186">
-                679186
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let mut deserializer = Deserializer {</pre>
+                <pre class="has-background-white py-0 px-2">        let mut deserializer = Deserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -959,13 +959,13 @@
                 <a href="#58">58</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="679186">
+                679186
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            newtype_variant: false,</pre>
+                <pre class="has-background-success-light py-0 px-2">            newtype_variant: false,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -975,13 +975,13 @@
                 <a href="#59">59</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="679186">
+                679186
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            serde_content_newtype: false,</pre>
+                <pre class="has-background-success-light py-0 px-2">            serde_content_newtype: false,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1141,7 +1141,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; FIXME: panic is not actually possible, remove once utf8_chunks is stabilized</pre>
+                <pre class="has-background-white py-0 px-2">    // FIXME: panic is not actually possible, remove once utf8_chunks is stabilized</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1173,7 +1173,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes_with_options(input: &amp;&#x27;de [u8], options: &amp;Options) -&gt; SpannedResult&lt;Self&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn from_bytes_with_options(input: &amp;&#39;de [u8], options: &amp;Options) -&gt; SpannedResult&lt;Self&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1269,7 +1269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; FIXME: use [`utf8_chunks`](https:&#x2F;&#x2F;github.com&#x2F;rust-lang&#x2F;rust&#x2F;issues&#x2F;99543) once stabilised</pre>
+                <pre class="has-background-white py-0 px-2">        // FIXME: use [`utf8_chunks`](https://github.com/rust-lang/rust/issues/99543) once stabilised</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1295,13 +1295,13 @@
                 <a href="#79">79</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="620">
-                620
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let valid_input =</pre>
+                <pre class="has-background-white py-0 px-2">        let valid_input =</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1509,7 +1509,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    pub fn remainder(&amp;self) -&gt; &amp;&#x27;de str {</pre>
+                <pre class="has-background-success-light py-0 px-2">    pub fn remainder(&amp;self) -&gt; &amp;&#39;de str {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1749,7 +1749,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">/// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1765,7 +1765,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a reader.</pre>
+                <pre class="has-background-white py-0 px-2">/// and deserializing a value of type `T` from a reader.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1925,7 +1925,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">/// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1941,7 +1941,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from a string.</pre>
+                <pre class="has-background-white py-0 px-2">/// and deserializing a value of type `T` from a string.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1957,7 +1957,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">pub fn from_str&lt;&#x27;a, T&gt;(s: &amp;&#x27;a str) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">pub fn from_str&lt;&#39;a, T&gt;(s: &amp;&#39;a str) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -1989,7 +1989,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    T: de::Deserialize&lt;&#x27;a&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">    T: de::Deserialize&lt;&#39;a&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2069,7 +2069,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; A convenience function for building a deserializer</pre>
+                <pre class="has-background-white py-0 px-2">/// A convenience function for building a deserializer</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2085,7 +2085,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; and deserializing a value of type `T` from bytes.</pre>
+                <pre class="has-background-white py-0 px-2">/// and deserializing a value of type `T` from bytes.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2101,7 +2101,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">pub fn from_bytes&lt;&#x27;a, T&gt;(s: &amp;&#x27;a [u8]) -&gt; SpannedResult&lt;T&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">pub fn from_bytes&lt;&#39;a, T&gt;(s: &amp;&#39;a [u8]) -&gt; SpannedResult&lt;T&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2133,7 +2133,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    T: de::Deserialize&lt;&#x27;a&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">    T: de::Deserialize&lt;&#39;a&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2213,7 +2213,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; A convenience function for deserializing a value of type `T`</pre>
+                <pre class="has-background-white py-0 px-2">/// A convenience function for deserializing a value of type `T`</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2229,7 +2229,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; from a [`Value`](crate::Value).</pre>
+                <pre class="has-background-white py-0 px-2">/// from a [`Value`](crate::Value).</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2245,7 +2245,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2261,7 +2261,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; Unlike the other convenience functions this returns a plain [`Error`]</pre>
+                <pre class="has-background-white py-0 px-2">/// Unlike the other convenience functions this returns a plain [`Error`]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2277,7 +2277,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; rather than a [`SpannedError`], since an in-memory [`Value`](crate::Value)</pre>
+                <pre class="has-background-white py-0 px-2">/// rather than a [`SpannedError`], since an in-memory [`Value`](crate::Value)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2293,7 +2293,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; has no source text to point a span into.</pre>
+                <pre class="has-background-white py-0 px-2">/// has no source text to point a span into.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2741,7 +2741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de&gt; Deserializer&lt;&#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de&gt; Deserializer&lt;&#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2757,7 +2757,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Check if the remaining bytes are whitespace only,</pre>
+                <pre class="has-background-white py-0 px-2">    /// Check if the remaining bytes are whitespace only,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2773,7 +2773,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; otherwise return an error.</pre>
+                <pre class="has-background-white py-0 px-2">    /// otherwise return an error.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2949,7 +2949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Called from [`deserialize_any`][serde::Deserializer::deserialize_any]</pre>
+                <pre class="has-background-white py-0 px-2">    /// Called from [`deserialize_any`][serde::Deserializer::deserialize_any]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2965,7 +2965,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; when a struct was detected. Decides if there is a unit, tuple or usual</pre>
+                <pre class="has-background-white py-0 px-2">    /// when a struct was detected. Decides if there is a unit, tuple or usual</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2981,7 +2981,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; struct and deserializes it accordingly.</pre>
+                <pre class="has-background-white py-0 px-2">    /// struct and deserializes it accordingly.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -2997,7 +2997,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3013,7 +3013,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; This method assumes there is no identifier left.</pre>
+                <pre class="has-background-white py-0 px-2">    /// This method assumes there is no identifier left.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3061,7 +3061,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3093,7 +3093,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; HACK: switch to JSON enum semantics for JSON content</pre>
+                <pre class="has-background-white py-0 px-2">        // HACK: switch to JSON enum semantics for JSON content</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3109,7 +3109,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Robust impl blocked on https:&#x2F;&#x2F;github.com&#x2F;serde-rs&#x2F;serde&#x2F;issues&#x2F;1183</pre>
+                <pre class="has-background-white py-0 px-2">        // Robust impl blocked on https://github.com/serde-rs/serde/issues/1183</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3119,13 +3119,13 @@
                 <a href="#193">193</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="25755">
-                25755
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let is_serde_content =</pre>
+                <pre class="has-background-white py-0 px-2">        let is_serde_content =</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3285,7 +3285,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    TupleMode::DifferentiateNewtype &#x2F;&#x2F; separate match on NewtypeOrTuple below</pre>
+                <pre class="has-background-success-light py-0 px-2">                    TupleMode::DifferentiateNewtype // separate match on NewtypeOrTuple below</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3317,7 +3317,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    TupleMode::ImpreciseTupleOrNewtype &#x2F;&#x2F; Tuple and NewtypeOrTuple match equally</pre>
+                <pre class="has-background-success-light py-0 px-2">                    TupleMode::ImpreciseTupleOrNewtype // Tuple and NewtypeOrTuple match equally</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3392,8 +3392,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="64">
-                64
+                role="cell" aria-label="8128">
+                8128
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -3413,7 +3413,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; serde&#x27;s Content type needs the ident for unit variants</pre>
+                <pre class="has-background-white py-0 px-2">                // serde&#39;s Content type needs the ident for unit variants</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3472,8 +3472,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="627">
-                627
+                role="cell" aria-label="3127">
+                3127
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -3493,7 +3493,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; serde&#x27;s Content type uses a singleton map encoding for enums</pre>
+                <pre class="has-background-white py-0 px-2">                // serde&#39;s Content type uses a singleton map encoding for enums</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3637,7 +3637,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; giving no name results in worse errors but is necessary here</pre>
+                <pre class="has-background-white py-0 px-2">                // giving no name results in worse errors but is necessary here</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3701,7 +3701,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; deserialize a newtype struct or variant</pre>
+                <pre class="has-background-white py-0 px-2">                // deserialize a newtype struct or variant</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3717,7 +3717,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                self.parser.consume_char(&#x27;(&#x27;);</pre>
+                <pre class="has-background-success-light py-0 px-2">                self.parser.consume_char(&#39;(&#39;);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -3797,7 +3797,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                if self.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                if self.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4005,7 +4005,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; first argument is technically incorrect, but ignored anyway</pre>
+                <pre class="has-background-white py-0 px-2">                // first argument is technically incorrect, but ignored anyway</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4197,7 +4197,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4437,7 +4437,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; Called from</pre>
+                <pre class="has-background-white py-0 px-2">    /// Called from</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4453,7 +4453,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`deserialize_struct`][serde::Deserializer::deserialize_struct],</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`deserialize_struct`][serde::Deserializer::deserialize_struct],</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4469,7 +4469,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`struct_variant`][serde::de::VariantAccess::struct_variant], and</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`struct_variant`][serde::de::VariantAccess::struct_variant], and</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4485,7 +4485,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; [`handle_any_struct`][Self::handle_any_struct]. Handles</pre>
+                <pre class="has-background-white py-0 px-2">    /// [`handle_any_struct`][Self::handle_any_struct]. Handles</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4501,7 +4501,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; deserialising the enclosing parentheses and everything in between.</pre>
+                <pre class="has-background-white py-0 px-2">    /// deserialising the enclosing parentheses and everything in between.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4517,7 +4517,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">    ///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4533,7 +4533,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F;&#x2F; This method assumes there is no struct name identifier left.</pre>
+                <pre class="has-background-white py-0 px-2">    /// This method assumes there is no struct name identifier left.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4581,7 +4581,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        name_for_pretty_errors_only: &amp;&#x27;static str,</pre>
+                <pre class="has-background-success-light py-0 px-2">        name_for_pretty_errors_only: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4645,7 +4645,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4677,7 +4677,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.newtype_variant || self.parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.newtype_variant || self.parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -4784,8 +4784,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="9466">
-                9466
+                role="cell" aria-label="984">
+                984
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -5013,7 +5013,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if old_newtype_variant || self.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if old_newtype_variant || self.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5221,7 +5221,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::Deserializer&lt;&#x27;de&gt; for &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::Deserializer&lt;&#39;de&gt; for &amp;&#39;a mut Deserializer&lt;&#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5301,7 +5301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5349,7 +5349,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.parser.check_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.parser.check_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5365,7 +5365,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; newtype variant wraps the unit type &#x2F; a unit struct without name</pre>
+                <pre class="has-background-white py-0 px-2">                // newtype variant wraps the unit type / a unit struct without name</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5525,7 +5525,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; newtype variant wraps a named struct</pre>
+                <pre class="has-background-white py-0 px-2">                    // newtype variant wraps a named struct</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5541,7 +5541,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; giving no name results in worse errors but is necessary here</pre>
+                <pre class="has-background-white py-0 px-2">                    // giving no name results in worse errors but is necessary here</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5605,7 +5605,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; newtype variant wraps a tuple (struct)</pre>
+                <pre class="has-background-white py-0 px-2">                    // newtype variant wraps a tuple (struct)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5621,7 +5621,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    &#x2F;&#x2F; first argument is technically incorrect, but ignored anyway</pre>
+                <pre class="has-background-white py-0 px-2">                    // first argument is technically incorrect, but ignored anyway</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5669,7 +5669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; StructType::Unit is impossible with NewtypeMode::InsideNewtype</pre>
+                <pre class="has-background-white py-0 px-2">                // StructType::Unit is impossible with NewtypeMode::InsideNewtype</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5685,7 +5685,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                &#x2F;&#x2F; StructType::AnyTuple is impossible with TupleMode::DifferentiateNewtype</pre>
+                <pre class="has-background-white py-0 px-2">                // StructType::AnyTuple is impossible with TupleMode::DifferentiateNewtype</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5695,13 +5695,13 @@
                 <a href="#354">354</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1590">
-                1590
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                StructType::NewtypeTuple | _ =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                StructType::NewtypeTuple | _ =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5711,13 +5711,13 @@
                 <a href="#355">355</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1590">
-                1590
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    &#x2F;&#x2F; continue as usual with the inner content of the newtype variant</pre>
+                <pre class="has-background-white py-0 px-2">                    // continue as usual with the inner content of the newtype variant</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -5743,13 +5743,13 @@
                 <a href="#357">357</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1590">
-                1590
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                }</pre>
+                <pre class="has-background-white py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6197,7 +6197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; `skip_identifier` does not change state if it fails</pre>
+                <pre class="has-background-white py-0 px-2">        // `skip_identifier` does not change state if it fails</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6325,7 +6325,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;(&#x27; =&gt; self.handle_any_struct(visitor, None),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;(&#39; =&gt; self.handle_any_struct(visitor, None),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6341,7 +6341,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;[&#x27; =&gt; self.deserialize_seq(visitor),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;[&#39; =&gt; self.deserialize_seq(visitor),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6357,7 +6357,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;{&#x27; =&gt; self.deserialize_map(visitor),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;{&#39; =&gt; self.deserialize_map(visitor),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6367,13 +6367,13 @@
                 <a href="#396">396</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="9678987">
-                9678987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;0&#x27;..=&#x27;9&#x27; | &#x27;+&#x27; | &#x27;-&#x27; | &#x27;.&#x27; | &#x27;b&#x27; =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">            &#39;0&#39;..=&#39;9&#39; | &#39;+&#39; | &#39;-&#39; | &#39;.&#39; | &#39;b&#39; =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6389,7 +6389,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                if self.parser.check_char(&#x27;b&#x27;) &amp;&amp; !self.parser.src().starts_with(&quot;b&#x27;&quot;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">                if self.parser.check_char(&#39;b&#39;) &amp;&amp; !self.parser.src().starts_with(&quot;b&#39;&quot;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6623,13 +6623,13 @@
                 <a href="#412">412</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="938">
+                938
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                            &quot;end&quot;,</pre>
+                <pre class="has-background-success-light py-0 px-2">                            &quot;end&quot;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6655,13 +6655,13 @@
                 <a href="#414">414</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="938">
+                938
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                        ));</pre>
+                <pre class="has-background-success-light py-0 px-2">                        ));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6805,7 +6805,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;&quot;&#x27; | &#x27;r&#x27; =&gt; self.deserialize_string(visitor),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;&quot;&#39; | &#39;r&#39; =&gt; self.deserialize_string(visitor),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6821,7 +6821,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &#x27;\&#x27;&#x27; =&gt; self.deserialize_char(visitor),</pre>
+                <pre class="has-background-success-light py-0 px-2">            &#39;\&#39;&#39; =&gt; self.deserialize_char(visitor),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -6933,7 +6933,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7045,7 +7045,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7157,7 +7157,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7269,7 +7269,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7381,7 +7381,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7509,7 +7509,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7621,7 +7621,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7733,7 +7733,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7845,7 +7845,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -7957,7 +7957,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8085,7 +8085,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8197,7 +8197,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8309,7 +8309,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8421,7 +8421,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8533,7 +8533,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8693,7 +8693,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8805,7 +8805,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8917,7 +8917,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -8949,7 +8949,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.parser.check_char(&#x27;[&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.parser.check_char(&#39;[&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9157,7 +9157,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9269,7 +9269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; `Some` without its parentheses must not fall through to</pre>
+                <pre class="has-background-white py-0 px-2">            // `Some` without its parentheses must not fall through to</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9285,7 +9285,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; `implicit_some`, which would silently drop the consumed `Some`</pre>
+                <pre class="has-background-white py-0 px-2">            // `implicit_some`, which would silently drop the consumed `Some`</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9301,7 +9301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if !self.parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if !self.parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9573,7 +9573,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9765,7 +9765,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; In Serde, unit means an anonymous value containing no data.</pre>
+                <pre class="has-background-white py-0 px-2">    // In Serde, unit means an anonymous value containing no data.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9813,7 +9813,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -9989,7 +9989,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn deserialize_unit_struct&lt;V&gt;(self, name: &amp;&#x27;static str, visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn deserialize_unit_struct&lt;V&gt;(self, name: &amp;&#39;static str, visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10021,7 +10021,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10261,7 +10261,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn deserialize_newtype_struct&lt;V&gt;(self, name: &amp;&#x27;static str, visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn deserialize_newtype_struct&lt;V&gt;(self, name: &amp;&#39;static str, visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10293,7 +10293,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10655,13 +10655,13 @@
                 <a href="#664">664</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="24356">
-                24356
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                .map_err(|_| Error::ExpectedRawValue);</pre>
+                <pre class="has-background-white py-0 px-2">                .map_err(|_| Error::ExpectedRawValue);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10869,7 +10869,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -10949,7 +10949,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11173,7 +11173,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11237,7 +11237,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#x27;[&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#39;[&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11333,7 +11333,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#x27;]&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#39;]&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11525,7 +11525,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11557,7 +11557,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.newtype_variant || self.parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.newtype_variant || self.parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11701,7 +11701,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if old_newtype_variant || self.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if old_newtype_variant || self.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11893,7 +11893,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#x27;static str,</pre>
+                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -11973,7 +11973,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12229,7 +12229,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12277,7 +12277,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        impl&lt;&#x27;de, V: Visitor&lt;&#x27;de&gt;&gt; core::fmt::Display for VisitorExpecting&lt;&amp;&#x27;_ V&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">        impl&lt;&#39;de, V: Visitor&lt;&#39;de&gt;&gt; core::fmt::Display for VisitorExpecting&lt;&amp;&#39;_ V&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12405,7 +12405,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; TODO: Avoid allocating to perform this check.</pre>
+                <pre class="has-background-white py-0 px-2">        // TODO: Avoid allocating to perform this check.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12581,7 +12581,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#x27;{&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.parser.consume_char(&#39;{&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12677,7 +12677,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#x27;}&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.parser.consume_char(&#39;}&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12869,7 +12869,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#x27;static str,</pre>
+                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12885,7 +12885,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fields: &amp;&#x27;static [&amp;&#x27;static str],</pre>
+                <pre class="has-background-success-light py-0 px-2">        fields: &amp;&#39;static [&amp;&#39;static str],</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12949,7 +12949,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -12981,7 +12981,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; `RangeInclusive` used `last` as field name before it was renamed to `end` in a newer Rust version</pre>
+                <pre class="has-background-white py-0 px-2">        // `RangeInclusive` used `last` as field name before it was renamed to `end` in a newer Rust version</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13503,13 +13503,13 @@
                 <a href="#842">842</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="72">
+                72
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                ));</pre>
+                <pre class="has-background-success-light py-0 px-2">                ));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -13989,7 +13989,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; `last` is the old field name for `RangeToInclusive`, replaced by `end` in a newer Rust version</pre>
+                <pre class="has-background-white py-0 px-2">        // `last` is the old field name for `RangeToInclusive`, replaced by `end` in a newer Rust version</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14405,7 +14405,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#x27;static str,</pre>
+                <pre class="has-background-success-light py-0 px-2">        name: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14421,7 +14421,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        _variants: &amp;&#x27;static [&amp;&#x27;static str],</pre>
+                <pre class="has-background-success-light py-0 px-2">        _variants: &amp;&#39;static [&amp;&#39;static str],</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14485,7 +14485,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14591,13 +14591,13 @@
                 <a href="#910">910</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="18">
-                18
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                expected,</pre>
+                <pre class="has-background-white py-0 px-2">                expected,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14607,13 +14607,13 @@
                 <a href="#911">911</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="18">
-                18
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                found,</pre>
+                <pre class="has-background-white py-0 px-2">                found,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14821,7 +14821,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -14997,7 +14997,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15269,7 +15269,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Terminator::Map | Terminator::MapAsStruct =&gt; &#x27;}&#x27;,</pre>
+                <pre class="has-background-success-light py-0 px-2">            Terminator::Map | Terminator::MapAsStruct =&gt; &#39;}&#39;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15285,7 +15285,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Terminator::Tuple | Terminator::Struct =&gt; &#x27;)&#x27;,</pre>
+                <pre class="has-background-success-light py-0 px-2">            Terminator::Tuple | Terminator::Struct =&gt; &#39;)&#39;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15301,7 +15301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Terminator::Seq =&gt; &#x27;]&#x27;,</pre>
+                <pre class="has-background-success-light py-0 px-2">            Terminator::Seq =&gt; &#39;]&#39;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15381,7 +15381,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">struct CommaSeparated&lt;&#x27;a, &#x27;de: &#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">struct CommaSeparated&lt;&#39;a, &#39;de: &#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15397,7 +15397,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    de: &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15493,7 +15493,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a, &#x27;de&gt; CommaSeparated&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a, &#39;de&gt; CommaSeparated&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15509,7 +15509,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn new(terminator: Terminator, de: &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt;) -&gt; Self {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn new(terminator: Terminator, de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15765,7 +15765,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; Trailing comma, maybe has a next element</pre>
+                <pre class="has-background-white py-0 px-2">            // Trailing comma, maybe has a next element</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15797,7 +15797,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; No trailing comma but terminator</pre>
+                <pre class="has-background-white py-0 px-2">            // No trailing comma but terminator</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -15829,7 +15829,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            &#x2F;&#x2F; No trailing comma or terminator</pre>
+                <pre class="has-background-white py-0 px-2">            // No trailing comma or terminator</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16117,7 +16117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    end_key: &amp;&#x27;static str,</pre>
+                <pre class="has-background-white py-0 px-2">    end_key: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16245,7 +16245,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        end_key: &amp;&#x27;static str,</pre>
+                <pre class="has-background-success-light py-0 px-2">        end_key: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16453,7 +16453,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de&gt; de::MapAccess&lt;&#x27;de&gt; for RangeMapAccess {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for RangeMapAccess {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16501,7 +16501,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -16757,7 +16757,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17397,7 +17397,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de&gt; de::MapAccess&lt;&#x27;de&gt; for RangeFromMapAccess {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for RangeFromMapAccess {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17445,7 +17445,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17573,7 +17573,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17845,7 +17845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    end_key: &amp;&#x27;static str,</pre>
+                <pre class="has-background-white py-0 px-2">    end_key: &amp;&#39;static str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -17941,7 +17941,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn new(end: crate::value::Number, end_key: &amp;&#x27;static str, exts: Extensions) -&gt; Self {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn new(end: crate::value::Number, end_key: &amp;&#39;static str, exts: Extensions) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18101,7 +18101,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de&gt; de::MapAccess&lt;&#x27;de&gt; for RangeToMapAccess {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for RangeToMapAccess {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18149,7 +18149,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18277,7 +18277,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#x27;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V: de::DeserializeSeed&lt;&#39;de&gt;&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18517,7 +18517,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::SeqAccess&lt;&#x27;de&gt; for CommaSeparated&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::SeqAccess&lt;&#39;de&gt; for CommaSeparated&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18597,7 +18597,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        T: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        T: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18821,7 +18821,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::MapAccess&lt;&#x27;de&gt; for CommaSeparated&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::MapAccess&lt;&#39;de&gt; for CommaSeparated&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -18901,7 +18901,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19237,7 +19237,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19301,7 +19301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.de.parser.consume_char(&#x27;:&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.de.parser.consume_char(&#39;:&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19653,7 +19653,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">struct Enum&lt;&#x27;a, &#x27;de: &#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">struct Enum&lt;&#39;a, &#39;de: &#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19669,7 +19669,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    de: &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19717,7 +19717,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;a, &#x27;de&gt; Enum&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;a, &#39;de&gt; Enum&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19733,7 +19733,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn new(de: &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt;) -&gt; Self {</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn new(de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19813,7 +19813,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::EnumAccess&lt;&#x27;de&gt; for Enum&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::EnumAccess&lt;&#39;de&gt; for Enum&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -19909,7 +19909,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20069,7 +20069,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::VariantAccess&lt;&#x27;de&gt; for Enum&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::VariantAccess&lt;&#39;de&gt; for Enum&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20213,7 +20213,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        T: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        T: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20309,7 +20309,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if self.de.parser.consume_char(&#x27;(&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">        if self.de.parser.consume_char(&#39;(&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20496,8 +20496,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="547">
-                547
+                role="cell" aria-label="131">
+                131
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -20613,7 +20613,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            if self.de.parser.consume_char(&#x27;)&#x27;) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            if self.de.parser.consume_char(&#39;)&#39;) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20805,7 +20805,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20917,7 +20917,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn struct_variant&lt;V&gt;(self, _fields: &amp;&#x27;static [&amp;&#x27;static str], visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn struct_variant&lt;V&gt;(self, _fields: &amp;&#39;static [&amp;&#39;static str], visitor: V) -&gt; Result&lt;V::Value&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -20949,7 +20949,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21072,8 +21072,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="129">
-                129
+                role="cell" aria-label="57">
+                57
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21152,8 +21152,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4118">
-                4118
+                role="cell" aria-label="41144">
+                41144
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21183,13 +21183,13 @@
                 <a href="#1322">1322</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4118">
-                4118
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            expected,</pre>
+                <pre class="has-background-white py-0 px-2">            expected,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21199,13 +21199,13 @@
                 <a href="#1323">1323</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="4118">
-                4118
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            found,</pre>
+                <pre class="has-background-white py-0 px-2">            found,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21509,7 +21509,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F; Note: OnceLock is only stable with MSRV 1.70 and requires std</pre>
+                <pre class="has-background-white py-0 px-2">// Note: OnceLock is only stable with MSRV 1.70 and requires std</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21808,8 +21808,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21824,8 +21824,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21856,8 +21856,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21872,8 +21872,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21888,8 +21888,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21904,8 +21904,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21920,8 +21920,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21936,8 +21936,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="27058">
-                27058
+                role="cell" aria-label="27681">
+                27681
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -21967,13 +21967,13 @@
                 <a href="#1371">1371</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                Err(actual) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                Err(actual) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21983,13 +21983,13 @@
                 <a href="#1372">1372</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    &#x2F;&#x2F; SAFETY: `new_ptr` was created via `Box::into_raw` above and lost the CAS race, so it is safe to deallocate.</pre>
+                <pre class="has-background-white py-0 px-2">                    // SAFETY: `new_ptr` was created via `Box::into_raw` above and lost the CAS race, so it is safe to deallocate.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -21999,13 +21999,13 @@
                 <a href="#1373">1373</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    unsafe {</pre>
+                <pre class="has-background-white py-0 px-2">                    unsafe {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22016,8 +22016,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                role="cell" aria-label="4111">
+                4111
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -22031,13 +22031,13 @@
                 <a href="#1375">1375</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    }</pre>
+                <pre class="has-background-white py-0 px-2">                    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22048,8 +22048,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                role="cell" aria-label="4111">
+                4111
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -22063,13 +22063,13 @@
                 <a href="#1377">1377</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3488">
-                3488
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                }</pre>
+                <pre class="has-background-white py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22096,8 +22096,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="596998">
-                596998
+                role="cell" aria-label="596375">
+                596375
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -22117,7 +22117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; SAFETY: `ptr` points to a valid, leaked `T` stored in the atomic static that lives for `&#x27;static`.</pre>
+                <pre class="has-background-white py-0 px-2">        // SAFETY: `ptr` points to a valid, leaked `T` stored in the atomic static that lives for `&#39;static`.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22197,7 +22197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">struct SerdeEnumContent&lt;&#x27;a, &#x27;de: &#x27;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">struct SerdeEnumContent&lt;&#39;a, &#39;de: &#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22213,7 +22213,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    de: &amp;&#x27;a mut Deserializer&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22229,7 +22229,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    ident: Option&lt;&amp;&#x27;a str&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    ident: Option&lt;&amp;&#39;a str&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22277,7 +22277,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#x27;de, &#x27;a&gt; de::MapAccess&lt;&#x27;de&gt; for SerdeEnumContent&lt;&#x27;a, &#x27;de&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::MapAccess&lt;&#39;de&gt; for SerdeEnumContent&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22357,7 +22357,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22416,8 +22416,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="939">
-                939
+                role="cell" aria-label="623">
+                623
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -22431,13 +22431,13 @@
                 <a href="#1400">1400</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="939">
-                939
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            .transpose()</pre>
+                <pre class="has-background-white py-0 px-2">            .transpose()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22517,7 +22517,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22949,7 +22949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#x27;de&gt; de::Deserializer&lt;&#x27;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22992,12 +22992,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10470">
-                10470
+                role="cell" aria-label="10467">
+                10467
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V: Visitor&lt;&#x27;de&gt;&gt;(self, _visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V: Visitor&lt;&#39;de&gt;&gt;(self, _visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23008,8 +23008,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10470">
-                10470
+                role="cell" aria-label="10467">
+                10467
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23024,8 +23024,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10470">
-                10470
+                role="cell" aria-label="10467">
+                10467
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23519,13 +23519,13 @@
                 <a href="#1468">1468</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            Ok(UntaggedEnum::A(void) | UntaggedEnum::B(void)) =&gt; match void {},</pre>
+                <pre class="has-background-white py-0 px-2">            Ok(UntaggedEnum::A(void) | UntaggedEnum::B(void)) =&gt; match void {},</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23536,8 +23536,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10470">
-                10470
+                role="cell" aria-label="10467">
+                10467
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23552,8 +23552,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10470">
-                10470
+                role="cell" aria-label="10467">
+                10467
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23845,7 +23845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#x27;de&gt; de::Deserializer&lt;&#x27;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23888,8 +23888,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23904,8 +23904,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23920,12 +23920,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            V: Visitor&lt;&#x27;de&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">            V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23952,8 +23952,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -23968,8 +23968,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24117,7 +24117,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#x27;de&gt; de::MapAccess&lt;&#x27;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24160,12 +24160,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fn next_key_seed&lt;K: DeserializeSeed&lt;&#x27;de&gt;&gt;(</pre>
+                <pre class="has-background-success-light py-0 px-2">        fn next_key_seed&lt;K: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24176,8 +24176,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24192,8 +24192,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24208,8 +24208,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24224,8 +24224,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24240,8 +24240,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24293,7 +24293,7 @@
             </div>
             <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn next_value_seed&lt;V: DeserializeSeed&lt;&#x27;de&gt;&gt;(</pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn next_value_seed&lt;V: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24784,8 +24784,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24800,8 +24800,8 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="16588">
-                16588
+                role="cell" aria-label="17214">
+                17214
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
@@ -24901,7 +24901,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; Trim the plain (non-comment) whitespace around a `RawValue`, so that</pre>
+                <pre class="has-background-white py-0 px-2">/// Trim the plain (non-comment) whitespace around a `RawValue`, so that</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24917,7 +24917,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; re-serialising it, e.g. with pretty-printing, does not accumulate whitespace.</pre>
+                <pre class="has-background-white py-0 px-2">/// re-serialising it, e.g. with pretty-printing, does not accumulate whitespace.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24933,7 +24933,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; Comments are kept, and whitespace is only trimmed from the end if that does</pre>
+                <pre class="has-background-white py-0 px-2">/// Comments are kept, and whitespace is only trimmed from the end if that does</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24949,7 +24949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; not leave an unclosed line comment behind.</pre>
+                <pre class="has-background-white py-0 px-2">/// not leave an unclosed line comment behind.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24965,7 +24965,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F;</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24981,7 +24981,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; `src_before` is the source from the start of the whitespace before the value,</pre>
+                <pre class="has-background-white py-0 px-2">/// `src_before` is the source from the start of the whitespace before the value,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24997,7 +24997,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; `src_value_end` the source right after the value (before the trailing</pre>
+                <pre class="has-background-white py-0 px-2">/// `src_value_end` the source right after the value (before the trailing</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25013,7 +25013,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">&#x2F;&#x2F;&#x2F; whitespace), and `src_after` the source after the trailing whitespace.</pre>
+                <pre class="has-background-white py-0 px-2">/// whitespace), and `src_after` the source after the trailing whitespace.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25029,7 +25029,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">fn trim_raw_value_whitespace&lt;&#x27;a&gt;(</pre>
+                <pre class="has-background-success-light py-0 px-2">fn trim_raw_value_whitespace&lt;&#39;a&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25045,7 +25045,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    src_before: &amp;&#x27;a str,</pre>
+                <pre class="has-background-success-light py-0 px-2">    src_before: &amp;&#39;a str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25093,7 +25093,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">) -&gt; &amp;&#x27;a str {</pre>
+                <pre class="has-background-success-light py-0 px-2">) -&gt; &amp;&#39;a str {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25221,7 +25221,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; Only the (trimmed) trailing whitespace needs to be re-parsed to find out</pre>
+                <pre class="has-background-white py-0 px-2">    // Only the (trimmed) trailing whitespace needs to be re-parsed to find out</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25237,7 +25237,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    &#x2F;&#x2F; if it ends in a line comment that the trimmed whitespace would leave open</pre>
+                <pre class="has-background-white py-0 px-2">    // if it ends in a line comment that the trimmed whitespace would leave open</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25269,7 +25269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        &#x2F;&#x2F; Keep the whitespace up to and including the line break that closes the comment</pre>
+                <pre class="has-background-white py-0 px-2">        // Keep the whitespace up to and including the line break that closes the comment</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25301,7 +25301,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        end += rest.find(&#x27;\n&#x27;).map_or(rest.len(), |i| i + 1);</pre>
+                <pre class="has-background-success-light py-0 px-2">        end += rest.find(&#39;\n&#39;).map_or(rest.len(), |i| i + 1);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25370,9 +25370,11 @@
         </div></div>
 </div>
         <footer class="footer">
-            <div class="content has-text-centered">
-                <p class="heading">Date: 2026-11-08 10:50</p>
-            </div>
+            
+                <div class="content has-text-centered">
+                    <p class="heading">Date: 2026-11-29 05:39</p>
+                </div>
+            
         </footer>
     </body>
 </html>
