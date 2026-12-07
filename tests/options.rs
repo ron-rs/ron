@@ -57,7 +57,9 @@ fn single_default_extension() {
     let ser = ron
         .to_string_pretty(
             &de,
-            PrettyConfig::default().extensions(Extensions::UNWRAP_NEWTYPES),
+            PrettyConfig::default()
+                .new_line("\n")
+                .extensions(Extensions::UNWRAP_NEWTYPES),
         )
         .unwrap();
 

@@ -49,7 +49,7 @@ fn serialize_field() {
         ],
     );
 
-    let mut config = PrettyConfig::default();
+    let mut config = PrettyConfig::default().new_line("\n");
 
     config
         .path_meta

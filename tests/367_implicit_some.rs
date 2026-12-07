@@ -183,6 +183,7 @@ fn fuzzer_found_issues() {
     let ser_some = ron::ser::to_string_pretty(
         &Some(Some_()),
         ron::ser::PrettyConfig::default()
+            .new_line("\n")
             .struct_names(true)
             .extensions(ron::extensions::Extensions::IMPLICIT_SOME),
     )
@@ -192,6 +193,7 @@ fn fuzzer_found_issues() {
     let ser_none = ron::ser::to_string_pretty(
         &Some(None_()),
         ron::ser::PrettyConfig::default()
+            .new_line("\n")
             .struct_names(true)
             .extensions(ron::extensions::Extensions::IMPLICIT_SOME),
     )

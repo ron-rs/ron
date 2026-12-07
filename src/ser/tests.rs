@@ -275,6 +275,22 @@ fn recursion_limit() {
     );
 }
 
+#[test]
+fn test_pretty_config_default_new_line() {
+    // The default new line is platform-dependent, so tests comparing exact
+    // strings must set `new_line` explicitly to be deterministic.
+    let expected_new_line = if cfg!(target_os = "windows") {
+        "\r\n"
+    } else {
+        "\n"
+    };
+
+    assert_eq!(
+        super::PrettyConfig::default().new_line.as_ref(),
+        expected_new_line
+    );
+}
+
 fn check_to_string_writer<T: ?Sized + serde::Serialize>(val: &T, check: &str, check_pretty: &str) {
     let ron_str = super::to_string(val).unwrap();
     assert_eq!(ron_str, check);
@@ -282,6 +298,7 @@ fn check_to_string_writer<T: ?Sized + serde::Serialize>(val: &T, check: &str, ch
     let ron_str_pretty = super::to_string_pretty(
         val,
         super::PrettyConfig::default()
+            .new_line("\n")
             .struct_names(true)
             .compact_structs(true),
     )
@@ -299,6 +316,7 @@ fn check_to_string_writer<T: ?Sized + serde::Serialize>(val: &T, check: &str, ch
             &mut ron_writer_pretty,
             val,
             super::PrettyConfig::default()
+                .new_line("\n")
                 .struct_names(true)
                 .compact_structs(true),
         )

@@ -13,7 +13,10 @@ struct Point {
 #[test]
 fn test_struct_names() {
     let value = Point { x: 1.0, y: 2.0 };
-    let struct_name = to_string_pretty(&value, PrettyConfig::default().struct_names(true));
+    let struct_name = to_string_pretty(
+        &value,
+        PrettyConfig::default().new_line("\n").struct_names(true),
+    );
     assert_eq!(
         struct_name,
         Ok("Point(\n    x: 1.0,\n    y: 2.0,\n)".to_string())
