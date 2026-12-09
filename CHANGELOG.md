@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Sped up serialising escaped strings by writing runs of printable ASCII in one go instead of escaping each character separately ([#657](https://github.com/ron-rs/ron/pull/657))
 - Sped up parsing by skipping keyword, string literal and `inf`/`NaN` prefix checks that cannot match the first byte of the input ([#659](https://github.com/ron-rs/ron/pull/659))
+- Reduced the LLVM IR size and compile time of the serializer by buffering its output in a `String` and flushing it to the writer, so that the `Compound` serializer is no longer monomorphised once per writer type ([#239](https://github.com/ron-rs/ron/issues/239))
 
 ## [0.12.3] - 2026-10-28
 

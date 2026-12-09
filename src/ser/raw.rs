@@ -1,20 +1,20 @@
-use core::fmt;
+use core::fmt::Write as _;
 
 use serde::{ser, Serialize};
 
 use super::{Error, Result};
 
-pub struct Serializer<'a, W: fmt::Write> {
-    ser: &'a mut super::Serializer<W>,
+pub struct Serializer<'a> {
+    ser: &'a mut super::SerializerState,
 }
 
-impl<'a, W: fmt::Write> Serializer<'a, W> {
-    pub fn new(ser: &'a mut super::Serializer<W>) -> Self {
+impl<'a> Serializer<'a> {
+    pub(super) fn new(ser: &'a mut super::SerializerState) -> Self {
         Self { ser }
     }
 }
 
-impl<'a, W: fmt::Write> ser::Serializer for Serializer<'a, W> {
+impl ser::Serializer for Serializer<'_> {
     type Error = Error;
     type Ok = ();
     type SerializeMap = ser::Impossible<(), Error>;
