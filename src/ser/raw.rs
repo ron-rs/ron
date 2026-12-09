@@ -9,7 +9,7 @@ pub struct Serializer<'a> {
 }
 
 impl<'a> Serializer<'a> {
-    pub fn new(ser: &'a mut super::SerializerState) -> Self {
+    pub(super) fn new(ser: &'a mut super::SerializerState) -> Self {
         Self { ser }
     }
 }
