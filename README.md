@@ -190,6 +190,7 @@ also enables `std`; ensure other dependencies do not enable RON's or Serde's
 | -------------- | ------------------------------------------------------------------------ |
 | IntelliJ       | [intellij-ron](https://github.com/ron-rs/intellij-ron)                   |
 | VS Code        | [a5huynh/vscode-ron](https://github.com/a5huynh/vscode-ron)              |
+| VS Code        | [xpe/vscode-ron](https://github.com/xpe/vscode-ron)                      |
 | Sublime Text   | [RON](https://packagecontrol.io/packages/RON)                            |
 | Atom           | [language-ron](https://atom.io/packages/language-ron)                    |
 | Vim            | [ron-rs/ron.vim](https://github.com/ron-rs/ron.vim)                      |
