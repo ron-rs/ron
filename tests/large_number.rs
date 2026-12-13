@@ -15,7 +15,7 @@ fn test_large_number() {
 #[test]
 fn test_large_integer_to_float() {
     use ron::value::Number;
-    let test_var = std::u64::MAX as u128 + 1;
+    let test_var = u64::MAX as u128 + 1;
     let test_ser = test_var.to_string();
     let test_deser = ron::de::from_str::<Value>(&test_ser);
 
