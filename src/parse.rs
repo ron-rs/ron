@@ -525,13 +525,13 @@ impl<'a> Parser<'a> {
 
     pub fn any_number(&mut self) -> Result<Number> {
         if self.consume_ident("inf") || self.consume_ident("inff32") {
-            return Ok(Number::F32(crate::value::F32(core::f32::INFINITY)));
+            return Ok(Number::F32(crate::value::F32(f32::INFINITY)));
         } else if self.consume_ident("inff64") {
-            return Ok(Number::F64(crate::value::F64(core::f64::INFINITY)));
+            return Ok(Number::F64(crate::value::F64(f64::INFINITY)));
         } else if self.consume_ident("NaN") || self.consume_ident("NaNf32") {
-            return Ok(Number::F32(crate::value::F32(core::f32::NAN)));
+            return Ok(Number::F32(crate::value::F32(f32::NAN)));
         } else if self.consume_ident("NaNf64") {
-            return Ok(Number::F64(crate::value::F64(core::f64::NAN)));
+            return Ok(Number::F64(crate::value::F64(f64::NAN)));
         }
 
         if self.next_bytes_is_float() {
