@@ -166,7 +166,7 @@ bool = "true" | "false";
 
 ```ebnf
 option = "None" | option_some;
-option_some = "Some", ws, "(", ws, value, ws, ")";
+option_some = "Some", ws, "(", ws, value, [comma], ws, ")";
 ```
 
 ## Range
