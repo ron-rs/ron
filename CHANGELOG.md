@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Sped up serialising escaped strings by writing runs of printable ASCII in one go instead of escaping each character separately ([#657](https://github.com/ron-rs/ron/pull/657))
 - Sped up parsing by skipping keyword, string literal and `inf`/`NaN` prefix checks that cannot match the first byte of the input ([#659](https://github.com/ron-rs/ron/pull/659))
-- Sped up parsing identifiers (struct field names, enum variants and struct names) by checking only the character after an identifier, instead of scanning the identifier a second time, to suggest a raw identifier ([#668](https://github.com/ron-rs/ron/pull/668))
+- Sped up parsing identifiers (struct field names, enum variants and struct names) by checking only the character after an identifier, instead of scanning the identifier a second time, that a raw identifier should not be suggested ([#668](https://github.com/ron-rs/ron/pull/668))
 
 ## [0.12.3] - 2026-10-28
 
