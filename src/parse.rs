@@ -1083,23 +1083,22 @@ impl<'a> Parser<'a> {
             }
 
             self.next_chars_while_len(is_ident_raw_char)
-        } else if first == 'r' {
-            let std_ident_length = self.next_chars_while_len(is_xid_continue);
-            let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
-
-            if raw_ident_length > std_ident_length {
-                return Err(Error::SuggestRawIdentifier(
-                    self.src()[..raw_ident_length].into(),
-                ));
-            }
-
-            std_ident_length
         } else {
-            let std_ident_length = first.len_utf8()
-                + self.next_chars_while_from_len(first.len_utf8(), is_xid_continue);
-            let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
+            let std_ident_length = if first == 'r' {
+                self.next_chars_while_len(is_xid_continue)
+            } else {
+                first.len_utf8() + self.next_chars_while_from_len(first.len_utf8(), is_xid_continue)
+            };
 
-            if raw_ident_length > std_ident_length {
+            // Every identifier char is also a raw identifier char, so the raw
+            // identifier is longer only if the next char is one of the extra
+            // raw chars. Check that one char instead of scanning the whole
+            // identifier a second time.
+            if matches!(
+                self.src().as_bytes().get(std_ident_length),
+                Some(b'.' | b'+' | b'-')
+            ) {
+                let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
                 return Err(Error::SuggestRawIdentifier(
                     self.src()[..raw_ident_length].into(),
                 ));
