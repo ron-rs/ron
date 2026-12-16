@@ -143,7 +143,10 @@ impl RawValue {
     pub fn from_rust<T: Serialize>(value: &T) -> Result<Box<Self>, Error> {
         let ron = Options::default().to_string(value)?;
 
-        Ok(RawValue::from_boxed_str(ron.into_boxed_str()))
+        // The serializer and deserializer count recursion differently, so the
+        // output must be validated like any other RON before it becomes a
+        // `RawValue`, e.g. to keep `RawValue::trim` from panicking
+        RawValue::from_boxed_ron(ron.into_boxed_str()).map_err(|err| err.code)
     }
 }
 

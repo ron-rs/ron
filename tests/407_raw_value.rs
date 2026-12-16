@@ -141,6 +141,35 @@ fn test_raw_value_from_rust() {
     assert_eq!(raw.get_ron(), "(a:true,b:4.2)");
 }
 
+#[derive(Serialize)]
+struct Nested {
+    inner: Option<Box<Nested>>,
+}
+
+#[test]
+fn test_raw_value_from_rust_exceeding_recursion_limit() {
+    let mut nested = Nested { inner: None };
+    for _ in 0..50 {
+        nested = Nested {
+            inner: Some(Box::new(nested)),
+        };
+    }
+
+    // the serializer accepts this depth, but the deserializer does not
+    let ron = to_string(&nested).unwrap();
+    assert_eq!(
+        RawValue::from_ron(&ron).unwrap_err().code,
+        Error::ExceededRecursionLimit
+    );
+
+    // so a RawValue, which must contain valid RON, cannot be created from it,
+    // which would make e.g. RawValue::trim panic
+    assert_eq!(
+        RawValue::from_rust(&nested).unwrap_err(),
+        Error::ExceededRecursionLimit
+    );
+}
+
 #[test]
 fn test_raw_value_serde_json() {
     let raw = RawValue::from_ron("/* hi */ (None, 4.2) /* bye */").unwrap();
