@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sped up serialising escaped strings by writing runs of printable ASCII in one go instead of escaping each character separately ([#657](https://github.com/ron-rs/ron/pull/657))
 - Sped up parsing by skipping keyword, string literal and `inf`/`NaN` prefix checks that cannot match the first byte of the input ([#659](https://github.com/ron-rs/ron/pull/659))
 - Sped up parsing identifiers (struct field names, enum variants and struct names) by checking only the character after an identifier, instead of scanning the identifier a second time, that a raw identifier should not be suggested ([#668](https://github.com/ron-rs/ron/pull/668))
-- Reduced the LLVM IR size and compile time of the serializer by buffering its output in a `String` and flushing it to the writer, so that the `Compound` serializer is no longer monomorphised once per writer type ([#239](https://github.com/ron-rs/ron/issues/239))
+- Added `ser::Buffered`, a writer adapter that buffers the serializer's output in a `String` and flushes it to the wrapped writer, so that the serializer is monomorphised once for `Buffered` instead of once per writer type, reducing the generated LLVM IR and compile time ([#239](https://github.com/ron-rs/ron/issues/239))
 
 ### Documentation
 

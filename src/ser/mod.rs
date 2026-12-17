@@ -1,6 +1,5 @@
 use alloc::{borrow::Cow, string::String};
 use core::fmt;
-use core::fmt::Write as _;
 
 use serde::{ser, ser::Serialize};
 use serde_derive::{Deserialize, Serialize};
@@ -416,24 +415,8 @@ impl Default for PrettyConfig {
 ///
 /// You can just use [`to_string`] for serializing a value.
 /// If you want it pretty-printed, take a look at [`to_string_pretty`].
-///
-/// The serializer buffers its output in memory and flushes it to the writer
-/// at the end of each serialization step, so the writer may not have received
-/// all of the output until serialization has completed.
 pub struct Serializer<W: fmt::Write> {
-    writer: W,
-    state: SerializerState,
-}
-
-/// The writer-independent serialization state.
-///
-/// All output is buffered in `output` and only written to the
-/// [`Serializer`]'s writer when the buffer is flushed. Since the
-/// [`Compound`] serializer implementations only ever write into this
-/// buffer, they are monomorphised once instead of once per writer type,
-/// which keeps the generated LLVM IR small.
-struct SerializerState {
-    output: String,
+    output: W,
     pretty: Option<(PrettyConfig, Pretty)>,
     default_extensions: Extensions,
     is_empty: Option<bool>,
@@ -470,8 +453,6 @@ impl<W: fmt::Write> Serializer<W> {
         config: Option<PrettyConfig>,
         options: &Options,
     ) -> Result<Self> {
-        let mut output = String::new();
-
         if let Some(conf) = &config {
             if !conf.new_line.chars().all(is_whitespace_char) {
                 return Err(Error::Message(String::from(
@@ -492,88 +473,63 @@ impl<W: fmt::Write> Serializer<W> {
             let non_default_extensions = !options.default_extensions;
 
             for (extension_name, _) in (non_default_extensions & conf.extensions).iter_names() {
-                write!(output, "#![enable({})]", extension_name.to_lowercase())?;
-                output.push_str(&conf.new_line);
+                write!(writer, "#![enable({})]", extension_name.to_lowercase())?;
+                writer.write_str(&conf.new_line)?;
             }
         };
-
-        writer.write_str(&output)?;
-
         Ok(Serializer {
-            writer,
-            state: SerializerState {
-                output: String::new(),
-                pretty: config.map(|conf| (conf, Pretty { indent: 0 })),
-                default_extensions: options.default_extensions,
-                is_empty: None,
-                newtype_variant: false,
-                recursion_limit: options.recursion_limit,
-                implicit_some_depth: 0,
-            },
+            output: writer,
+            pretty: config.map(|conf| (conf, Pretty { indent: 0 })),
+            default_extensions: options.default_extensions,
+            is_empty: None,
+            newtype_variant: false,
+            recursion_limit: options.recursion_limit,
+            implicit_some_depth: 0,
         })
     }
 
     /// Unwrap the `Writer` from the `Serializer`.
     #[inline]
-    pub fn into_inner(mut self) -> W {
-        // Best-effort flush of any output still buffered, e.g. after an error
-        // or when a `Compound` was dropped without calling `end`.
-        let _ = self.writer.write_str(&self.state.output);
-        self.writer
+    pub fn into_inner(self) -> W {
+        self.output
     }
 
-    /// Flushes the buffered output to the writer.
-    fn flush(&mut self) -> Result<()> {
-        self.writer.write_str(&self.state.output)?;
-        self.state.output.clear();
-        Ok(())
-    }
-}
-
-impl SerializerState {
-    #[inline]
     fn separate_tuple_members(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.separate_tuple_members)
     }
 
-    #[inline]
     fn compact_arrays(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.compact_arrays)
     }
 
-    #[inline]
     fn compact_structs(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.compact_structs)
     }
 
-    #[inline]
     fn compact_maps(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.compact_maps)
     }
 
-    #[inline]
     fn number_suffixes(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.number_suffixes)
     }
 
-    #[inline]
     fn compact_ranges(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.compact_ranges)
     }
 
-    #[inline]
     fn extensions(&self) -> Extensions {
         self.default_extensions
             | self
@@ -582,14 +538,12 @@ impl SerializerState {
                 .map_or(Extensions::empty(), |(ref config, _)| config.extensions)
     }
 
-    #[inline]
     fn escape_strings(&self) -> bool {
         self.pretty
             .as_ref()
             .map_or(true, |(ref config, _)| config.escape_strings)
     }
 
-    #[inline]
     fn start_indent(&mut self) -> Result<()> {
         if let Some((ref config, ref mut pretty)) = self.pretty {
             pretty.indent += 1;
@@ -604,7 +558,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn indent(&mut self) -> fmt::Result {
         if let Some((ref config, ref pretty)) = self.pretty {
             indent(&mut self.output, config, pretty)?;
@@ -612,7 +565,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn end_indent(&mut self) -> fmt::Result {
         if let Some((ref config, ref mut pretty)) = self.pretty {
             if pretty.indent <= config.depth_limit {
@@ -631,7 +583,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_escaped_str(&mut self, value: &str) -> fmt::Result {
         self.output.write_char('"')?;
         let mut scalar = [0u8; 4];
@@ -660,7 +611,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_unescaped_or_raw_str(&mut self, value: &str) -> fmt::Result {
         if value.contains('"') || value.contains('\\') {
             let (_, num_consecutive_hashes) =
@@ -683,7 +633,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_escaped_byte_str(&mut self, value: &[u8]) -> fmt::Result {
         self.output.write_str("b\"")?;
         for c in value.iter().flat_map(|c| core::ascii::escape_default(*c)) {
@@ -693,7 +642,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_unescaped_or_raw_byte_str(&mut self, value: &str) -> fmt::Result {
         if value.contains('"') || value.contains('\\') {
             let (_, num_consecutive_hashes) =
@@ -716,7 +664,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_sint(&mut self, value: impl Into<LargeSInt>, suffix: &str) -> Result<()> {
         // TODO optimize
         write!(self.output, "{}", value.into())?;
@@ -728,7 +675,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_uint(&mut self, value: impl Into<LargeUInt>, suffix: &str) -> Result<()> {
         // TODO optimize
         write!(self.output, "{}", value.into())?;
@@ -740,7 +686,6 @@ impl SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn write_identifier(&mut self, name: &str) -> Result<()> {
         self.validate_identifier(name)?;
         let mut chars = name.chars();
@@ -759,7 +704,6 @@ impl SerializerState {
     }
 
     #[allow(clippy::unused_self)]
-    #[inline]
     fn validate_identifier(&self, name: &str) -> Result<()> {
         if name.is_empty() || !name.chars().all(is_ident_raw_char) {
             return Err(Error::InvalidIdentifier(name.into()));
@@ -770,7 +714,6 @@ impl SerializerState {
     /// Checks if struct names should be emitted
     ///
     /// Note that when using the `explicit_struct_names` extension, this method will use an OR operation on the extension and the [`PrettyConfig::struct_names`] option. See also [`Extensions::EXPLICIT_STRUCT_NAMES`] for the extension equivalent.
-    #[inline]
     fn struct_names(&self) -> bool {
         self.extensions()
             .contains(Extensions::EXPLICIT_STRUCT_NAMES)
@@ -801,76 +744,125 @@ macro_rules! guard_recursion {
     }};
 }
 
-impl<'a> ser::Serializer for &'a mut SerializerState {
+/// A [`fmt::Write`] adapter that buffers the output in a [`String`] and
+/// writes it to the wrapped writer on [`flush`](Self::flush) or when dropped.
+///
+/// [`Serializer`] is generic over the writer type, so every writer type used
+/// by a crate monomorphises the serializer again. When the writer is wrapped
+/// in `Buffered`, the serializer is monomorphised once for `Buffered` instead
+/// of once per writer type, which reduces the generated LLVM IR and the
+/// compile time. Serializing into a [`String`] already buffers the output and
+/// does not need this adapter.
+///
+/// The serialized output is buffered in memory until it is flushed.
+pub struct Buffered<'a> {
+    writer: &'a mut dyn fmt::Write,
+    buffer: String,
+}
+
+impl<'a> Buffered<'a> {
+    /// Creates a new buffered adapter around `writer`.
+    #[inline]
+    pub fn new(writer: &'a mut dyn fmt::Write) -> Self {
+        Self {
+            writer,
+            buffer: String::new(),
+        }
+    }
+
+    /// Writes the buffered output to the wrapped writer.
+    #[inline]
+    pub fn flush(&mut self) -> fmt::Result {
+        self.writer.write_str(&self.buffer)?;
+        self.buffer.clear();
+        Ok(())
+    }
+}
+
+impl fmt::Write for Buffered<'_> {
+    #[inline]
+    fn write_str(&mut self, s: &str) -> fmt::Result {
+        self.buffer.push_str(s);
+        Ok(())
+    }
+}
+
+impl Drop for Buffered<'_> {
+    fn drop(&mut self) {
+        // Like `BufWriter`, flush on drop but ignore the error: callers that
+        // need to handle write errors must call `flush` explicitly.
+        let _ = self.flush();
+    }
+}
+
+impl Serializer<Buffered<'_>> {
+    /// Flushes the output buffered by the [`Buffered`] adapter to its wrapped
+    /// writer.
+    #[inline]
+    pub fn flush(&mut self) -> Result<()> {
+        self.output.flush()?;
+        Ok(())
+    }
+}
+
+impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
     type Error = Error;
     type Ok = ();
-    type SerializeMap = Compound<'a>;
-    type SerializeSeq = Compound<'a>;
-    type SerializeStruct = Compound<'a>;
-    type SerializeStructVariant = Compound<'a>;
-    type SerializeTuple = Compound<'a>;
-    type SerializeTupleStruct = Compound<'a>;
-    type SerializeTupleVariant = Compound<'a>;
+    type SerializeMap = Compound<'a, W>;
+    type SerializeSeq = Compound<'a, W>;
+    type SerializeStruct = Compound<'a, W>;
+    type SerializeStructVariant = Compound<'a, W>;
+    type SerializeTuple = Compound<'a, W>;
+    type SerializeTupleStruct = Compound<'a, W>;
+    type SerializeTupleVariant = Compound<'a, W>;
 
-    #[inline]
     fn serialize_bool(self, v: bool) -> Result<()> {
         self.output.write_str(if v { "true" } else { "false" })?;
         Ok(())
     }
 
-    #[inline]
     fn serialize_i8(self, v: i8) -> Result<()> {
         self.serialize_sint(v, "i8")
     }
 
-    #[inline]
     fn serialize_i16(self, v: i16) -> Result<()> {
         self.serialize_sint(v, "i16")
     }
 
-    #[inline]
     fn serialize_i32(self, v: i32) -> Result<()> {
         self.serialize_sint(v, "i32")
     }
 
-    #[inline]
     fn serialize_i64(self, v: i64) -> Result<()> {
         self.serialize_sint(v, "i64")
     }
 
     #[cfg(feature = "integer128")]
-    #[inline]
     fn serialize_i128(self, v: i128) -> Result<()> {
         self.serialize_sint(v, "i128")
     }
 
-    #[inline]
     fn serialize_u8(self, v: u8) -> Result<()> {
         self.serialize_uint(v, "u8")
     }
 
-    #[inline]
     fn serialize_u16(self, v: u16) -> Result<()> {
         self.serialize_uint(v, "u16")
     }
 
-    #[inline]
     fn serialize_u32(self, v: u32) -> Result<()> {
         self.serialize_uint(v, "u32")
     }
 
-    #[inline]
     fn serialize_u64(self, v: u64) -> Result<()> {
         self.serialize_uint(v, "u64")
     }
 
     #[cfg(feature = "integer128")]
-    #[inline]
     fn serialize_u128(self, v: u128) -> Result<()> {
         self.serialize_uint(v, "u128")
     }
 
-    #[inline]
     fn serialize_f32(self, v: f32) -> Result<()> {
         if v.is_nan() && v.is_sign_negative() {
             write!(self.output, "-")?;
@@ -889,7 +881,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_f64(self, v: f64) -> Result<()> {
         if v.is_nan() && v.is_sign_negative() {
             write!(self.output, "-")?;
@@ -908,7 +899,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_char(self, v: char) -> Result<()> {
         self.output.write_char('\'')?;
         if v == '\\' || v == '\'' {
@@ -919,7 +909,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_str(self, v: &str) -> Result<()> {
         if self.escape_strings() {
             self.serialize_escaped_str(v)?;
@@ -930,7 +919,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_bytes(self, v: &[u8]) -> Result<()> {
         // We need to fall back to escaping if the byte string would be invalid UTF-8
         if !self.escape_strings() {
@@ -946,7 +934,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_none(self) -> Result<()> {
         // We no longer need to keep track of the depth
         let implicit_some_depth = self.implicit_some_depth;
@@ -963,7 +950,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_some<T>(self, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
@@ -988,7 +974,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_unit(self) -> Result<()> {
         if !self.newtype_variant {
             self.output.write_str("()")?;
@@ -997,7 +982,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_unit_struct(self, name: &'static str) -> Result<()> {
         if self.compact_ranges() && name == "RangeFull" {
             self.output.write_str("..")?;
@@ -1014,7 +998,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         }
     }
 
-    #[inline]
     fn serialize_unit_variant(
         self,
         name: &'static str,
@@ -1027,7 +1010,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_newtype_struct<T>(self, name: &'static str, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
@@ -1072,7 +1054,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_newtype_variant<T>(
         self,
         name: &'static str,
@@ -1100,7 +1081,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(())
     }
 
-    #[inline]
     fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq> {
         self.newtype_variant = false;
         self.implicit_some_depth = 0;
@@ -1118,7 +1098,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(Compound::new(self, false))
     }
 
-    #[inline]
     fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> {
         let old_newtype_variant = self.newtype_variant;
         self.newtype_variant = false;
@@ -1137,7 +1116,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(Compound::new(self, old_newtype_variant))
     }
 
-    #[inline]
     fn serialize_tuple_struct(
         self,
         name: &'static str,
@@ -1152,7 +1130,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         self.serialize_tuple(len)
     }
 
-    #[inline]
     fn serialize_tuple_variant(
         self,
         name: &'static str,
@@ -1176,7 +1153,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(Compound::new(self, false))
     }
 
-    #[inline]
     fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> {
         self.newtype_variant = false;
         self.implicit_some_depth = 0;
@@ -1194,7 +1170,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(Compound::new(self, false))
     }
 
-    #[inline]
     fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct> {
         let old_newtype_variant = self.newtype_variant;
         if self.compact_ranges()
@@ -1244,7 +1219,6 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
         Ok(Compound::new(self, old_newtype_variant))
     }
 
-    #[inline]
     fn serialize_struct_variant(
         self,
         name: &'static str,
@@ -1268,262 +1242,24 @@ impl<'a> ser::Serializer for &'a mut SerializerState {
     }
 }
 
-/// The writer-facing [`ser::Serializer`] implementation.
-///
-/// It delegates the serialization work to the writer-independent
-/// `SerializerState` and flushes the buffered output to the writer at the
-/// end of each operation. This keeps the bulk of the generated code from
-/// being monomorphised once per writer type.
-impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
-    type Error = Error;
-    type Ok = ();
-    type SerializeMap = Compound<'a>;
-    type SerializeSeq = Compound<'a>;
-    type SerializeStruct = Compound<'a>;
-    type SerializeStructVariant = Compound<'a>;
-    type SerializeTuple = Compound<'a>;
-    type SerializeTupleStruct = Compound<'a>;
-    type SerializeTupleVariant = Compound<'a>;
-
-    fn serialize_bool(self, v: bool) -> Result<()> {
-        ser::Serializer::serialize_bool(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_i8(self, v: i8) -> Result<()> {
-        ser::Serializer::serialize_i8(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_i16(self, v: i16) -> Result<()> {
-        ser::Serializer::serialize_i16(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_i32(self, v: i32) -> Result<()> {
-        ser::Serializer::serialize_i32(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_i64(self, v: i64) -> Result<()> {
-        ser::Serializer::serialize_i64(&mut self.state, v)?;
-        self.flush()
-    }
-
-    #[cfg(feature = "integer128")]
-    fn serialize_i128(self, v: i128) -> Result<()> {
-        ser::Serializer::serialize_i128(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_u8(self, v: u8) -> Result<()> {
-        ser::Serializer::serialize_u8(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_u16(self, v: u16) -> Result<()> {
-        ser::Serializer::serialize_u16(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_u32(self, v: u32) -> Result<()> {
-        ser::Serializer::serialize_u32(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_u64(self, v: u64) -> Result<()> {
-        ser::Serializer::serialize_u64(&mut self.state, v)?;
-        self.flush()
-    }
-
-    #[cfg(feature = "integer128")]
-    fn serialize_u128(self, v: u128) -> Result<()> {
-        ser::Serializer::serialize_u128(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_f32(self, v: f32) -> Result<()> {
-        ser::Serializer::serialize_f32(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_f64(self, v: f64) -> Result<()> {
-        ser::Serializer::serialize_f64(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_char(self, v: char) -> Result<()> {
-        ser::Serializer::serialize_char(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_str(self, v: &str) -> Result<()> {
-        ser::Serializer::serialize_str(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_bytes(self, v: &[u8]) -> Result<()> {
-        ser::Serializer::serialize_bytes(&mut self.state, v)?;
-        self.flush()
-    }
-
-    fn serialize_none(self) -> Result<()> {
-        ser::Serializer::serialize_none(&mut self.state)?;
-        self.flush()
-    }
-
-    fn serialize_some<T>(self, value: &T) -> Result<()>
-    where
-        T: ?Sized + Serialize,
-    {
-        ser::Serializer::serialize_some(&mut self.state, value)?;
-        self.flush()
-    }
-
-    fn serialize_unit(self) -> Result<()> {
-        ser::Serializer::serialize_unit(&mut self.state)?;
-        self.flush()
-    }
-
-    fn serialize_unit_struct(self, name: &'static str) -> Result<()> {
-        ser::Serializer::serialize_unit_struct(&mut self.state, name)?;
-        self.flush()
-    }
-
-    fn serialize_unit_variant(
-        self,
-        name: &'static str,
-        variant_index: u32,
-        variant: &'static str,
-    ) -> Result<()> {
-        ser::Serializer::serialize_unit_variant(&mut self.state, name, variant_index, variant)?;
-        self.flush()
-    }
-
-    fn serialize_newtype_struct<T>(self, name: &'static str, value: &T) -> Result<()>
-    where
-        T: ?Sized + Serialize,
-    {
-        ser::Serializer::serialize_newtype_struct(&mut self.state, name, value)?;
-        self.flush()
-    }
-
-    fn serialize_newtype_variant<T>(
-        self,
-        name: &'static str,
-        variant_index: u32,
-        variant: &'static str,
-        value: &T,
-    ) -> Result<()>
-    where
-        T: ?Sized + Serialize,
-    {
-        ser::Serializer::serialize_newtype_variant(
-            &mut self.state,
-            name,
-            variant_index,
-            variant,
-            value,
-        )?;
-        self.flush()
-    }
-
-    fn serialize_seq(self, len: Option<usize>) -> Result<Self::SerializeSeq> {
-        let mut compound = ser::Serializer::serialize_seq(&mut self.state, len)?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> {
-        let mut compound = ser::Serializer::serialize_tuple(&mut self.state, len)?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_tuple_struct(
-        self,
-        name: &'static str,
-        len: usize,
-    ) -> Result<Self::SerializeTupleStruct> {
-        let mut compound = ser::Serializer::serialize_tuple_struct(&mut self.state, name, len)?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_tuple_variant(
-        self,
-        name: &'static str,
-        variant_index: u32,
-        variant: &'static str,
-        len: usize,
-    ) -> Result<Self::SerializeTupleVariant> {
-        let mut compound = ser::Serializer::serialize_tuple_variant(
-            &mut self.state,
-            name,
-            variant_index,
-            variant,
-            len,
-        )?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_map(self, len: Option<usize>) -> Result<Self::SerializeMap> {
-        let mut compound = ser::Serializer::serialize_map(&mut self.state, len)?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_struct(self, name: &'static str, len: usize) -> Result<Self::SerializeStruct> {
-        let mut compound = ser::Serializer::serialize_struct(&mut self.state, name, len)?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-
-    fn serialize_struct_variant(
-        self,
-        name: &'static str,
-        variant_index: u32,
-        variant: &'static str,
-        len: usize,
-    ) -> Result<Self::SerializeStructVariant> {
-        let mut compound = ser::Serializer::serialize_struct_variant(
-            &mut self.state,
-            name,
-            variant_index,
-            variant,
-            len,
-        )?;
-        compound.writer = Some(&mut self.writer);
-        Ok(compound)
-    }
-}
-
 enum State {
     First,
     Rest,
 }
 
 #[doc(hidden)]
-pub struct Compound<'a> {
-    ser: &'a mut SerializerState,
-    /// The writer to flush the buffered output to at the end of the compound.
-    ///
-    /// This is only set for compounds created directly by the writer-facing
-    /// [`Serializer`], since nested compounds are flushed together with their
-    /// outermost parent.
-    writer: Option<&'a mut dyn fmt::Write>,
+pub struct Compound<'a, W: fmt::Write> {
+    ser: &'a mut Serializer<W>,
     state: State,
     newtype_variant: bool,
     sequence_index: usize,
     range: Option<RangeCompound>,
 }
 
-impl<'a> Compound<'a> {
-    fn new(ser: &'a mut SerializerState, newtype_variant: bool) -> Self {
+impl<'a, W: fmt::Write> Compound<'a, W> {
+    fn new(ser: &'a mut Serializer<W>, newtype_variant: bool) -> Self {
         Compound {
             ser,
-            writer: None,
             state: State::First,
             newtype_variant,
             sequence_index: 0,
@@ -1532,29 +1268,18 @@ impl<'a> Compound<'a> {
     }
 
     fn new_range(
-        ser: &'a mut SerializerState,
+        ser: &'a mut Serializer<W>,
         name: &'static str,
         newtype_variant: bool,
         kind: RangeKind,
     ) -> Self {
         Compound {
             ser,
-            writer: None,
             state: State::First,
             newtype_variant: false,
             sequence_index: 0,
             range: Some(RangeCompound::new(name, newtype_variant, kind)),
         }
-    }
-
-    /// Flushes the buffered output to the writer, if this compound is
-    /// responsible for it.
-    fn flush(&mut self) -> Result<()> {
-        if let Some(writer) = &mut self.writer {
-            writer.write_str(&self.ser.output)?;
-            self.ser.output.clear();
-        }
-        Ok(())
     }
 }
 
@@ -1600,7 +1325,7 @@ impl RangeCompound {
     }
 }
 
-impl ser::SerializeSeq for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeSeq for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1637,7 +1362,7 @@ impl ser::SerializeSeq for Compound<'_> {
         Ok(())
     }
 
-    fn end(mut self) -> Result<()> {
+    fn end(self) -> Result<()> {
         if let State::Rest = self.state {
             if let Some((ref config, ref mut pretty)) = self.ser.pretty {
                 if pretty.indent <= config.depth_limit && !config.compact_arrays {
@@ -1653,11 +1378,11 @@ impl ser::SerializeSeq for Compound<'_> {
 
         // seq always disables `self.newtype_variant`
         self.ser.output.write_char(']')?;
-        self.flush()
+        Ok(())
     }
 }
 
-impl ser::SerializeTuple for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeTuple for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1687,7 +1412,7 @@ impl ser::SerializeTuple for Compound<'_> {
         Ok(())
     }
 
-    fn end(mut self) -> Result<()> {
+    fn end(self) -> Result<()> {
         if let State::Rest = self.state {
             if let Some((ref config, ref pretty)) = self.ser.pretty {
                 if self.ser.separate_tuple_members() && pretty.indent <= config.depth_limit {
@@ -1704,12 +1429,12 @@ impl ser::SerializeTuple for Compound<'_> {
             self.ser.output.write_char(')')?;
         }
 
-        self.flush()
+        Ok(())
     }
 }
 
 // Same thing but for tuple structs.
-impl ser::SerializeTupleStruct for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeTupleStruct for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1725,7 +1450,7 @@ impl ser::SerializeTupleStruct for Compound<'_> {
     }
 }
 
-impl ser::SerializeTupleVariant for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeTupleVariant for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1741,7 +1466,7 @@ impl ser::SerializeTupleVariant for Compound<'_> {
     }
 }
 
-impl ser::SerializeMap for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeMap for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1785,7 +1510,7 @@ impl ser::SerializeMap for Compound<'_> {
         Ok(())
     }
 
-    fn end(mut self) -> Result<()> {
+    fn end(self) -> Result<()> {
         if let State::Rest = self.state {
             if let Some((ref config, ref pretty)) = self.ser.pretty {
                 if pretty.indent <= config.depth_limit && !config.compact_maps {
@@ -1801,11 +1526,11 @@ impl ser::SerializeMap for Compound<'_> {
 
         // map always disables `self.newtype_variant`
         self.ser.output.write_char('}')?;
-        self.flush()
+        Ok(())
     }
 }
 
-impl ser::SerializeStruct for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeStruct for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
@@ -1991,7 +1716,6 @@ impl ser::SerializeStruct for Compound<'_> {
                         }
                     }
                 }
-                self.flush()?;
                 return Ok(());
             }
             // fallback: close the struct normally (end_indent + ')' handled below)
@@ -2014,11 +1738,11 @@ impl ser::SerializeStruct for Compound<'_> {
             self.ser.output.write_char(')')?;
         }
 
-        self.flush()
+        Ok(())
     }
 }
 
-impl ser::SerializeStructVariant for Compound<'_> {
+impl<'a, W: fmt::Write> ser::SerializeStructVariant for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
