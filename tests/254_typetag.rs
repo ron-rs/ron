@@ -80,7 +80,9 @@ Component2 {
 
     let ron = ron::ser::to_string_pretty(
         &entity_config,
-        ron::ser::PrettyConfig::default().struct_names(true),
+        ron::ser::PrettyConfig::default()
+            .new_line("\n")
+            .struct_names(true),
     )
     .unwrap();
     assert_eq!(ron, ron_config);
@@ -181,7 +183,9 @@ f1: 11.0, f2: 22.0
 
     let ron = ron::ser::to_string_pretty(
         &entity_config,
-        ron::ser::PrettyConfig::default().struct_names(true),
+        ron::ser::PrettyConfig::default()
+            .new_line("\n")
+            .struct_names(true),
     )
     .unwrap();
     assert_eq!(ron, ron_config);

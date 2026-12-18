@@ -84,6 +84,7 @@ fn explicit_struct_names() {
 
     // phase 5 (test serialization)
     let pretty_config = PrettyConfig::new()
+        .new_line("\n")
         .extensions(Extensions::EXPLICIT_STRUCT_NAMES | Extensions::UNWRAP_VARIANT_NEWTYPES);
     let content = to_string_pretty(&foo_ser, pretty_config).unwrap();
     assert_eq!(

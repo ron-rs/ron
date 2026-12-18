@@ -503,7 +503,7 @@ fn test_raw_value_trims_surrounding_whitespace() {
 
 #[test]
 fn test_raw_value_pretty_roundtrip_is_stable() {
-    let config = ron::ser::PrettyConfig::default();
+    let config = ron::ser::PrettyConfig::default().new_line("\n");
 
     for ron in [
         "(a: false, b: [1, 2])",

@@ -375,16 +375,16 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
             } else if self.parser.consume_unit()? {
                 return visitor.visit_unit();
             } else if self.parser.consume_ident("inf") || self.parser.consume_ident("inff32") {
-                let number = crate::value::Number::F32(crate::value::F32(core::f32::INFINITY));
+                let number = crate::value::Number::F32(crate::value::F32(f32::INFINITY));
                 return self.handle_float_range_or_value(number, visitor);
             } else if self.parser.consume_ident("inff64") {
-                let number = crate::value::Number::F64(crate::value::F64(core::f64::INFINITY));
+                let number = crate::value::Number::F64(crate::value::F64(f64::INFINITY));
                 return self.handle_float_range_or_value(number, visitor);
             } else if self.parser.consume_ident("NaN") || self.parser.consume_ident("NaNf32") {
-                let number = crate::value::Number::F32(crate::value::F32(core::f32::NAN));
+                let number = crate::value::Number::F32(crate::value::F32(f32::NAN));
                 return self.handle_float_range_or_value(number, visitor);
             } else if self.parser.consume_ident("NaNf64") {
-                let number = crate::value::Number::F64(crate::value::F64(core::f64::NAN));
+                let number = crate::value::Number::F64(crate::value::F64(f64::NAN));
                 return self.handle_float_range_or_value(number, visitor);
             }
         }

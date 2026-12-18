@@ -207,9 +207,13 @@ fn test_raw_identifier_roundtrip() {
         really_not_raw: 42,
     };
 
-    let ser =
-        ron::ser::to_string_pretty(&val, ron::ser::PrettyConfig::default().struct_names(true))
-            .unwrap();
+    let ser = ron::ser::to_string_pretty(
+        &val,
+        ron::ser::PrettyConfig::default()
+            .new_line("\n")
+            .struct_names(true),
+    )
+    .unwrap();
     assert_eq!(
         ser,
         "r#Hello+World(\n    r#ab.cd-ef: true,\n    really_not_raw: 42,\n)"

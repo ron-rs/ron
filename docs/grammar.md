@@ -33,7 +33,7 @@ comma = ws, ",", ws;
 
 ```ebnf
 extensions = { "#", ws, "!", ws, "[", ws, extensions_inner, ws, "]", ws };
-extensions_inner = "enable", ws, "(", extension_name, { comma, extension_name }, [comma], ws, ")";
+extensions_inner = "enable", ws, "(", ws, extension_name, { comma, extension_name }, [comma], ws, ")";
 extension_name = "unwrap_newtypes" | "implicit_some" | "unwrap_variant_newtypes" | "explicit_struct_names";
 ```
 
@@ -166,7 +166,7 @@ bool = "true" | "false";
 
 ```ebnf
 option = "None" | option_some;
-option_some = "Some", ws, "(", ws, value, ws, ")";
+option_some = "Some", ws, "(", ws, value, [comma], ws, ")";
 ```
 
 ## Range
@@ -190,20 +190,20 @@ range_full = "..";
 ## List
 
 ```ebnf
-list = "[", [value, { comma, value }, [comma]], "]";
+list = "[", ws, [value, { comma, value }, [comma]], ws, "]";
 ```
 
 ## Map
 
 ```ebnf
-map = "{", [map_entry, { comma, map_entry }, [comma]], "}";
+map = "{", ws, [map_entry, { comma, map_entry }, [comma]], ws, "}";
 map_entry = value, ws, ":", ws, value;
 ```
 
 ## Tuple
 
 ```ebnf
-tuple = "(", [value, { comma, value }, [comma]], ")";
+tuple = "(", ws, [value, { comma, value }, [comma]], ws, ")";
 ```
 
 ## Struct
@@ -212,7 +212,7 @@ tuple = "(", [value, { comma, value }, [comma]], ")";
 struct = unit_struct | tuple_struct | named_struct;
 unit_struct = ident | ("(", ws, ")");
 tuple_struct = [ident], ws, tuple;
-named_struct = [ident], ws, "(", ws, [named_field, { comma, named_field }, [comma]], ")";
+named_struct = [ident], ws, "(", ws, [named_field, { comma, named_field }, [comma]], ws, ")";
 named_field = ident, ws, ":", ws, value;
 ```
 
@@ -222,7 +222,7 @@ named_field = ident, ws, ":", ws, value;
 enum_variant = enum_variant_unit | enum_variant_tuple | enum_variant_named;
 enum_variant_unit = ident;
 enum_variant_tuple = ident, ws, tuple;
-enum_variant_named = ident, ws, "(", [named_field, { comma, named_field }, [comma]], ")";
+enum_variant_named = ident, ws, "(", ws, [named_field, { comma, named_field }, [comma]], ws, ")";
 ```
 
 ## Identifier

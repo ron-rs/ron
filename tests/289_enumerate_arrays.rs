@@ -18,7 +18,9 @@ const EXPTECTED_COMPACT: &str = "[/*[0]*/ None, /*[1]*/ Some([]), /*[2]*/ Some([
 fn enumerate_arrays() {
     let v: Vec<Option<Vec<u8>>> = vec![None, Some(vec![]), Some(vec![42]), Some(vec![4, 2]), None];
 
-    let pretty = ron::ser::PrettyConfig::new().enumerate_arrays(true);
+    let pretty = ron::ser::PrettyConfig::new()
+        .new_line("\n")
+        .enumerate_arrays(true);
 
     let ser = ron::ser::to_string_pretty(&v, pretty).unwrap();
 

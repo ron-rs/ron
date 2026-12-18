@@ -56,7 +56,8 @@ fn test_flatten_struct_into_struct() {
         some_other_field: 1337,
     };
 
-    let ron = ron::ser::to_string_pretty(&val, ron::ser::PrettyConfig::default()).unwrap();
+    let ron =
+        ron::ser::to_string_pretty(&val, ron::ser::PrettyConfig::default().new_line("\n")).unwrap();
 
     assert_eq!(
         ron,
@@ -84,6 +85,7 @@ fn test_flatten_struct_into_struct() {
     let ron = ron::ser::to_string_pretty(
         &val,
         ron::ser::PrettyConfig::default()
+            .new_line("\n")
             .extensions(ron::extensions::Extensions::UNWRAP_VARIANT_NEWTYPES),
     )
     .unwrap();
@@ -193,7 +195,8 @@ fn test_flatten_rest() {
         },
     };
 
-    let ron = ron::ser::to_string_pretty(&val, ron::ser::PrettyConfig::default()).unwrap();
+    let ron =
+        ron::ser::to_string_pretty(&val, ron::ser::PrettyConfig::default().new_line("\n")).unwrap();
 
     assert_eq!(
         ron,
@@ -224,6 +227,7 @@ fn test_flatten_rest() {
     let ron = ron::ser::to_string_pretty(
         &val,
         ron::ser::PrettyConfig::default()
+            .new_line("\n")
             .extensions(ron::extensions::Extensions::UNWRAP_VARIANT_NEWTYPES),
     )
     .unwrap();
@@ -332,6 +336,7 @@ fn test_flatten_only_rest() {
     let ron = ron::ser::to_string_pretty(
         &val,
         ron::ser::PrettyConfig::default()
+            .new_line("\n")
             .extensions(ron::extensions::Extensions::UNWRAP_VARIANT_NEWTYPES),
     )
     .unwrap();

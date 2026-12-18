@@ -14,7 +14,7 @@ fn compact_structs() {
 
     assert_eq!(to_string(&s).unwrap(), "(a:4,b:2)");
     assert_eq!(
-        to_string_pretty(&s, PrettyConfig::default()).unwrap(),
+        to_string_pretty(&s, PrettyConfig::default().new_line("\n")).unwrap(),
         "(\n    a: 4,\n    b: 2,\n)"
     );
     assert_eq!(
@@ -29,7 +29,7 @@ fn compact_maps() {
 
     assert_eq!(to_string(&m).unwrap(), "{\"a\":4,\"b\":2}");
     assert_eq!(
-        to_string_pretty(&m, PrettyConfig::default()).unwrap(),
+        to_string_pretty(&m, PrettyConfig::default().new_line("\n")).unwrap(),
         "{\n    \"a\": 4,\n    \"b\": 2,\n}"
     );
     assert_eq!(

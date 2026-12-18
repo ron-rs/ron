@@ -352,28 +352,8 @@ impl<'a> Parser<'a> {
                 self.skip_next_char();
                 true
             }
-            'b' if self.consume_str("b'") => {
-                // Parse a byte literal
-                let byte = match self.next_char()? {
-                    '\\' => match self.parse_escape(EscapeEncoding::Binary, true)? {
-                        // we know that this byte is an ASCII character
-                        EscapeCharacter::Ascii(b) => b,
-                        EscapeCharacter::Utf8(_) => {
-                            return Err(Error::InvalidEscape(
-                                "Unexpected Unicode escape in byte literal",
-                            ))
-                        }
-                    },
-                    // an apostrophe must be escaped, so `b''` and `b'''` are not byte literals
-                    '\'' => return Err(Error::ExpectedByteLiteral),
-                    b if b.is_ascii() => b as u8,
-                    _ => return Err(Error::ExpectedByteLiteral),
-                };
-
-                if !self.consume_char('\'') {
-                    return Err(Error::ExpectedByteLiteral);
-                }
-
+            'b' if self.check_str("b'") => {
+                let byte = self.byte_literal()?;
                 let bytes_ron = &src_backup[..src_backup.len() - self.src().len()];
 
                 return T::try_from_parsed_integer(ParsedInteger::U8(byte), bytes_ron);
@@ -525,13 +505,13 @@ impl<'a> Parser<'a> {
 
     pub fn any_number(&mut self) -> Result<Number> {
         if self.consume_ident("inf") || self.consume_ident("inff32") {
-            return Ok(Number::F32(crate::value::F32(core::f32::INFINITY)));
+            return Ok(Number::F32(crate::value::F32(f32::INFINITY)));
         } else if self.consume_ident("inff64") {
-            return Ok(Number::F64(crate::value::F64(core::f64::INFINITY)));
+            return Ok(Number::F64(crate::value::F64(f64::INFINITY)));
         } else if self.consume_ident("NaN") || self.consume_ident("NaNf32") {
-            return Ok(Number::F32(crate::value::F32(core::f32::NAN)));
+            return Ok(Number::F32(crate::value::F32(f32::NAN)));
         } else if self.consume_ident("NaNf64") {
-            return Ok(Number::F64(crate::value::F64(core::f64::NAN)));
+            return Ok(Number::F64(crate::value::F64(f64::NAN)));
         }
 
         if self.next_bytes_is_float() {
@@ -608,6 +588,34 @@ impl<'a> Parser<'a> {
         self.expect_char('\'', Error::ExpectedChar)?;
 
         Ok(c)
+    }
+
+    pub fn byte_literal(&mut self) -> Result<u8> {
+        if !self.consume_str("b'") {
+            return Err(Error::ExpectedByteLiteral);
+        }
+
+        let byte = match self.next_char()? {
+            '\\' => match self.parse_escape(EscapeEncoding::Binary, true)? {
+                // we know that this byte is an ASCII character
+                EscapeCharacter::Ascii(b) => b,
+                EscapeCharacter::Utf8(_) => {
+                    return Err(Error::InvalidEscape(
+                        "Unexpected Unicode escape in byte literal",
+                    ))
+                }
+            },
+            // an apostrophe must be escaped, so `b''` and `b'''` are not byte literals
+            '\'' => return Err(Error::ExpectedByteLiteral),
+            b if b.is_ascii() => b as u8,
+            _ => return Err(Error::ExpectedByteLiteral),
+        };
+
+        if !self.consume_char('\'') {
+            return Err(Error::ExpectedByteLiteral);
+        }
+
+        Ok(byte)
     }
 
     pub fn comma(&mut self) -> Result<bool> {
@@ -706,10 +714,14 @@ impl<'a> Parser<'a> {
 
             // Skip ahead to see if the value is followed by another value
             while braces > 0 {
-                // Skip spurious braces in comments, strings, and characters
+                // Skip spurious braces in comments, strings, characters, and byte literals
                 parser.skip_ws()?;
                 let cursor_backup = parser.cursor;
                 if parser.char().is_err() {
+                    parser.set_cursor(cursor_backup);
+                }
+                let cursor_backup = parser.cursor;
+                if parser.byte_literal().is_err() {
                     parser.set_cursor(cursor_backup);
                 }
                 let cursor_backup = parser.cursor;
@@ -1083,23 +1095,22 @@ impl<'a> Parser<'a> {
             }
 
             self.next_chars_while_len(is_ident_raw_char)
-        } else if first == 'r' {
-            let std_ident_length = self.next_chars_while_len(is_xid_continue);
-            let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
-
-            if raw_ident_length > std_ident_length {
-                return Err(Error::SuggestRawIdentifier(
-                    self.src()[..raw_ident_length].into(),
-                ));
-            }
-
-            std_ident_length
         } else {
-            let std_ident_length = first.len_utf8()
-                + self.next_chars_while_from_len(first.len_utf8(), is_xid_continue);
-            let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
+            let std_ident_length = if first == 'r' {
+                self.next_chars_while_len(is_xid_continue)
+            } else {
+                first.len_utf8() + self.next_chars_while_from_len(first.len_utf8(), is_xid_continue)
+            };
 
-            if raw_ident_length > std_ident_length {
+            // Every identifier char is also a raw identifier char, so the raw
+            // identifier is longer only if the next char is one of the extra
+            // raw chars. Check that one char instead of scanning the whole
+            // identifier a second time.
+            if matches!(
+                self.src().as_bytes().get(std_ident_length),
+                Some(b'.' | b'+' | b'-')
+            ) {
+                let raw_ident_length = self.next_chars_while_len(is_ident_raw_char);
                 return Err(Error::SuggestRawIdentifier(
                     self.src()[..raw_ident_length].into(),
                 ));
