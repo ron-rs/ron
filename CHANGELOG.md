@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- Documented how to type-erase the writer as `&mut dyn fmt::Write` before serializing, so that the serializer is monomorphised once instead of once per writer type ([#664](https://github.com/ron-rs/ron/pull/664))
 - Fixed `docs/grammar.md` not allowing whitespace or comments after the opening and before the closing bracket of lists, maps, tuples, named structs and enum variants, and after the opening parenthesis of `#![enable(...)]`, e.g. `[ 1, 2 ]` or `(a: 1 /* c */)`, which the parser accepts ([#669](https://github.com/ron-rs/ron/pull/669))
 
 ## [0.12.3] - 2026-10-28
