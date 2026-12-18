@@ -78,6 +78,279 @@ fn f32_value_through_serde_json() {
     );
 }
 
+/// A minimal serde data format that cares about newtype structs, unlike
+/// `serde_json` which treats them transparently: a `serialize_newtype_struct`
+/// is kept as a token, and on deserialisation it is handed to the visitor via
+/// `visit_newtype_struct`. It only supports the newtype and float cases needed
+/// to round-trip a `Value`'s `f32` token.
+mod newtype_format {
+    use std::fmt;
+
+    use serde::{
+        de::{self, Visitor},
+        ser::{self, Impossible, Serialize},
+        Deserializer,
+    };
+
+    /// One token of the serialised form.
+    #[derive(Debug, PartialEq)]
+    pub enum Token {
+        Newtype(&'static str),
+        F32(f32),
+        F64(f64),
+    }
+
+    #[derive(Debug)]
+    pub struct Error(&'static str);
+
+    impl fmt::Display for Error {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            f.write_str(self.0)
+        }
+    }
+
+    impl std::error::Error for Error {}
+
+    impl ser::Error for Error {
+        fn custom<T: fmt::Display>(_: T) -> Self {
+            Error("unsupported method")
+        }
+    }
+
+    impl de::Error for Error {
+        fn custom<T: fmt::Display>(_: T) -> Self {
+            Error("unsupported method")
+        }
+    }
+
+    pub struct TokenSerializer {
+        tokens: Vec<Token>,
+    }
+
+    macro_rules! unsupported_serialize {
+        ($($method:ident($($arg:ident: $ty:ty),*);)*) => {
+            $(
+                fn $method(self $(, $arg: $ty)*) -> Result<Self::Ok, Self::Error> {
+                    $(let _ = $arg;)*
+                    Err(ser::Error::custom(stringify!($method)))
+                }
+            )*
+        };
+    }
+
+    impl ser::Serializer for &mut TokenSerializer {
+        type Ok = ();
+        type Error = Error;
+        type SerializeSeq = Impossible<(), Error>;
+        type SerializeTuple = Impossible<(), Error>;
+        type SerializeTupleStruct = Impossible<(), Error>;
+        type SerializeTupleVariant = Impossible<(), Error>;
+        type SerializeMap = Impossible<(), Error>;
+        type SerializeStruct = Impossible<(), Error>;
+        type SerializeStructVariant = Impossible<(), Error>;
+
+        fn serialize_newtype_struct<T>(self, name: &'static str, value: &T) -> Result<(), Error>
+        where
+            T: ?Sized + Serialize,
+        {
+            self.tokens.push(Token::Newtype(name));
+            value.serialize(self)
+        }
+
+        fn serialize_f32(self, v: f32) -> Result<(), Error> {
+            self.tokens.push(Token::F32(v));
+            Ok(())
+        }
+
+        fn serialize_f64(self, v: f64) -> Result<(), Error> {
+            self.tokens.push(Token::F64(v));
+            Ok(())
+        }
+
+        unsupported_serialize! {
+            serialize_bool(v: bool);
+            serialize_i8(v: i8);
+            serialize_i16(v: i16);
+            serialize_i32(v: i32);
+            serialize_i64(v: i64);
+            serialize_i128(v: i128);
+            serialize_u8(v: u8);
+            serialize_u16(v: u16);
+            serialize_u32(v: u32);
+            serialize_u64(v: u64);
+            serialize_u128(v: u128);
+            serialize_char(v: char);
+            serialize_str(v: &str);
+            serialize_bytes(v: &[u8]);
+            serialize_unit();
+            serialize_unit_struct(name: &'static str);
+            serialize_unit_variant(name: &'static str, index: u32, variant: &'static str);
+        }
+
+        fn serialize_none(self) -> Result<(), Error> {
+            Err(ser::Error::custom("none"))
+        }
+
+        fn serialize_some<T>(self, _: &T) -> Result<(), Error>
+        where
+            T: ?Sized + Serialize,
+        {
+            Err(ser::Error::custom("some"))
+        }
+
+        fn serialize_newtype_variant<T>(
+            self,
+            _: &'static str,
+            _: u32,
+            _: &'static str,
+            _: &T,
+        ) -> Result<(), Error>
+        where
+            T: ?Sized + Serialize,
+        {
+            Err(ser::Error::custom("newtype variant"))
+        }
+
+        fn serialize_seq(self, _: Option<usize>) -> Result<Self::SerializeSeq, Error> {
+            Err(ser::Error::custom("seq"))
+        }
+
+        fn serialize_tuple(self, _: usize) -> Result<Self::SerializeTuple, Error> {
+            Err(ser::Error::custom("tuple"))
+        }
+
+        fn serialize_tuple_struct(
+            self,
+            _: &'static str,
+            _: usize,
+        ) -> Result<Self::SerializeTupleStruct, Error> {
+            Err(ser::Error::custom("tuple struct"))
+        }
+
+        fn serialize_tuple_variant(
+            self,
+            _: &'static str,
+            _: u32,
+            _: &'static str,
+            _: usize,
+        ) -> Result<Self::SerializeTupleVariant, Error> {
+            Err(ser::Error::custom("tuple variant"))
+        }
+
+        fn serialize_map(self, _: Option<usize>) -> Result<Self::SerializeMap, Error> {
+            Err(ser::Error::custom("map"))
+        }
+
+        fn serialize_struct(
+            self,
+            _: &'static str,
+            _: usize,
+        ) -> Result<Self::SerializeStruct, Error> {
+            Err(ser::Error::custom("struct"))
+        }
+
+        fn serialize_struct_variant(
+            self,
+            _: &'static str,
+            _: u32,
+            _: &'static str,
+            _: usize,
+        ) -> Result<Self::SerializeStructVariant, Error> {
+            Err(ser::Error::custom("struct variant"))
+        }
+    }
+
+    pub struct TokenDeserializer {
+        tokens: std::vec::IntoIter<Token>,
+    }
+
+    impl TokenDeserializer {
+        pub fn new(tokens: Vec<Token>) -> Self {
+            Self {
+                tokens: tokens.into_iter(),
+            }
+        }
+    }
+
+    impl<'de> Deserializer<'de> for TokenDeserializer {
+        type Error = Error;
+
+        fn deserialize_any<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Error> {
+            match self.tokens.next() {
+                // Hand the newtype to the visitor instead of silently
+                // unwrapping it, like a format that cares about newtypes.
+                Some(Token::Newtype(_)) => visitor.visit_newtype_struct(self),
+                Some(Token::F32(v)) => visitor.visit_f32(v),
+                Some(Token::F64(v)) => visitor.visit_f64(v),
+                None => Err(de::Error::custom("unexpected end of tokens")),
+            }
+        }
+
+        serde::forward_to_deserialize_any! {
+            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string
+            bytes byte_buf option unit unit_struct newtype_struct seq tuple
+            tuple_struct map struct enum identifier ignored_any
+        }
+    }
+
+    pub fn to_tokens<T>(value: &T) -> Vec<Token>
+    where
+        T: ?Sized + Serialize,
+    {
+        let mut serializer = TokenSerializer { tokens: Vec::new() };
+        value.serialize(&mut serializer).unwrap();
+        serializer.tokens
+    }
+
+    pub fn from_tokens<T>(tokens: Vec<Token>) -> T
+    where
+        T: de::DeserializeOwned,
+    {
+        T::deserialize(TokenDeserializer::new(tokens)).unwrap()
+    }
+}
+
+#[test]
+fn f32_value_serializes_as_a_newtype_token() {
+    // A serialiser that cares about newtypes sees the private token as a
+    // newtype around the f32 (and not around an f64), so the payload keeps its
+    // f32 type on the way out.
+    let v = Value::Number(Number::F32(0.1_f32.into()));
+
+    assert_eq!(
+        newtype_format::to_tokens(&v),
+        vec![
+            newtype_format::Token::Newtype("$ron::private::Number::F32"),
+            newtype_format::Token::F32(0.1),
+        ]
+    );
+}
+
+#[test]
+fn f32_value_from_a_newtype_token() {
+    // When a deserialiser that cares about newtypes hands the token back to
+    // `Value`, it is unwrapped and the f32 payload is read as Number::F32.
+    let v: Value = newtype_format::from_tokens(vec![
+        newtype_format::Token::Newtype("$ron::private::Number::F32"),
+        newtype_format::Token::F32(0.1),
+    ]);
+
+    assert_eq!(v, Value::Number(Number::F32(0.1_f32.into())));
+}
+
+#[test]
+fn f32_value_roundtrip_through_newtype_format() {
+    for &f in F32_VALUES {
+        let v = Value::Number(Number::F32(f.into()));
+        let tokens = newtype_format::to_tokens(&v);
+        assert_eq!(
+            newtype_format::from_tokens::<Value>(tokens),
+            v,
+            "f32 {f:?} did not round-trip through a newtype-preserving format"
+        );
+    }
+}
+
 #[test]
 fn f64_value_roundtrip() {
     for f in [0.1_f64, -4.19, core::f64::consts::PI, 1e300, f64::MAX] {
