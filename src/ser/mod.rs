@@ -14,6 +14,7 @@ use crate::{
 
 pub mod path_meta;
 
+mod f32_value;
 mod raw;
 #[cfg(test)]
 mod tests;
@@ -970,36 +971,8 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
             return Ok(());
         }
 
-        if name == value::F32_VALUE_TOKEN {
-            // The payload is the exact f64 value of an f32. Without number
-            // suffixes it is written as-is, so that the parser narrows it back
-            // to the same f32.
-            if !self.number_suffixes() {
-                return guard_recursion! { self => value.serialize(&mut *self) };
-            }
-
-            // With number suffixes an f64 payload would be written with an
-            // `f64` suffix and read back as an f64, so write the shortest f32
-            // literal with an `f32` suffix instead, so that the type survives
-            // the round-trip as well.
-            let mut buffer = String::new();
-            let mut serializer = Serializer::new(&mut buffer, None)?;
-            guard_recursion! { self => value.serialize(&mut serializer) }?;
-
-            let f64_value: f64 = buffer.parse().map_err(|_| Error::ExpectedFloat)?;
-            #[allow(clippy::cast_possible_truncation)]
-            let f32_value = f64_value as f32;
-            // The `as` cast may drop the NaN sign on some targets
-            let f32_value = if f32_value.is_nan() {
-                if f64_value.is_sign_negative() {
-                    -f32::NAN
-                } else {
-                    f32::NAN
-                }
-            } else {
-                f32_value
-            };
-            return ser::Serializer::serialize_f32(&mut *self, f32_value);
+        if name == f32_value::F32_VALUE_TOKEN {
+            return guard_recursion! { self => value.serialize(f32_value::Serializer::new(self)) };
         }
 
         if self.extensions().contains(Extensions::UNWRAP_NEWTYPES) || self.newtype_variant {
