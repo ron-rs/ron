@@ -352,28 +352,8 @@ impl<'a> Parser<'a> {
                 self.skip_next_char();
                 true
             }
-            'b' if self.consume_str("b'") => {
-                // Parse a byte literal
-                let byte = match self.next_char()? {
-                    '\\' => match self.parse_escape(EscapeEncoding::Binary, true)? {
-                        // we know that this byte is an ASCII character
-                        EscapeCharacter::Ascii(b) => b,
-                        EscapeCharacter::Utf8(_) => {
-                            return Err(Error::InvalidEscape(
-                                "Unexpected Unicode escape in byte literal",
-                            ))
-                        }
-                    },
-                    // an apostrophe must be escaped, so `b''` and `b'''` are not byte literals
-                    '\'' => return Err(Error::ExpectedByteLiteral),
-                    b if b.is_ascii() => b as u8,
-                    _ => return Err(Error::ExpectedByteLiteral),
-                };
-
-                if !self.consume_char('\'') {
-                    return Err(Error::ExpectedByteLiteral);
-                }
-
+            'b' if self.check_str("b'") => {
+                let byte = self.byte_literal()?;
                 let bytes_ron = &src_backup[..src_backup.len() - self.src().len()];
 
                 return T::try_from_parsed_integer(ParsedInteger::U8(byte), bytes_ron);
@@ -610,6 +590,34 @@ impl<'a> Parser<'a> {
         Ok(c)
     }
 
+    pub fn byte_literal(&mut self) -> Result<u8> {
+        if !self.consume_str("b'") {
+            return Err(Error::ExpectedByteLiteral);
+        }
+
+        let byte = match self.next_char()? {
+            '\\' => match self.parse_escape(EscapeEncoding::Binary, true)? {
+                // we know that this byte is an ASCII character
+                EscapeCharacter::Ascii(b) => b,
+                EscapeCharacter::Utf8(_) => {
+                    return Err(Error::InvalidEscape(
+                        "Unexpected Unicode escape in byte literal",
+                    ))
+                }
+            },
+            // an apostrophe must be escaped, so `b''` and `b'''` are not byte literals
+            '\'' => return Err(Error::ExpectedByteLiteral),
+            b if b.is_ascii() => b as u8,
+            _ => return Err(Error::ExpectedByteLiteral),
+        };
+
+        if !self.consume_char('\'') {
+            return Err(Error::ExpectedByteLiteral);
+        }
+
+        Ok(byte)
+    }
+
     pub fn comma(&mut self) -> Result<bool> {
         self.skip_ws()?;
 
@@ -706,10 +714,14 @@ impl<'a> Parser<'a> {
 
             // Skip ahead to see if the value is followed by another value
             while braces > 0 {
-                // Skip spurious braces in comments, strings, and characters
+                // Skip spurious braces in comments, strings, characters, and byte literals
                 parser.skip_ws()?;
                 let cursor_backup = parser.cursor;
                 if parser.char().is_err() {
+                    parser.set_cursor(cursor_backup);
+                }
+                let cursor_backup = parser.cursor;
+                if parser.byte_literal().is_err() {
                     parser.set_cursor(cursor_backup);
                 }
                 let cursor_backup = parser.cursor;
