@@ -14,6 +14,7 @@ use crate::{
 
 pub mod path_meta;
 
+mod f32_value;
 mod raw;
 #[cfg(test)]
 mod tests;
@@ -996,6 +997,10 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
             }
 
             return Ok(());
+        }
+
+        if name == f32_value::F32_VALUE_TOKEN {
+            return guard_recursion! { self => value.serialize(f32_value::Serializer::new(self)) };
         }
 
         if self.extensions().contains(Extensions::UNWRAP_NEWTYPES) || self.newtype_variant {
