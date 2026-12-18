@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `path_meta` doc comments not being closed when `PrettyConfig::new_line` contains no `\n`, e.g. `""`, which commented out the following fields or, with `escape_strings(false)`, let a string containing `\n` end the comment early and be read as RON ([#652](https://github.com/ron-rs/ron/pull/652))
 - Fixed `implicit_some` silently dropping a `Some` that is not followed by `(`, which accepted e.g. `Some 5` or `Some "a"` instead of rejecting it with `ExpectedOption` like without the extension ([#655](https://github.com/ron-rs/ron/pull/655))
 - Fixed `'''` and `b'''` being accepted as the char and byte literal `'`, which the grammar requires to be escaped as `'\''` and `b'\''` ([#656](https://github.com/ron-rs/ron/pull/656))
-- Fixed non-ASCII byte literals (e.g. `b'\x80'`) not being skipped when checking for a newtype or tuple inside untagged enums or unwrapped newtype variants, which desynchronised quote scanning and rejected valid input
+- Fixed non-ASCII byte literals (e.g. `b'\x80'`) not being skipped when checking for a newtype or tuple inside untagged enums or unwrapped newtype variants, which desynchronised quote scanning and rejected valid input ([#671](https://github.com/ron-rs/ron/pull/671))
 
 ### Changes
 
