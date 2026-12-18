@@ -62,6 +62,23 @@ fn f32_value_does_not_drift() {
 }
 
 #[test]
+fn f32_value_through_serde_json() {
+    // Non-RON serialisers see the private token as a plain newtype around the
+    // f32, so they write an ordinary number and never hit the RON-only path.
+    let v = Value::Number(Number::F32(0.1_f32.into()));
+
+    let json = serde_json::to_string(&v).unwrap();
+    assert_eq!(json, "0.1");
+
+    // JSON has no f32 type: the value comes back as the f64 nearest to the
+    // f32's shortest decimal, but it deserialises into a Value without error.
+    assert_eq!(
+        serde_json::from_str::<Value>(&json).unwrap(),
+        Value::Number(Number::F64(0.1_f64.into()))
+    );
+}
+
+#[test]
 fn f64_value_roundtrip() {
     for f in [0.1_f64, -4.19, core::f64::consts::PI, 1e300, f64::MAX] {
         let v = Value::Number(Number::F64(f.into()));

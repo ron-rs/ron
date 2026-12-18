@@ -4,7 +4,7 @@ use serde::{ser, Serialize};
 
 use super::{Error, Result};
 
-/// The private newtype token used to serialize an `f32` [`Number`].
+/// The private newtype token used to serialize [`Number::F32`].
 ///
 /// The payload is the `f32` value. The RON serializer recognises the token and
 /// keeps the `f32` type information, which a plain `f32` payload would lose:
@@ -13,8 +13,8 @@ use super::{Error, Result};
 /// number suffixes the `f32` suffix has to be written explicitly. Other
 /// serializers just see a newtype around the `f32` value.
 ///
-/// [`Number`]: crate::value::Number
-pub(crate) const F32_VALUE_TOKEN: &str = "$ron::private::F32Value";
+/// [`Number::F32`]: crate::value::Number::F32
+pub(crate) const F32_VALUE_TOKEN: &str = "$ron::private::Number::F32";
 
 /// The private serializer for the `f32` payload of [`F32_VALUE_TOKEN`].
 ///
