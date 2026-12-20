@@ -336,6 +336,172 @@ fn test_range_newtype_bounds() {
     );
 }
 
+#[test]
+fn test_range_implicit_some_bounds() {
+    #[derive(Debug, Deserialize, PartialEq)]
+    struct Bound<T>(T);
+
+    #[derive(Debug, Deserialize, PartialEq)]
+    #[serde(transparent)]
+    struct RangeToInclusiveOpt(
+        #[serde(with = "RangeToInclusive")] std::ops::RangeToInclusive<Option<u32>>,
+    );
+
+    fn check<T>(compact: &str, expanded: &str, expected: T)
+    where
+        T: serde::de::DeserializeOwned + std::fmt::Debug + PartialEq,
+    {
+        for input in [expanded, compact] {
+            assert_eq!(
+                ron::from_str::<T>(&format!("#![enable(implicit_some)] {input}")).unwrap(),
+                expected
+            );
+            assert_eq!(
+                ron::Options::default()
+                    .with_default_extension(ron::extensions::Extensions::IMPLICIT_SOME)
+                    .from_str::<T>(input)
+                    .unwrap(),
+                expected
+            );
+        }
+        assert_eq!(
+            ron::from_str::<T>(compact).unwrap_err().code,
+            ron::Error::ExpectedOption
+        );
+    }
+
+    check("0..5", "(start:0,end:5)", Some(0u32)..Some(5));
+    check("-2..=3", "(start:-2,end:3)", Some(-2i32)..=Some(3));
+    check("0.5..", "(start:0.5)", Some(0.5f64)..);
+    check("..5", "(end:5)", ..Some(5u32));
+    check("..=5", "(end:5)", RangeToInclusiveOpt(..=Some(5u32)));
+    check("0..5", "(start:0,end:5)", Some(Some(0u32))..Some(Some(5)));
+
+    // Combined with unwrap_newtypes in both nesting orders
+    assert_eq!(
+        ron::from_str::<std::ops::Range<Option<Bound<i32>>>>(
+            "#![enable(implicit_some, unwrap_newtypes)] 0..5"
+        )
+        .unwrap(),
+        Some(Bound(0))..Some(Bound(5))
+    );
+    assert_eq!(
+        ron::from_str::<std::ops::Range<Bound<Option<i32>>>>(
+            "#![enable(implicit_some, unwrap_newtypes)] 0..5"
+        )
+        .unwrap(),
+        Bound(Some(0))..Bound(Some(5))
+    );
+}
+
+#[test]
+fn test_range_bound_recursion_limit() {
+    #[derive(Debug, Deserialize, PartialEq)]
+    struct Bound<T>(T);
+
+    // Protect newtype-only recursion accounting (also prevents stack overflow on recursive newtypes)
+    #[derive(Debug, Deserialize)]
+    struct RecursiveNewtype(#[allow(dead_code)] Box<RecursiveNewtype>);
+
+    let unwrap_opts = ron::Options::default()
+        .with_default_extension(ron::extensions::Extensions::UNWRAP_NEWTYPES);
+    assert_eq!(
+        unwrap_opts
+            .clone()
+            .with_recursion_limit(1)
+            .from_str::<std::ops::Range<Bound<Bound<i32>>>>("0..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+    assert_eq!(
+        unwrap_opts
+            .clone()
+            .with_recursion_limit(2)
+            .from_str::<std::ops::Range<Bound<Bound<i32>>>>("0..5")
+            .unwrap(),
+        Bound(Bound(0))..Bound(Bound(5))
+    );
+    assert_eq!(
+        unwrap_opts
+            .from_str::<std::ops::Range<RecursiveNewtype>>("0..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+
+    // Protect implicit_some recursion accounting across Range, RangeFrom, and RangeTo
+    let implicit_opts =
+        ron::Options::default().with_default_extension(ron::extensions::Extensions::IMPLICIT_SOME);
+    assert_eq!(
+        implicit_opts
+            .clone()
+            .with_recursion_limit(1)
+            .from_str::<std::ops::Range<Option<Option<i32>>>>("0..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+    assert_eq!(
+        implicit_opts
+            .clone()
+            .with_recursion_limit(2)
+            .from_str::<std::ops::Range<Option<Option<i32>>>>("0..5")
+            .unwrap(),
+        Some(Some(0))..Some(Some(5))
+    );
+    assert_eq!(
+        implicit_opts
+            .clone()
+            .with_recursion_limit(0)
+            .from_str::<std::ops::RangeFrom<Option<i32>>>("0..")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+    assert_eq!(
+        implicit_opts
+            .with_recursion_limit(0)
+            .from_str::<std::ops::RangeTo<Option<i32>>>("..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+
+    // Combined newtype + Option boundary and recursive Option/newtype type
+    let both_opts = ron::Options::default().with_default_extension(
+        ron::extensions::Extensions::IMPLICIT_SOME | ron::extensions::Extensions::UNWRAP_NEWTYPES,
+    );
+    assert_eq!(
+        both_opts
+            .clone()
+            .with_recursion_limit(1)
+            .from_str::<std::ops::Range<Bound<Option<u32>>>>("0..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+    assert_eq!(
+        both_opts
+            .clone()
+            .with_recursion_limit(2)
+            .from_str::<std::ops::Range<Bound<Option<u32>>>>("0..5")
+            .unwrap(),
+        Bound(Some(0))..Bound(Some(5))
+    );
+
+    #[derive(Debug, Deserialize)]
+    struct RecursiveOption(#[allow(dead_code)] Option<Box<RecursiveOption>>);
+
+    assert_eq!(
+        both_opts
+            .from_str::<std::ops::Range<RecursiveOption>>("0..5")
+            .unwrap_err()
+            .code,
+        ron::Error::ExceededRecursionLimit
+    );
+}
+
 #[derive(PartialEq, Deserialize, Serialize, Debug)]
 enum RangeVariant {
     Strings(std::ops::Range<String>),
