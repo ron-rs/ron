@@ -1,4 +1,10 @@
-use ron::{extensions::Extensions, ser::PrettyConfig, Options};
+use ron::{
+    extensions::Extensions,
+    options::{DefaultNumericType, FloatType, IntegerType},
+    ser::PrettyConfig,
+    value::Number,
+    Options, Value,
+};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
@@ -64,6 +70,139 @@ fn single_default_extension() {
         .unwrap();
 
     assert_eq!(ser, "#![enable(unwrap_newtypes)]\n(42, 4.2)");
+}
+
+#[test]
+fn default_numeric_type_smallest() {
+    let ron = Options::default();
+
+    assert_eq!(
+        ron.from_str::<Value>("42").unwrap(),
+        Value::Number(Number::U8(42))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("1.5").unwrap(),
+        Value::Number(Number::F32(1.5f32.into()))
+    );
+
+    let ron = Options::default().with_default_numeric_type(DefaultNumericType::Smallest);
+
+    assert_eq!(
+        ron.from_str::<Value>("42").unwrap(),
+        Value::Number(Number::U8(42))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("1.5").unwrap(),
+        Value::Number(Number::F32(1.5f32.into()))
+    );
+}
+
+#[test]
+fn default_numeric_type_minimum() {
+    let ron = Options::default().with_default_numeric_type(DefaultNumericType::Minimum {
+        integer: IntegerType::U32,
+        float: FloatType::F64,
+    });
+
+    assert_eq!(
+        ron.from_str::<Value>("42").unwrap(),
+        Value::Number(Number::U32(42))
+    );
+    // A negative value cannot be unsigned, so the smallest signed type is used
+    assert_eq!(
+        ron.from_str::<Value>("-42").unwrap(),
+        Value::Number(Number::I8(-42))
+    );
+    // A value that does not fit falls back to the smallest type that does
+    assert_eq!(
+        ron.from_str::<Value>("4294967296").unwrap(),
+        Value::Number(Number::U64(4294967296))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("1.5").unwrap(),
+        Value::Number(Number::F64(1.5.into()))
+    );
+
+    // Explicit type suffixes are always respected
+    assert_eq!(
+        ron.from_str::<Value>("42u8").unwrap(),
+        Value::Number(Number::U8(42))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("1.5f32").unwrap(),
+        Value::Number(Number::F32(1.5f32.into()))
+    );
+
+    // The special float values follow the default float type too
+    assert_eq!(
+        ron.from_str::<Value>("inf").unwrap(),
+        Value::Number(Number::F64(f64::INFINITY.into()))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("inff32").unwrap(),
+        Value::Number(Number::F32(f32::INFINITY.into()))
+    );
+    assert!(matches!(
+        ron.from_str::<Value>("NaN").unwrap(),
+        Value::Number(Number::F64(_))
+    ));
+}
+
+#[test]
+fn default_numeric_type_minimum_signed_and_f32() {
+    let ron = Options::default().with_default_numeric_type(DefaultNumericType::Minimum {
+        integer: IntegerType::I16,
+        float: FloatType::F32,
+    });
+
+    assert_eq!(
+        ron.from_str::<Value>("42").unwrap(),
+        Value::Number(Number::I16(42))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("-42").unwrap(),
+        Value::Number(Number::I16(-42))
+    );
+    // A value that does not fit the minimum falls back to the smallest type that does
+    assert_eq!(
+        ron.from_str::<Value>("40000").unwrap(),
+        Value::Number(Number::U16(40000))
+    );
+    assert_eq!(
+        ron.from_str::<Value>("1.5").unwrap(),
+        Value::Number(Number::F32(1.5f32.into()))
+    );
+    // A value that is not exactly representable as an f32 stays an f64
+    assert_eq!(
+        ron.from_str::<Value>("1.234567890123").unwrap(),
+        Value::Number(Number::F64(1.234567890123.into()))
+    );
+}
+
+#[test]
+fn default_numeric_type_does_not_override_the_target_type() {
+    let ron = Options::default().with_default_numeric_type(DefaultNumericType::Minimum {
+        integer: IntegerType::U32,
+        float: FloatType::F64,
+    });
+
+    assert_eq!(ron.from_str::<u8>("42").unwrap(), 42u8);
+    assert_eq!(ron.from_str::<i32>("-42").unwrap(), -42i32);
+    assert_eq!(ron.from_str::<f32>("1.5").unwrap(), 1.5f32);
+    assert_eq!(ron.from_str::<f64>("1.5").unwrap(), 1.5f64);
+}
+
+#[test]
+fn default_numeric_type_roundtrips_through_serde() {
+    let ron = Options::default().with_default_numeric_type(DefaultNumericType::Minimum {
+        integer: IntegerType::U32,
+        float: FloatType::F64,
+    });
+
+    let ser = Options::default().to_string(&ron).unwrap();
+    let de: Options = Options::default().from_str(&ser).unwrap();
+
+    assert_eq!(de.default_numeric_type, ron.default_numeric_type);
 }
 
 #[cfg(feature = "std")]

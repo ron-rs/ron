@@ -20,6 +20,83 @@ use {
     std::io,
 };
 
+/// The numeric type that is used during deserialization for a number literal
+///  without a type suffix, when the target type does not already determine it,
+///  e.g. when deserializing a [`Value`](crate::Value) or through
+///  [`deserialize_any`](serde::Deserializer::deserialize_any).
+///
+/// Explicit type suffixes, like `42u32` or `1.5f64`, are always respected.
+///
+/// # Examples
+///
+/// ```
+/// use ron::{
+///     options::{DefaultNumericType, FloatType, IntegerType},
+///     Options, Value,
+/// };
+///
+/// let options = Options::default().with_default_numeric_type(DefaultNumericType::Minimum {
+///     integer: IntegerType::U32,
+///     float: FloatType::F64,
+/// });
+///
+/// assert_eq!(options.from_str::<Value>("42").unwrap(), Value::from(42u32));
+/// assert_eq!(options.from_str::<Value>("1.5").unwrap(), Value::from(1.5f64));
+/// ```
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum DefaultNumericType {
+    /// Use the smallest numeric type that can represent the value.
+    #[default]
+    Smallest,
+    /// Use the given integer and float types if the value fits, and the
+    ///  smallest numeric type that fits otherwise.
+    Minimum {
+        /// The integer type to use if the value fits.
+        integer: IntegerType,
+        /// The float type to use if the value fits.
+        float: FloatType,
+    },
+}
+
+/// The integer types that can be used in a [`DefaultNumericType`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum IntegerType {
+    /// An 8-bit signed integer.
+    I8,
+    /// A 16-bit signed integer.
+    I16,
+    /// A 32-bit signed integer.
+    I32,
+    /// A 64-bit signed integer.
+    I64,
+    /// A 128-bit signed integer.
+    #[cfg(feature = "integer128")]
+    I128,
+    /// An 8-bit unsigned integer.
+    U8,
+    /// A 16-bit unsigned integer.
+    U16,
+    /// A 32-bit unsigned integer.
+    U32,
+    /// A 64-bit unsigned integer.
+    U64,
+    /// A 128-bit unsigned integer.
+    #[cfg(feature = "integer128")]
+    U128,
+}
+
+/// The float types that can be used in a [`DefaultNumericType`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum FloatType {
+    /// A 32-bit float.
+    F32,
+    /// A 64-bit float.
+    F64,
+}
+
 /// Roundtrip serde options.
 ///
 /// # Examples
@@ -53,6 +130,11 @@ pub struct Options {
     ///  errors can crash the serialization or deserialization process.
     /// Defaults to `Some(128)`, i.e. 128 recursive calls are allowed.
     pub recursion_limit: Option<usize>,
+    /// The numeric type that is used during deserialization for a number
+    ///  literal without a type suffix when the target type does not determine
+    ///  it, e.g. when deserializing a [`Value`](crate::Value).
+    /// Defaults to [`DefaultNumericType::Smallest`].
+    pub default_numeric_type: DefaultNumericType,
 }
 
 impl Default for Options {
@@ -60,6 +142,7 @@ impl Default for Options {
         Self {
             default_extensions: Extensions::empty(),
             recursion_limit: Some(128),
+            default_numeric_type: DefaultNumericType::Smallest,
         }
     }
 }
@@ -93,6 +176,15 @@ impl Options {
     /// `ron` with [`serde_stacker`](https://docs.rs/serde_stacker/latest/serde_stacker/).
     pub fn without_recursion_limit(mut self) -> Self {
         self.recursion_limit = None;
+        self
+    }
+
+    #[must_use]
+    /// Set the numeric type that is used during deserialization for a number
+    /// literal without a type suffix when the target type does not determine
+    /// it, e.g. when deserializing a [`Value`](crate::Value).
+    pub fn with_default_numeric_type(mut self, default_numeric_type: DefaultNumericType) -> Self {
+        self.default_numeric_type = default_numeric_type;
         self
     }
 }

@@ -15,6 +15,7 @@ use unicode_ident::{is_xid_continue, is_xid_start};
 use crate::{
     error::{Error, Position, Result, Span, SpannedError, SpannedResult},
     extensions::Extensions,
+    options::{DefaultNumericType, FloatType, IntegerType},
     value::Number,
 };
 
@@ -66,6 +67,8 @@ pub(crate) type LargeSInt = i64;
 pub struct Parser<'a> {
     /// Bits set according to the [`Extensions`] enum.
     pub exts: Extensions,
+    /// The default numeric type for number literals without a type suffix.
+    pub default_numeric_type: DefaultNumericType,
     /// Set if the document starts with global attributes, like
     /// `#![type = ".."]`, that do not affect parsing.
     pub(crate) global_attributes: bool,
@@ -106,6 +109,7 @@ impl<'a> Parser<'a> {
     pub fn new(src: &'a str) -> SpannedResult<Self> {
         let mut parser = Parser {
             exts: Extensions::empty(),
+            default_numeric_type: DefaultNumericType::Smallest,
             global_attributes: false,
             src,
             cursor: ParserCursor {
@@ -503,15 +507,31 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// The [`Number`] for a suffix-less `inf` or `NaN` literal, which is an
+    /// `f32` unless the [`DefaultNumericType`] asks for a wider float.
+    pub fn default_float(&self, value: f32) -> Number {
+        match self.default_numeric_type {
+            DefaultNumericType::Minimum {
+                float: FloatType::F64,
+                ..
+            } => Number::F64(crate::value::F64(f64::from(value))),
+            _ => Number::F32(crate::value::F32(value)),
+        }
+    }
+
     pub fn any_number(&mut self) -> Result<Number> {
-        if self.consume_ident("inf") || self.consume_ident("inff32") {
+        if self.consume_ident("inff32") {
             return Ok(Number::F32(crate::value::F32(f32::INFINITY)));
         } else if self.consume_ident("inff64") {
             return Ok(Number::F64(crate::value::F64(f64::INFINITY)));
-        } else if self.consume_ident("NaN") || self.consume_ident("NaNf32") {
+        } else if self.consume_ident("inf") {
+            return Ok(self.default_float(f32::INFINITY));
+        } else if self.consume_ident("NaNf32") {
             return Ok(Number::F32(crate::value::F32(f32::NAN)));
         } else if self.consume_ident("NaNf64") {
             return Ok(Number::F64(crate::value::F64(f64::NAN)));
+        } else if self.consume_ident("NaN") {
+            return Ok(self.default_float(f32::NAN));
         }
 
         if self.next_bytes_is_float() {
@@ -922,7 +942,7 @@ impl<'a> Parser<'a> {
 
         for (literal, value_f32, value_f64) in special_literals {
             if self.consume_ident(literal) {
-                return T::parse(literal);
+                return T::parse(literal, self.default_numeric_type);
             }
 
             if let Some(suffix) = self.src().strip_prefix(literal) {
@@ -1004,7 +1024,7 @@ impl<'a> Parser<'a> {
             self.set_cursor(backup_cursor);
         }
 
-        let value = T::parse(&f)?;
+        let value = T::parse(&f, self.default_numeric_type)?;
 
         self.advance_bytes(num_bytes);
 
@@ -1682,10 +1702,49 @@ pub enum ParsedInteger {
     U128(u128),
 }
 
+macro_rules! integer_type_into_parsed {
+    ($($(#[$attr:meta])* $variant:ident($ty:ty))*) => {
+        impl IntegerType {
+            fn parse_signed(self, value: LargeSInt) -> Option<ParsedInteger> {
+                match self {
+                    $(
+                        $(#[$attr])*
+                        Self::$variant => <$ty>::try_from(value).ok().map(ParsedInteger::$variant),
+                    )*
+                }
+            }
+
+            fn parse_unsigned(self, value: LargeUInt) -> Option<ParsedInteger> {
+                match self {
+                    $(
+                        $(#[$attr])*
+                        Self::$variant => <$ty>::try_from(value).ok().map(ParsedInteger::$variant),
+                    )*
+                }
+            }
+        }
+    };
+}
+
+integer_type_into_parsed! {
+    I8(i8) I16(i16) I32(i32) I64(i64)
+    #[cfg(feature = "integer128")]
+    I128(i128)
+    U8(u8) U16(u16) U32(u32) U64(u64)
+    #[cfg(feature = "integer128")]
+    U128(u128)
+}
+
 impl Integer for ParsedInteger {
     fn parse(parser: &mut Parser, sign: i8, base: u8) -> Result<Self> {
         if sign < 0 {
             let signed = parser.parse_integer::<LargeSInt>(-1, base)?;
+
+            if let DefaultNumericType::Minimum { integer, .. } = parser.default_numeric_type {
+                if let Some(parsed) = integer.parse_signed(signed) {
+                    return Ok(parsed);
+                }
+            }
 
             return if let Ok(x) = i8::try_from(signed) {
                 Ok(ParsedInteger::I8(x))
@@ -1708,6 +1767,12 @@ impl Integer for ParsedInteger {
         }
 
         let unsigned = parser.parse_integer::<LargeUInt>(1, base)?;
+
+        if let DefaultNumericType::Minimum { integer, .. } = parser.default_numeric_type {
+            if let Some(parsed) = integer.parse_unsigned(unsigned) {
+                return Ok(parsed);
+            }
+        }
 
         if let Ok(x) = u8::try_from(unsigned) {
             Ok(ParsedInteger::U8(x))
@@ -1735,7 +1800,7 @@ impl Integer for ParsedInteger {
 }
 
 pub trait Float: Sized {
-    fn parse(float: &str) -> Result<Self>;
+    fn parse(float: &str, default_numeric_type: DefaultNumericType) -> Result<Self>;
 
     fn try_from_parsed_float(parsed: ParsedFloat, ron: &str) -> Result<Self>;
 }
@@ -1743,7 +1808,7 @@ pub trait Float: Sized {
 macro_rules! impl_float {
     ($wrap:ident($ty:ty: $bits:expr)) => {
         impl Float for $ty {
-            fn parse(float: &str) -> Result<Self> {
+            fn parse(float: &str, _default_numeric_type: DefaultNumericType) -> Result<Self> {
                 <$ty>::from_str(float).map_err(|_| Error::ExpectedFloat)
             }
 
@@ -1773,8 +1838,16 @@ pub enum ParsedFloat {
 }
 
 impl Float for ParsedFloat {
-    fn parse(float: &str) -> Result<Self> {
+    fn parse(float: &str, default_numeric_type: DefaultNumericType) -> Result<Self> {
         let value = f64::from_str(float).map_err(|_| Error::ExpectedFloat)?;
+
+        let prefer_f64 = matches!(
+            default_numeric_type,
+            DefaultNumericType::Minimum {
+                float: FloatType::F64,
+                ..
+            }
+        );
 
         // Casting a NaN with `as` gives an unspecified NaN, and some targets
         // (e.g. riscv64) drop the sign, so build the f32 NaN by hand.
@@ -1784,12 +1857,20 @@ impl Float for ParsedFloat {
             } else {
                 f32::NAN
             };
-            return Ok(ParsedFloat::F32(nan));
+            return Ok(if prefer_f64 {
+                ParsedFloat::F64(value)
+            } else {
+                ParsedFloat::F32(nan)
+            });
         }
 
         #[allow(clippy::cast_possible_truncation)]
         if value.total_cmp(&f64::from(value as f32)).is_eq() {
-            Ok(ParsedFloat::F32(value as f32))
+            Ok(if prefer_f64 {
+                ParsedFloat::F64(value)
+            } else {
+                ParsedFloat::F32(value as f32)
+            })
         } else {
             Ok(ParsedFloat::F64(value))
         }

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### API Changes
+
+- Added `Options::default_numeric_type` to choose the numeric type of a number literal without a type suffix when the target type does not determine it, e.g. when deserializing a `Value`: `DefaultNumericType::Smallest` (the default) keeps the smallest type that fits, and `DefaultNumericType::Minimum { integer, float }` uses the given integer and float types if the value fits ([#520](https://github.com/ron-rs/ron/issues/520))
+
 ### Bug Fixes
 
 - Fixed `()` and unit structs failing to deserialise with `ExpectedUnit` when written with whitespace or comments between the parentheses, e.g. `( )` or `(/* none */)`, and `deserialize_any` (e.g. `Value` or untagged enums) reading them as an empty tuple instead of a unit ([#650](https://github.com/ron-rs/ron/pull/650))
