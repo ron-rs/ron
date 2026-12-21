@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### API Changes
 
-- Added `Options::default_numeric_type` to choose the numeric type of a number literal without a type suffix when the target type does not determine it, e.g. when deserializing a `Value`: `DefaultNumericType::Smallest` (the default) keeps the smallest type that fits, and `DefaultNumericType::Minimum { integer, float }` uses the given integer and float types if the value fits ([#520](https://github.com/ron-rs/ron/issues/520))
+- Added `Options::default_numeric_type` to choose which numeric type a number literal without a type suffix deserializes to ([#673](https://github.com/ron-rs/ron/pull/673))
 
 ### Bug Fixes
 
