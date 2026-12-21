@@ -261,13 +261,29 @@ impl<'de> Deserializer<'de> {
     {
         if self.parser.consume_str("..=") {
             let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeMapAccess::new(number, end, "end", self.parser.exts));
+            return visitor.visit_map(RangeMapAccess::new(
+                number,
+                end,
+                "end",
+                self.parser.exts,
+                self.recursion_limit,
+            ));
         } else if self.parser.consume_str("..") {
             if !self.parser.check_any_number_start() {
-                return visitor.visit_map(RangeFromMapAccess::new(number, self.parser.exts));
+                return visitor.visit_map(RangeFromMapAccess::new(
+                    number,
+                    self.parser.exts,
+                    self.recursion_limit,
+                ));
             }
             let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeMapAccess::new(number, end, "end", self.parser.exts));
+            return visitor.visit_map(RangeMapAccess::new(
+                number,
+                end,
+                "end",
+                self.parser.exts,
+                self.recursion_limit,
+            ));
         }
         number.visit(visitor)
     }
@@ -408,7 +424,12 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                 if self.parser.check_str("..=") {
                     self.parser.consume_str("..=");
                     let end = self.parser.any_number()?;
-                    return visitor.visit_map(RangeToMapAccess::new(end, "end", self.parser.exts));
+                    return visitor.visit_map(RangeToMapAccess::new(
+                        end,
+                        "end",
+                        self.parser.exts,
+                        self.recursion_limit,
+                    ));
                 }
 
                 if self.parser.consume_str("..") {
@@ -418,6 +439,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                             end,
                             "end",
                             self.parser.exts,
+                            self.recursion_limit,
                         ));
                     }
                     return visitor.visit_unit();
@@ -846,6 +868,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                     end,
                     end_field,
                     self.parser.exts,
+                    self.recursion_limit,
                 ));
             }
         }
@@ -859,7 +882,11 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
             } else if !self.parser.consume_str("..") {
                 return Err(Error::ExpectedRangeSyntax);
             }
-            return visitor.visit_map(RangeFromMapAccess::new(start, self.parser.exts));
+            return visitor.visit_map(RangeFromMapAccess::new(
+                start,
+                self.parser.exts,
+                self.recursion_limit,
+            ));
         }
 
         if fields == ["end"]
@@ -873,7 +900,12 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
             }
             self.parser.consume_str("..");
             let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeToMapAccess::new(end, "end", self.parser.exts));
+            return visitor.visit_map(RangeToMapAccess::new(
+                end,
+                "end",
+                self.parser.exts,
+                self.recursion_limit,
+            ));
         }
 
         // `last` is the old field name for `RangeToInclusive`, replaced by `end` in a newer Rust version
@@ -888,7 +920,12 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                 )));
             }
             let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeToMapAccess::new(end, fields[0], self.parser.exts));
+            return visitor.visit_map(RangeToMapAccess::new(
+                end,
+                fields[0],
+                self.parser.exts,
+                self.recursion_limit,
+            ));
         }
 
         if !self.newtype_variant {
@@ -1011,6 +1048,7 @@ struct RangeMapAccess {
     state: RangeMapState,
     end_key: &'static str,
     exts: Extensions,
+    recursion_limit: Option<usize>,
 }
 
 impl RangeMapAccess {
@@ -1019,6 +1057,7 @@ impl RangeMapAccess {
         end: crate::value::Number,
         end_key: &'static str,
         exts: Extensions,
+        recursion_limit: Option<usize>,
     ) -> Self {
         RangeMapAccess {
             start,
@@ -1026,6 +1065,7 @@ impl RangeMapAccess {
             state: RangeMapState::StartKey,
             end_key,
             exts,
+            recursion_limit,
         }
     }
 }
@@ -1056,6 +1096,7 @@ impl<'de> de::MapAccess<'de> for RangeMapAccess {
                 seed.deserialize(NumberDeserializer {
                     number: self.start,
                     extensions: self.exts,
+                    recursion_limit: self.recursion_limit,
                 })
             }
             RangeMapState::EndValue => {
@@ -1063,6 +1104,7 @@ impl<'de> de::MapAccess<'de> for RangeMapAccess {
                 seed.deserialize(NumberDeserializer {
                     number: self.end,
                     extensions: self.exts,
+                    recursion_limit: self.recursion_limit,
                 })
             }
             _ => Err(Error::ExpectedDifferentLength {
@@ -1077,14 +1119,16 @@ struct RangeFromMapAccess {
     start: crate::value::Number,
     done: bool,
     exts: Extensions,
+    recursion_limit: Option<usize>,
 }
 
 impl RangeFromMapAccess {
-    fn new(start: crate::value::Number, exts: Extensions) -> Self {
+    fn new(start: crate::value::Number, exts: Extensions, recursion_limit: Option<usize>) -> Self {
         RangeFromMapAccess {
             start,
             done: false,
             exts,
+            recursion_limit,
         }
     }
 }
@@ -1111,6 +1155,7 @@ impl<'de> de::MapAccess<'de> for RangeFromMapAccess {
         seed.deserialize(NumberDeserializer {
             number: self.start,
             extensions: self.exts,
+            recursion_limit: self.recursion_limit,
         })
     }
 }
@@ -1120,15 +1165,22 @@ struct RangeToMapAccess {
     end_key: &'static str,
     done: bool,
     exts: Extensions,
+    recursion_limit: Option<usize>,
 }
 
 impl RangeToMapAccess {
-    fn new(end: crate::value::Number, end_key: &'static str, exts: Extensions) -> Self {
+    fn new(
+        end: crate::value::Number,
+        end_key: &'static str,
+        exts: Extensions,
+        recursion_limit: Option<usize>,
+    ) -> Self {
         RangeToMapAccess {
             end,
             end_key,
             done: false,
             exts,
+            recursion_limit,
         }
     }
 }
@@ -1155,6 +1207,7 @@ impl<'de> de::MapAccess<'de> for RangeToMapAccess {
         seed.deserialize(NumberDeserializer {
             number: self.end,
             extensions: self.exts,
+            recursion_limit: self.recursion_limit,
         })
     }
 }

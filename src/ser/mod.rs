@@ -14,6 +14,7 @@ use crate::{
 
 pub mod path_meta;
 
+mod f32_value;
 mod raw;
 #[cfg(test)]
 mod tests;
@@ -26,6 +27,30 @@ mod value;
 ///
 /// `writer` is required to implement [`core::fmt::Write`]. To use [`std::io::Write`] instead,
 /// see [`Options::to_io_writer`](crate::options::Options::to_io_writer).
+///
+/// # Examples
+///
+/// [`Serializer`] is generic over the writer type, so it is monomorphised
+/// once for every writer type that a crate uses. To monomorphise it only
+/// once, type-erase the writer as `&mut dyn core::fmt::Write`, which itself
+/// implements [`core::fmt::Write`]:
+///
+/// ```
+/// use ron::ser::to_writer;
+/// use serde::Serialize;
+///
+/// #[derive(Serialize)]
+/// struct Point {
+///     x: i32,
+///     y: i32,
+/// }
+///
+/// let point = Point { x: 1, y: 2 };
+/// let mut output = String::new();
+/// to_writer(&mut output as &mut dyn core::fmt::Write, &point).unwrap();
+///
+/// assert_eq!(output, "(x:1,y:2)");
+/// ```
 pub fn to_writer<W, T>(writer: W, value: &T) -> Result<()>
 where
     W: fmt::Write,
@@ -415,6 +440,10 @@ impl Default for PrettyConfig {
 ///
 /// You can just use [`to_string`] for serializing a value.
 /// If you want it pretty-printed, take a look at [`to_string_pretty`].
+///
+/// The serializer is generic over the writer type, so it is monomorphised
+/// once for every writer type that a crate uses. To avoid this, type-erase
+/// the writer as `&mut dyn fmt::Write`; see [`to_writer`] for an example.
 pub struct Serializer<W: fmt::Write> {
     output: W,
     pretty: Option<(PrettyConfig, Pretty)>,
@@ -968,6 +997,10 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
             }
 
             return Ok(());
+        }
+
+        if name == f32_value::F32_VALUE_TOKEN {
+            return guard_recursion! { self => value.serialize(f32_value::Serializer::new(self)) };
         }
 
         if self.extensions().contains(Extensions::UNWRAP_NEWTYPES) || self.newtype_variant {

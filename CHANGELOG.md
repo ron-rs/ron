@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `path_meta` doc comments not being closed when `PrettyConfig::new_line` contains no `\n`, e.g. `""`, which commented out the following fields or, with `escape_strings(false)`, let a string containing `\n` end the comment early and be read as RON ([#652](https://github.com/ron-rs/ron/pull/652))
 - Fixed `implicit_some` silently dropping a `Some` that is not followed by `(`, which accepted e.g. `Some 5` or `Some "a"` instead of rejecting it with `ExpectedOption` like without the extension ([#655](https://github.com/ron-rs/ron/pull/655))
 - Fixed `'''` and `b'''` being accepted as the char and byte literal `'`, which the grammar requires to be escaped as `'\''` and `b'\''` ([#656](https://github.com/ron-rs/ron/pull/656))
+- Fixed non-ASCII byte literals (e.g. `b'\x80'`) not being skipped when checking for a newtype or tuple inside untagged enums or unwrapped newtype variants, which desynchronised quote scanning and rejected valid input ([#671](https://github.com/ron-rs/ron/pull/671))
+- Fixed `Value` not preserving a `f32` across a serialize-parse round-trip, e.g. `Value::from(0.1f32)` was read back as `0.1f64` and `Value::from(924444480f32)` drifted to `924444500f32`, by serialising a `Number::F32` as the exact `f64` value it represents, which parses back as the original `f32` (with number suffixes, the `f32` suffix is kept) ([#663](https://github.com/ron-rs/ron/pull/663))
+- Fixed deserializing compact ranges with optional bounds when `implicit_some` is enabled, and enforced `recursion_limit` when unwrapping compact range bounds under `implicit_some` and `unwrap_newtypes` ([#672](https://github.com/ron-rs/ron/pull/672))
 - Fixed `RawValue::from_rust` returning a `RawValue` that the deserializer rejects when the serialised value is nested deeper than the deserializer's default recursion limit allows, now `RawValue::from_rust` returns `Error::ExceededRecursionLimit` instead ([#670](https://github.com/ron-rs/ron/pull/670))
 
 ### Changes
@@ -25,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- Documented how to type-erase the writer as `&mut dyn fmt::Write` before serializing, so that the serializer is monomorphised once instead of once per writer type ([#664](https://github.com/ron-rs/ron/pull/664))
 - Fixed `docs/grammar.md` not allowing whitespace or comments after the opening and before the closing bracket of lists, maps, tuples, named structs and enum variants, and after the opening parenthesis of `#![enable(...)]`, e.g. `[ 1, 2 ]` or `(a: 1 /* c */)`, which the parser accepts ([#669](https://github.com/ron-rs/ron/pull/669))
 
 ## [0.12.3] - 2026-10-28

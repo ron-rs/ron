@@ -544,6 +544,20 @@ impl serde::Serializer for NumberSerializer {
 pub(crate) struct NumberDeserializer {
     pub(crate) number: Number,
     pub(crate) extensions: Extensions,
+    pub(crate) recursion_limit: Option<usize>,
+}
+
+impl NumberDeserializer {
+    fn decrease_recursion_limit(mut self) -> crate::error::Result<Self> {
+        if let Some(limit) = &mut self.recursion_limit {
+            if let Some(new_limit) = limit.checked_sub(1) {
+                *limit = new_limit;
+            } else {
+                return Err(Error::ExceededRecursionLimit);
+            }
+        }
+        Ok(self)
+    }
 }
 
 impl<'de> serde::de::Deserializer<'de> for NumberDeserializer {
@@ -556,13 +570,24 @@ impl<'de> serde::de::Deserializer<'de> for NumberDeserializer {
         self.number.visit(visitor)
     }
 
+    fn deserialize_option<V: serde::de::Visitor<'de>>(
+        self,
+        visitor: V,
+    ) -> crate::error::Result<V::Value> {
+        if self.extensions.contains(Extensions::IMPLICIT_SOME) {
+            visitor.visit_some(self.decrease_recursion_limit()?)
+        } else {
+            Err(Error::ExpectedOption)
+        }
+    }
+
     fn deserialize_newtype_struct<V: serde::de::Visitor<'de>>(
         self,
         _: &'static str,
         visitor: V,
     ) -> crate::error::Result<V::Value> {
         if self.extensions.contains(Extensions::UNWRAP_NEWTYPES) {
-            visitor.visit_newtype_struct(self)
+            visitor.visit_newtype_struct(self.decrease_recursion_limit()?)
         } else {
             self.deserialize_any(visitor)
         }
@@ -570,7 +595,7 @@ impl<'de> serde::de::Deserializer<'de> for NumberDeserializer {
 
     serde::forward_to_deserialize_any! {
         bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64
-        char str string bytes byte_buf option unit unit_struct
+        char str string bytes byte_buf unit unit_struct
         seq tuple tuple_struct map struct enum identifier ignored_any
     }
 }
