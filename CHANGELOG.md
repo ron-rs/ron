@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `'''` and `b'''` being accepted as the char and byte literal `'`, which the grammar requires to be escaped as `'\''` and `b'\''` ([#656](https://github.com/ron-rs/ron/pull/656))
 - Fixed non-ASCII byte literals (e.g. `b'\x80'`) not being skipped when checking for a newtype or tuple inside untagged enums or unwrapped newtype variants, which desynchronised quote scanning and rejected valid input ([#671](https://github.com/ron-rs/ron/pull/671))
 - Fixed `Value` not preserving a `f32` across a serialize-parse round-trip, e.g. `Value::from(0.1f32)` was read back as `0.1f64` and `Value::from(924444480f32)` drifted to `924444500f32`, by serialising a `Number::F32` as the exact `f64` value it represents, which parses back as the original `f32` (with number suffixes, the `f32` suffix is kept) ([#663](https://github.com/ron-rs/ron/pull/663))
+- Fixed deserializing compact ranges with optional bounds when `implicit_some` is enabled, and enforced `recursion_limit` when unwrapping compact range bounds under `implicit_some` and `unwrap_newtypes` ([#672](https://github.com/ron-rs/ron/pull/672))
 
 ### Changes
 
