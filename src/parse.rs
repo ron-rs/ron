@@ -293,12 +293,12 @@ impl<'a> Parser<'a> {
         &mut self,
         s: &str,
         base: u8,
-        f: fn(&mut T, u8) -> bool,
+        f: impl Fn(&mut T, u8) -> bool,
     ) -> Result<T> {
         let mut num_acc = T::from_u8(0);
 
-        for (i, c) in s.char_indices() {
-            if c == '_' {
+        for (i, c) in s.bytes().enumerate() {
+            if c == b'_' {
                 continue;
             }
 
@@ -307,11 +307,14 @@ impl<'a> Parser<'a> {
                 return Err(Error::IntegerOutOfBounds);
             }
 
-            let digit = Self::decode_hex(c)?;
+            let digit = Self::decode_hex_ascii(c)?;
 
             if digit >= base {
                 self.advance_bytes(i);
-                return Err(Error::InvalidIntegerDigit { digit: c, base });
+                return Err(Error::InvalidIntegerDigit {
+                    digit: char::from(c),
+                    base,
+                });
             }
 
             if f(&mut num_acc, digit) {
@@ -1416,10 +1419,14 @@ impl<'a> Parser<'a> {
         }
 
         // c is an ASCII character that can be losslessly cast to u8
-        match c as u8 {
-            c @ b'0'..=b'9' => Ok(c - b'0'),
-            c @ b'a'..=b'f' => Ok(10 + c - b'a'),
-            c @ b'A'..=b'F' => Ok(10 + c - b'A'),
+        Self::decode_hex_ascii(c as u8)
+    }
+
+    fn decode_hex_ascii(c: u8) -> Result<u8> {
+        match c {
+            b'0'..=b'9' => Ok(c - b'0'),
+            b'a'..=b'f' => Ok(10 + c - b'a'),
+            b'A'..=b'F' => Ok(10 + c - b'A'),
             _ => Err(Error::InvalidEscape("Non-hex digit found")),
         }
     }
