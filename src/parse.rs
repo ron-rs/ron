@@ -269,15 +269,21 @@ impl<'a> Parser<'a> {
     }
 
     #[must_use]
-    pub fn next_chars_while_len(&self, condition: fn(char) -> bool) -> usize {
+    pub fn next_chars_while_len(&self, condition: impl Fn(char) -> bool) -> usize {
         self.next_chars_while_from_len(0, condition)
     }
 
     #[must_use]
-    pub fn next_chars_while_from_len(&self, from: usize, condition: fn(char) -> bool) -> usize {
+    pub fn next_chars_while_from_len(
+        &self,
+        from: usize,
+        condition: impl Fn(char) -> bool,
+    ) -> usize {
         self.src()[from..]
-            .find(|c| !condition(c))
-            .unwrap_or(self.src().len() - from)
+            .chars()
+            .take_while(|&c| condition(c))
+            .map(char::len_utf8)
+            .sum()
     }
 }
 
