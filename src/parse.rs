@@ -27,6 +27,14 @@ const fn is_float_char(c: char) -> bool {
     c.is_ascii_digit() || matches!(c, 'e' | 'E' | '.' | '+' | '-' | '_')
 }
 
+/// Finds the start of the `..` range operator inside a run of float characters.
+///
+/// This is cheaper than `str::find("..")`, which sets up a substring searcher
+/// for every number.
+fn find_double_dot(s: &str) -> Option<usize> {
+    s.as_bytes().windows(2).position(|w| w == b"..")
+}
+
 pub fn is_ident_first_char(c: char) -> bool {
     c == '_' || is_xid_start(c)
 }
@@ -956,7 +964,7 @@ impl<'a> Parser<'a> {
 
         let raw_bytes = self.next_chars_while_len(is_float_char);
         let src = &self.src()[..raw_bytes];
-        let num_bytes = src.find("..").unwrap_or(raw_bytes);
+        let num_bytes = find_double_dot(src).unwrap_or(raw_bytes);
 
         if num_bytes == 0 {
             return Err(Error::ExpectedFloat);
@@ -1159,8 +1167,7 @@ impl<'a> Parser<'a> {
             // `src[raw_float_len] == '.'`, but '.' is a float char and would have
             // been part of the run. `any_number` above already uses this same
             // bounded-slice form.
-            let valid_float_len = self.src()[skip..][..raw_float_len]
-                .find("..")
+            let valid_float_len = find_double_dot(&self.src()[skip..][..raw_float_len])
                 .map_or(raw_float_len, |i| i.min(raw_float_len));
             let valid_int_len = self.next_chars_while_from_len(skip, is_int_char);
             valid_float_len > valid_int_len
