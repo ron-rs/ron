@@ -1,6 +1,7 @@
 #![allow(clippy::identity_op)]
 
 use alloc::{
+    borrow::Cow,
     format,
     string::{String, ToString},
     vec::Vec,
@@ -24,6 +25,14 @@ const fn is_int_char(c: char) -> bool {
 
 const fn is_float_char(c: char) -> bool {
     c.is_ascii_digit() || matches!(c, 'e' | 'E' | '.' | '+' | '-' | '_')
+}
+
+/// Finds the start of the `..` range operator inside a run of float characters.
+///
+/// This is cheaper than `str::find("..")`, which sets up a substring searcher
+/// for every number.
+fn find_double_dot(s: &str) -> Option<usize> {
+    s.as_bytes().windows(2).position(|w| w == b"..")
 }
 
 pub fn is_ident_first_char(c: char) -> bool {
@@ -269,15 +278,21 @@ impl<'a> Parser<'a> {
     }
 
     #[must_use]
-    pub fn next_chars_while_len(&self, condition: fn(char) -> bool) -> usize {
+    pub fn next_chars_while_len(&self, condition: impl Fn(char) -> bool) -> usize {
         self.next_chars_while_from_len(0, condition)
     }
 
     #[must_use]
-    pub fn next_chars_while_from_len(&self, from: usize, condition: fn(char) -> bool) -> usize {
+    pub fn next_chars_while_from_len(
+        &self,
+        from: usize,
+        condition: impl Fn(char) -> bool,
+    ) -> usize {
         self.src()[from..]
-            .find(|c| !condition(c))
-            .unwrap_or(self.src().len() - from)
+            .chars()
+            .take_while(|&c| condition(c))
+            .map(char::len_utf8)
+            .sum()
     }
 }
 
@@ -287,12 +302,12 @@ impl<'a> Parser<'a> {
         &mut self,
         s: &str,
         base: u8,
-        f: fn(&mut T, u8) -> bool,
+        f: impl Fn(&mut T, u8) -> bool,
     ) -> Result<T> {
         let mut num_acc = T::from_u8(0);
 
-        for (i, c) in s.char_indices() {
-            if c == '_' {
+        for (i, c) in s.bytes().enumerate() {
+            if c == b'_' {
                 continue;
             }
 
@@ -301,11 +316,14 @@ impl<'a> Parser<'a> {
                 return Err(Error::IntegerOutOfBounds);
             }
 
-            let digit = Self::decode_hex(c)?;
+            let digit = Self::decode_hex_ascii(c)?;
 
             if digit >= base {
                 self.advance_bytes(i);
-                return Err(Error::InvalidIntegerDigit { digit: c, base });
+                return Err(Error::InvalidIntegerDigit {
+                    digit: char::from(c),
+                    base,
+                });
             }
 
             if f(&mut num_acc, digit) {
@@ -946,7 +964,7 @@ impl<'a> Parser<'a> {
 
         let raw_bytes = self.next_chars_while_len(is_float_char);
         let src = &self.src()[..raw_bytes];
-        let num_bytes = src.find("..").unwrap_or(raw_bytes);
+        let num_bytes = find_double_dot(src).unwrap_or(raw_bytes);
 
         if num_bytes == 0 {
             return Err(Error::ExpectedFloat);
@@ -956,24 +974,29 @@ impl<'a> Parser<'a> {
             return Err(Error::UnderscoreAtBeginning);
         }
 
-        let mut f = String::with_capacity(num_bytes);
-        let mut allow_underscore = false;
-
-        for (i, c) in self.src()[..num_bytes].char_indices() {
-            match c {
-                '_' if allow_underscore => continue,
-                '_' => {
-                    self.advance_bytes(i);
-                    return Err(Error::FloatUnderscore);
+        // Only floats with underscores need a copy that strips them
+        let num_slice = &self.src()[..num_bytes];
+        let f: Cow<str> = if num_slice.as_bytes().contains(&b'_') {
+            let mut f = String::with_capacity(num_bytes);
+            let mut allow_underscore = false;
+            for (i, c) in num_slice.char_indices() {
+                match c {
+                    '_' if allow_underscore => continue,
+                    '_' => {
+                        self.advance_bytes(i);
+                        return Err(Error::FloatUnderscore);
+                    }
+                    '0'..='9' | 'e' | 'E' => allow_underscore = true,
+                    '.' => allow_underscore = false,
+                    _ => (),
                 }
-                '0'..='9' | 'e' | 'E' => allow_underscore = true,
-                '.' => allow_underscore = false,
-                _ => (),
+                // we know that the byte is an ASCII character here
+                f.push(c);
             }
-
-            // we know that the byte is an ASCII character here
-            f.push(c);
-        }
+            Cow::Owned(f)
+        } else {
+            Cow::Borrowed(num_slice)
+        };
 
         if self.src()[num_bytes..].starts_with('f') {
             let backup_cursor = self.cursor;
@@ -1144,8 +1167,7 @@ impl<'a> Parser<'a> {
             // `src[raw_float_len] == '.'`, but '.' is a float char and would have
             // been part of the run. `any_number` above already uses this same
             // bounded-slice form.
-            let valid_float_len = self.src()[skip..][..raw_float_len]
-                .find("..")
+            let valid_float_len = find_double_dot(&self.src()[skip..][..raw_float_len])
                 .map_or(raw_float_len, |i| i.min(raw_float_len));
             let valid_int_len = self.next_chars_while_from_len(skip, is_int_char);
             valid_float_len > valid_int_len
@@ -1163,6 +1185,14 @@ impl<'a> Parser<'a> {
         }
 
         if self.src().is_empty() {
+            return Ok(());
+        }
+
+        // Most tokens are not preceded by any whitespace or comment. Non-ASCII
+        //  characters might be whitespace and are left to the loop below.
+        if matches!(self.src().as_bytes(), [b, ..] if b.is_ascii_graphic() && *b != b'/') {
+            self.advance_bytes(0);
+            self.cursor.last_ws_len = self.cursor.cursor - self.cursor.pre_ws_cursor;
             return Ok(());
         }
 
@@ -1410,10 +1440,14 @@ impl<'a> Parser<'a> {
         }
 
         // c is an ASCII character that can be losslessly cast to u8
-        match c as u8 {
-            c @ b'0'..=b'9' => Ok(c - b'0'),
-            c @ b'a'..=b'f' => Ok(10 + c - b'a'),
-            c @ b'A'..=b'F' => Ok(10 + c - b'A'),
+        Self::decode_hex_ascii(c as u8)
+    }
+
+    fn decode_hex_ascii(c: u8) -> Result<u8> {
+        match c {
+            b'0'..=b'9' => Ok(c - b'0'),
+            b'a'..=b'f' => Ok(10 + c - b'a'),
+            b'A'..=b'F' => Ok(10 + c - b'A'),
             _ => Err(Error::InvalidEscape("Non-hex digit found")),
         }
     }
