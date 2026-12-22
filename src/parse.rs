@@ -1,6 +1,7 @@
 #![allow(clippy::identity_op)]
 
 use alloc::{
+    borrow::Cow,
     format,
     string::{String, ToString},
     vec::Vec,
@@ -965,24 +966,29 @@ impl<'a> Parser<'a> {
             return Err(Error::UnderscoreAtBeginning);
         }
 
-        let mut f = String::with_capacity(num_bytes);
-        let mut allow_underscore = false;
-
-        for (i, c) in self.src()[..num_bytes].char_indices() {
-            match c {
-                '_' if allow_underscore => continue,
-                '_' => {
-                    self.advance_bytes(i);
-                    return Err(Error::FloatUnderscore);
+        // Only floats with underscores need a copy that strips them
+        let num_slice = &self.src()[..num_bytes];
+        let f: Cow<str> = if num_slice.as_bytes().contains(&b'_') {
+            let mut f = String::with_capacity(num_bytes);
+            let mut allow_underscore = false;
+            for (i, c) in num_slice.char_indices() {
+                match c {
+                    '_' if allow_underscore => continue,
+                    '_' => {
+                        self.advance_bytes(i);
+                        return Err(Error::FloatUnderscore);
+                    }
+                    '0'..='9' | 'e' | 'E' => allow_underscore = true,
+                    '.' => allow_underscore = false,
+                    _ => (),
                 }
-                '0'..='9' | 'e' | 'E' => allow_underscore = true,
-                '.' => allow_underscore = false,
-                _ => (),
+                // we know that the byte is an ASCII character here
+                f.push(c);
             }
-
-            // we know that the byte is an ASCII character here
-            f.push(c);
-        }
+            Cow::Owned(f)
+        } else {
+            Cow::Borrowed(num_slice)
+        };
 
         if self.src()[num_bytes..].starts_with('f') {
             let backup_cursor = self.cursor;
