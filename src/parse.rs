@@ -1188,6 +1188,14 @@ impl<'a> Parser<'a> {
             return Ok(());
         }
 
+        // Most tokens are not preceded by any whitespace or comment. Non-ASCII
+        //  characters might be whitespace and are left to the loop below.
+        if matches!(self.src().as_bytes(), [b, ..] if b.is_ascii_graphic() && *b != b'/') {
+            self.advance_bytes(0);
+            self.cursor.last_ws_len = self.cursor.cursor - self.cursor.pre_ws_cursor;
+            return Ok(());
+        }
+
         loop {
             self.advance_bytes(self.next_chars_while_len(is_whitespace_char));
 
