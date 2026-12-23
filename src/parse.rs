@@ -511,11 +511,15 @@ impl<'a> Parser<'a> {
     /// `f32` unless the [`DefaultNumericType`] asks for a wider float.
     pub fn default_float(&self, value: f32) -> Number {
         match self.default_numeric_type {
+            DefaultNumericType::Smallest
+            | DefaultNumericType::Minimum {
+                float: FloatType::F32,
+                ..
+            } => Number::F32(crate::value::F32(value)),
             DefaultNumericType::Minimum {
                 float: FloatType::F64,
                 ..
             } => Number::F64(crate::value::F64(f64::from(value))),
-            _ => Number::F32(crate::value::F32(value)),
         }
     }
 
