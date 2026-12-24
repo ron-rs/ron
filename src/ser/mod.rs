@@ -1269,9 +1269,9 @@ struct RangeCompound {
     // the struct form fallback must then write without its own parentheses.
     newtype_variant: bool,
     kind: RangeKind,
-    // Stores (field_key, number) so the actual key is preserved through fallback replay.
-    first: Option<(&'static str, crate::value::Number)>,
-    second: Option<(&'static str, crate::value::Number)>,
+    // Stores (field_key, bound) so the actual key is preserved through fallback replay.
+    first: Option<(&'static str, RangeBound)>,
+    second: Option<(&'static str, RangeBound)>,
     fallback: bool,
 }
 
@@ -1287,13 +1287,45 @@ impl RangeCompound {
         }
     }
 
-    /// Try to serialize `value` as a number into a String buffer.
-    /// Returns `Some(s)` if numeric, `None` otherwise.
-    fn try_serialize_number<T>(value: &T) -> Option<crate::value::Number>
+    /// Try to serialize `value` as a number.
+    /// Returns `Some(bound)` if numeric, `None` otherwise.
+    fn try_serialize_number<T>(value: &T) -> Option<RangeBound>
     where
         T: ?Sized + Serialize,
     {
-        value.serialize(crate::value::NumberSerializer).ok()
+        let mut preserve_f32 = false;
+        let number = value
+            .serialize(crate::value::NumberSerializer {
+                preserve_f32: &mut preserve_f32,
+            })
+            .ok()?;
+        Some(RangeBound {
+            number,
+            preserve_f32,
+        })
+    }
+}
+
+/// A numeric range bound buffered by [`RangeCompound`].
+struct RangeBound {
+    number: crate::value::Number,
+    /// Whether the bound was a `Number::F32`, whose f32 type must be
+    /// preserved, rather than a plain typed `f32`, which keeps its shortest
+    /// decimal form.
+    preserve_f32: bool,
+}
+
+impl Serialize for RangeBound {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: ser::Serializer,
+    {
+        if !self.preserve_f32 {
+            if let crate::value::Number::F32(v) = self.number {
+                return serializer.serialize_f32(v.get());
+            }
+        }
+        self.number.serialize(serializer)
     }
 }
 
@@ -1578,7 +1610,7 @@ impl<'a, W: fmt::Write> ser::SerializeStruct for Compound<'a, W> {
                 }
 
                 // Replay any buffered numeric fields using their actual stored keys.
-                let buffered: [Option<(&'static str, crate::value::Number)>; 2] =
+                let buffered: [Option<(&'static str, RangeBound)>; 2] =
                     [range.first.take(), range.second.take()];
 
                 for (bkey, bval) in buffered.into_iter().flatten() {

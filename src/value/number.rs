@@ -116,6 +116,16 @@ mod private {
     fn _assert_non_exhaustive_check_fails_integer128() {}
 }
 
+/// The private newtype token used to serialize [`Number::F32`].
+///
+/// The payload is the `f32` value. The RON serializer recognises the token and
+/// keeps the `f32` type information, which a plain `f32` payload would lose:
+/// without number suffixes, a suffix-less float literal is parsed back as an
+/// `f64` and only narrowed to an `f32` if it is exactly an `f32`, and with
+/// number suffixes the `f32` suffix has to be written explicitly. Other
+/// serializers just see a newtype around the `f32` value.
+pub(crate) const F32_VALUE_TOKEN: &str = "$ron::private::Number::F32";
+
 impl Serialize for Number {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
@@ -131,7 +141,7 @@ impl Serialize for Number {
             Self::U64(v) => serializer.serialize_u64(*v),
             #[cfg(feature = "integer128")]
             Self::U128(v) => serializer.serialize_u128(*v),
-            Self::F32(v) => serializer.serialize_f32(v.get()),
+            Self::F32(v) => serializer.serialize_newtype_struct(F32_VALUE_TOKEN, &v.get()),
             Self::F64(v) => serializer.serialize_f64(v.get()),
             #[cfg(not(doc))]
             Self::__NonExhaustive(never) => never.never(),
@@ -351,11 +361,16 @@ number_from_impl! { Number::F32(F32(f32)) }
 number_from_impl! { Number::F64(F64(f64)) }
 
 /// A serializer that only accepts numeric values, returning a [`Number`].
-/// Used by [`crate::ser::RangeCompound`] to detect whether range bounds are numeric.
+/// Used by [`crate::ser::RangeCompound`] to detect whether range bounds are
+/// numeric. Sets `preserve_f32` if the value was a [`Number::F32`]
+/// (serialised through [`F32_VALUE_TOKEN`]) rather than a plain `f32`, whose
+/// shortest decimal form is kept for typed range bounds.
 #[allow(clippy::module_name_repetitions)]
-pub struct NumberSerializer;
+pub struct NumberSerializer<'a> {
+    pub(crate) preserve_f32: &'a mut bool,
+}
 
-impl serde::Serializer for NumberSerializer {
+impl serde::Serializer for NumberSerializer<'_> {
     type Ok = Number;
     type Error = Error;
     type SerializeSeq = serde::ser::Impossible<Number, Error>;
@@ -461,13 +476,20 @@ impl serde::Serializer for NumberSerializer {
     }
     fn serialize_newtype_struct<T: ?Sized + Serialize>(
         self,
-        _: &'static str,
-        _: &T,
+        name: &'static str,
+        value: &T,
     ) -> Result<Number> {
-        Err(Error::InvalidValueForType {
-            expected: alloc::string::String::from("number"),
-            found: alloc::string::String::from("newtype struct"),
-        })
+        if name == F32_VALUE_TOKEN {
+            // A `Number::F32` bound: remember that its f32 type must be
+            // preserved, unlike a plain typed `f32` bound.
+            *self.preserve_f32 = true;
+            value.serialize(self)
+        } else {
+            Err(Error::InvalidValueForType {
+                expected: alloc::string::String::from("number"),
+                found: alloc::string::String::from("newtype struct"),
+            })
+        }
     }
     fn serialize_newtype_variant<T: ?Sized + Serialize>(
         self,
