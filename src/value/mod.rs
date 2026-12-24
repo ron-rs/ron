@@ -16,7 +16,7 @@ pub(crate) mod raw;
 
 pub use map::Map;
 pub use number::{Number, F32, F64};
-pub(crate) use number::{NumberDeserializer, NumberSerializer};
+pub(crate) use number::{NumberDeserializer, NumberSerializer, F32_VALUE_TOKEN};
 #[allow(clippy::useless_attribute, clippy::module_name_repetitions)]
 pub use raw::RawValue;
 

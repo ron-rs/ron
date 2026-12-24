@@ -370,3 +370,105 @@ fn f64_value_roundtrip_with_number_suffixes() {
         assert_eq!(ron::from_str::<Value>(&ron).unwrap(), v);
     }
 }
+
+#[test]
+fn f32_number_roundtrip() {
+    // A `Number::F32` serialised directly (not wrapped in a `Value`) must
+    // preserve the f32 in the same way: reading the output back as a `Value`
+    // must not flip it to an f64 or drift the numeric value.
+    for &f in F32_VALUES {
+        let n = Number::F32(f.into());
+        let ron = ron::to_string(&n).unwrap();
+        assert_eq!(
+            ron::from_str::<Value>(&ron).unwrap(),
+            Value::Number(n),
+            "f32 {f:?} did not round-trip as {ron}"
+        );
+
+        // The same holds nested, e.g. in a sequence or as a map key.
+        let ron = ron::to_string(&vec![n]).unwrap();
+        assert_eq!(
+            ron::from_str::<Value>(&ron).unwrap(),
+            Value::Seq(vec![Value::Number(n)]),
+            "f32 {f:?} did not round-trip in a sequence as {ron}"
+        );
+    }
+}
+
+#[test]
+fn f32_number_roundtrip_with_number_suffixes() {
+    let config = ron::ser::PrettyConfig::default().number_suffixes(true);
+
+    for &f in F32_VALUES {
+        let n = Number::F32(f.into());
+        let ron = ron::ser::to_string_pretty(&n, config.clone()).unwrap();
+        assert!(ron.ends_with("f32"), "expected an f32 suffix in {ron}");
+        assert_eq!(
+            ron::from_str::<Value>(&ron).unwrap(),
+            Value::Number(n),
+            "f32 {f:?} did not round-trip with number suffixes as {ron}"
+        );
+    }
+}
+
+#[test]
+fn f32_number_compact_range_roundtrip() {
+    let compact = ron::ser::PrettyConfig::new().compact_ranges(true);
+
+    // Bounds that are `Number::F32` or `Value`s holding one keep their f32
+    // type in compact range syntax.
+    let range = Number::F32(0.1_f32.into())..Number::F32(0.2_f32.into());
+    let ron = ron::ser::to_string_pretty(&range, compact.clone()).unwrap();
+    assert_eq!(
+        ron::from_str::<std::ops::Range<Value>>(&ron).unwrap(),
+        Value::Number(range.start)..Value::Number(range.end),
+        "compact Number range did not round-trip as {ron}"
+    );
+
+    let range = Value::from(0.1_f32)..Value::from(0.2_f32);
+    let ron = ron::ser::to_string_pretty(&range, compact.clone()).unwrap();
+    assert_eq!(
+        ron::from_str::<std::ops::Range<Value>>(&ron).unwrap(),
+        range,
+        "compact Value range did not round-trip as {ron}"
+    );
+
+    // Plain typed f32 bounds keep their shortest decimal form.
+    let ron = ron::ser::to_string_pretty(&(0.1_f32..0.2_f32), compact.clone()).unwrap();
+    assert_eq!(ron, "0.1..0.2");
+
+    // The same distinction holds when a non-numeric bound makes the range
+    // fall back to struct form and the buffered first bound is replayed.
+    enum Bound {
+        Plain(f32),
+        Number(Number),
+        Text(&'static str),
+    }
+    impl serde::Serialize for Bound {
+        fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+            match self {
+                Bound::Plain(v) => serializer.serialize_f32(*v),
+                Bound::Number(n) => serde::Serialize::serialize(n, serializer),
+                Bound::Text(v) => serializer.serialize_str(v),
+            }
+        }
+    }
+
+    let ron = ron::ser::to_string_pretty(
+        &(Bound::Number(Number::F32(0.1_f32.into()))..Bound::Text("z")),
+        compact.clone(),
+    )
+    .unwrap();
+    assert_eq!(
+        ron::from_str::<std::ops::Range<Value>>(&ron).unwrap(),
+        Value::Number(Number::F32(0.1_f32.into()))..Value::from("z"),
+        "fallback Number range did not round-trip as {ron}"
+    );
+
+    let ron =
+        ron::ser::to_string_pretty(&(Bound::Plain(0.1_f32)..Bound::Text("z")), compact).unwrap();
+    assert!(
+        ron.contains("start: 0.1"),
+        "plain f32 bound changed form in fallback: {ron}"
+    );
+}

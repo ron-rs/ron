@@ -218,7 +218,23 @@ fn test_any_number_precision() {
         };
     }
 
-    test_min_max! { i8, i16, i32, i64, u8, u16, u32, u64, f32, f64 }
+    test_min_max! { i8, i16, i32, i64, u8, u16, u32, u64, f64 }
+
+    // A plain `f32` keeps its shortest decimal form, but a `Number::F32` is
+    // written as the exact `f64` value so that it parses back as the same
+    // `f32` instead of drifting to a nearby `f64`.
+    check_to_string_writer(&f32::MIN, "-3.4028235e38", "-3.4028235e38");
+    check_to_string_writer(&f32::MAX, "3.4028235e38", "3.4028235e38");
+    check_to_string_writer(
+        &Number::new(f32::MIN),
+        "-3.4028234663852886e38",
+        "-3.4028234663852886e38",
+    );
+    check_to_string_writer(
+        &Number::new(f32::MAX),
+        "3.4028234663852886e38",
+        "3.4028234663852886e38",
+    );
     #[cfg(feature = "integer128")]
     test_min_max! { i128, u128 }
 }
