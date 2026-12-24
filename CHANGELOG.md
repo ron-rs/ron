@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `Value` not preserving a `f32` across a serialize-parse round-trip, e.g. `Value::from(0.1f32)` was read back as `0.1f64` and `Value::from(924444480f32)` drifted to `924444500f32`, by serialising a `Number::F32` as the exact `f64` value it represents, which parses back as the original `f32` (with number suffixes, the `f32` suffix is kept) ([#663](https://github.com/ron-rs/ron/pull/663))
 - Fixed deserializing compact ranges with optional bounds when `implicit_some` is enabled, and enforced `recursion_limit` when unwrapping compact range bounds under `implicit_some` and `unwrap_newtypes` ([#672](https://github.com/ron-rs/ron/pull/672))
 - Fixed `RawValue::from_rust` returning a `RawValue` that the deserializer rejects when the serialised value is nested deeper than the deserializer's default recursion limit allows, now `RawValue::from_rust` returns `Error::ExceededRecursionLimit` instead ([#670](https://github.com/ron-rs/ron/pull/670))
-- Fixed a `Number::F32` serialised directly (not wrapped in a `Value`), e.g. `ron::to_string(&Number::from(0.1f32))`, being read back as an `f64` with a drifted value, by serialising `Number::F32` through the same private token as `Value` ([#613](https://github.com/ron-rs/ron/issues/613))
+- Fixed a serialized `Number::F32` reading back as an `f64` with a drifted value, by serialising `Number::F32` through the same private token as `Value` ([#674](https://github.com/ron-rs/ron/pull/674))
 
 ### Changes
 
