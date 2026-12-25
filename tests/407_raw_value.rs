@@ -555,3 +555,62 @@ fn test_raw_value_pretty_roundtrip_is_stable() {
     .unwrap();
     assert_eq!(first, "(\n    a: false,\n    b: [1, 2],\n)");
 }
+
+#[test]
+fn test_raw_value_from_value() {
+    // every kind of value is turned into the RON that represents it
+    for ron in [
+        "true",
+        "'a'",
+        "{\"a\":1}",
+        "42",
+        "-1.5",
+        "None",
+        "Some(1)",
+        "\"hello world\"",
+        "b\"bytes\"",
+        "[1,\"b\",[]]",
+        "()",
+    ] {
+        let value: ron::Value = from_str(ron).unwrap();
+
+        let raw: Box<RawValue> = value.clone().into_rust().unwrap();
+        assert_eq!(raw.get_ron(), ron);
+        assert_eq!(raw.into_rust::<ron::Value>().unwrap(), value);
+    }
+
+    // also when nested inside other types
+    let value: ron::Value = from_str("(a: true, b: [1, \"c\"])").unwrap();
+    let with_raw: WithRawValue = ron::de::from_value(value).unwrap();
+    assert!(with_raw.a);
+    assert_eq!(with_raw.b.get_ron(), "[1,\"c\"]");
+
+    let value: ron::Value = from_str("[Some(1), None]").unwrap();
+    let raws: Vec<Option<Box<RawValue>>> = value.into_rust().unwrap();
+    assert_eq!(
+        raws,
+        [Some(RawValue::from_ron("1").unwrap().to_owned()), None]
+    );
+}
+
+#[test]
+fn test_raw_value_from_string_value() {
+    // the string must stay a string, even if its content looks like RON
+    for s in ["42", "None", "[1, 2]", "not valid RON", "\"quoted\"", ""] {
+        let raw: Box<RawValue> = ron::Value::from(s).into_rust().unwrap();
+        assert_eq!(raw.into_rust::<String>().unwrap(), s);
+    }
+}
+
+#[test]
+fn test_raw_value_from_value_exceeding_recursion_limit() {
+    let mut value = ron::Value::Unit;
+    for _ in 0..200 {
+        value = ron::Value::Seq(vec![value]);
+    }
+
+    assert_eq!(
+        value.into_rust::<Box<RawValue>>().unwrap_err(),
+        Error::ExceededRecursionLimit
+    );
+}

@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed deserializing compact ranges with optional bounds when `implicit_some` is enabled, and enforced `recursion_limit` when unwrapping compact range bounds under `implicit_some` and `unwrap_newtypes` ([#672](https://github.com/ron-rs/ron/pull/672))
 - Fixed `RawValue::from_rust` returning a `RawValue` that the deserializer rejects when the serialised value is nested deeper than the deserializer's default recursion limit allows, now `RawValue::from_rust` returns `Error::ExceededRecursionLimit` instead ([#670](https://github.com/ron-rs/ron/pull/670))
 - Fixed a serialized `Number::F32` reading back as an `f64` with a drifted value, by serialising `Number::F32` through the same private token as `Value` ([#674](https://github.com/ron-rs/ron/pull/674))
+- Fixed deserialising a `RawValue` from a `Value`, e.g. with `ron::de::from_value`, which read the content of a `Value::String` as RON, so that the string `"42"` became the number `42`, and rejected all other values ([#675](https://github.com/ron-rs/ron/pull/675))
 
 ### Changes
 
