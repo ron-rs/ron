@@ -166,3 +166,27 @@ fn test_string_continuation_errors() {
         ron::Error::ExpectedStringEnd
     );
 }
+
+#[test]
+fn test_char_control_characters_are_escaped() {
+    // Serializing a char must not emit raw control characters (including
+    // NUL and ESC) into the output, just like serializing a string.
+    for (c, expected) in [
+        ('\n', r"'\n'"),
+        ('\r', r"'\r'"),
+        ('\t', r"'\t'"),
+        ('\0', r"'\0'"),
+        ('\x07', r"'\u{7}'"),
+        ('\x1b', r"'\u{1b}'"),
+        ('\u{7f}', r"'\u{7f}'"),
+        ('\u{85}', r"'\u{85}'"),
+        ('\u{2028}', r"'\u{2028}'"),
+        ('\'', r"'\''"),
+        ('\\', r"'\\'"),
+        ('"', "'\"'"),
+        ('a', "'a'"),
+    ] {
+        assert_eq!(to_string(&c).unwrap(), expected, "char {c:?}");
+        assert_eq!(from_str::<char>(expected).unwrap(), c);
+    }
+}
