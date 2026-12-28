@@ -135,13 +135,48 @@ impl<'de> Deserializer<'de> for Value {
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 char str string bytes
-        byte_buf option unit unit_struct seq tuple tuple_struct map struct enum
+        byte_buf option unit unit_struct seq tuple tuple_struct map enum
         identifier ignored_any
     }
 
     #[cfg(feature = "integer128")]
     forward_to_deserialize_any! {
         i128 u128
+    }
+
+    fn deserialize_struct<V>(
+        self,
+        name: &'static str,
+        fields: &'static [&'static str],
+        visitor: V,
+    ) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        // Untyped inclusive ranges use the historical `last` key so that they
+        // do not collapse into exclusive ranges, which use `end`. Translate
+        // it back only for the inclusive range types; other structs keep
+        // failing instead of silently changing the bound.
+        match self {
+            Value::Map(map)
+                if matches!(name, "RangeInclusive" | "RangeToInclusive")
+                    && fields.contains(&"end")
+                    && !fields.contains(&"last")
+                    && map.get(&Value::from("end")).is_none() =>
+            {
+                let mut renamed = Map::new();
+                for (key, value) in map {
+                    let key = if key == Value::from("last") {
+                        Value::from("end")
+                    } else {
+                        key
+                    };
+                    renamed.insert(key, value);
+                }
+                Value::Map(renamed).deserialize_any(visitor)
+            }
+            other => other.deserialize_any(visitor),
+        }
     }
 
     fn deserialize_newtype_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value>
@@ -502,7 +537,7 @@ mod tests {
             forward_to_deserialize_any! {
                 bool i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 char str string
                 bytes byte_buf option unit unit_struct newtype_struct seq tuple
-                tuple_struct map struct enum identifier ignored_any
+                tuple_struct map enum identifier ignored_any
             }
 
             #[cfg(feature = "integer128")]
