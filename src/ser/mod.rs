@@ -869,10 +869,14 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
 
     fn serialize_char(self, v: char) -> Result<()> {
         self.output.write_char('\'')?;
-        if v == '\\' || v == '\'' {
-            self.output.write_char('\\')?;
+        // Escape control and other non-printable characters, as when
+        // serializing a string, instead of emitting them raw. A double
+        // quote needs no escaping inside a char literal.
+        if v == '"' {
+            self.output.write_char(v)?;
+        } else {
+            write!(self.output, "{}", v.escape_debug())?;
         }
-        write!(self.output, "{}", v)?;
         self.output.write_char('\'')?;
         Ok(())
     }
