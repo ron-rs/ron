@@ -617,9 +617,7 @@ fn test_untyped_inclusive_range_bounds_are_preserved() {
             .unwrap(),
         RangeToInclusive { end: 5 }
     );
-    assert!(inclusive_to
-        .into_rust::<std::ops::RangeTo<i32>>()
-        .is_err());
+    assert!(inclusive_to.into_rust::<std::ops::RangeTo<i32>>().is_err());
     assert!(exclusive_to.into_rust::<RangeToInclusive>().is_err());
 
     #[derive(Debug, Deserialize, PartialEq)]
