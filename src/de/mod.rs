@@ -265,7 +265,7 @@ impl<'de> Deserializer<'de> {
             return visitor.visit_map(RangeMapAccess::new(
                 number,
                 end,
-                "end",
+                "last",
                 self.parser.exts,
                 self.recursion_limit,
             ));
@@ -433,7 +433,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                     let end = self.parser.any_number()?;
                     return visitor.visit_map(RangeToMapAccess::new(
                         end,
-                        "end",
+                        "last",
                         self.parser.exts,
                         self.recursion_limit,
                     ));
