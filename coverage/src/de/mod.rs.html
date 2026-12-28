@@ -15,7 +15,7 @@
         <div>
             <p class="heading">Lines</p>
             <p class="title has-text-success">
-                <abbr title="902 / 954">94.55 %</abbr></p>
+                <abbr title="898 / 952">94.33 %</abbr></p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
         <div>
             <p class="heading">Functions</p>
             <p class="title has-text-danger">
-                <abbr title="10830 / 21140">51.23 %</abbr></p>
+                <abbr title="10806 / 21116">51.17 %</abbr></p>
         </div>
     </div>
 
@@ -149,7 +149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">use core::str;</pre>
+                <pre class="has-background-white py-0 px-2">use core::{any::TypeId, str};</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22581,7 +22581,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">// Note: OnceLock is only stable with MSRV 1.70 and requires std</pre>
+                <pre class="has-background-white py-0 px-2">// OnceLock requires std and Rust 1.70. Only cache the results of the</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22597,7 +22597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">struct OnceBox&lt;T&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">// Serde type probes on targets with pointer compare-and-exchange.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22613,7 +22613,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    ptr: core::sync::atomic::AtomicPtr&lt;T&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">struct TypeIdCache {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22629,7 +22629,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">}</pre>
+                <pre class="has-background-white py-0 px-2">    probe: fn() -&gt; TypeId,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22645,7 +22645,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    #[cfg(target_has_atomic = &quot;ptr&quot;)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22661,7 +22661,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;T&gt; OnceBox&lt;T&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">    ptr: core::sync::atomic::AtomicPtr&lt;TypeId&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22671,13 +22671,13 @@
                 <a href="#1415">1415</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">    const fn new() -&gt; Self {</pre>
+                <pre class="has-background-white py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22687,13 +22687,13 @@
                 <a href="#1416">1416</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        Self {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22703,13 +22703,13 @@
                 <a href="#1417">1417</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            ptr: core::sync::atomic::AtomicPtr::new(core::ptr::null_mut()),</pre>
+                <pre class="has-background-white py-0 px-2">impl TypeIdCache {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22725,7 +22725,7 @@
             </div>
             <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        }</pre>
+                <pre class="has-background-danger-light py-0 px-2">    const fn new(probe: fn() -&gt; TypeId) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22741,7 +22741,7 @@
             </div>
             <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">    }</pre>
+                <pre class="has-background-danger-light py-0 px-2">        Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22751,13 +22751,13 @@
                 <a href="#1420">1420</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-danger-light py-0 px-2">            probe,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22767,13 +22767,13 @@
                 <a href="#1421">1421</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[allow(unsafe_code)]</pre>
+                <pre class="has-background-danger-light py-0 px-2">            #[cfg(target_has_atomic = &quot;ptr&quot;)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22783,13 +22783,13 @@
                 <a href="#1422">1422</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn get_or_init&lt;F&gt;(&amp;self, f: F) -&gt; &amp;T</pre>
+                <pre class="has-background-danger-light py-0 px-2">            ptr: core::sync::atomic::AtomicPtr::new(core::ptr::null_mut()),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22799,13 +22799,13 @@
                 <a href="#1423">1423</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    where</pre>
+                <pre class="has-background-danger-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22815,13 +22815,13 @@
                 <a href="#1424">1424</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        F: FnOnce() -&gt; T,</pre>
+                <pre class="has-background-danger-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22837,7 +22837,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22847,13 +22847,13 @@
                 <a href="#1426">1426</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let mut ptr = self.ptr.load(core::sync::atomic::Ordering::Acquire);</pre>
+                <pre class="has-background-white py-0 px-2">    #[cfg(not(target_has_atomic = &quot;ptr&quot;))]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22863,13 +22863,13 @@
                 <a href="#1427">1427</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        if ptr.is_null() {</pre>
+                <pre class="has-background-white py-0 px-2">    fn get(&amp;&#39;static self) -&gt; TypeId {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22879,13 +22879,13 @@
                 <a href="#1428">1428</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            let val = f();</pre>
+                <pre class="has-background-white py-0 px-2">        (self.probe)()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22895,13 +22895,13 @@
                 <a href="#1429">1429</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            let new_ptr = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(val));</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22927,13 +22927,13 @@
                 <a href="#1431">1431</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            match self.ptr.compare_exchange(</pre>
+                <pre class="has-background-white py-0 px-2">    #[cfg(target_has_atomic = &quot;ptr&quot;)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22943,13 +22943,13 @@
                 <a href="#1432">1432</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                core::ptr::null_mut(),</pre>
+                <pre class="has-background-white py-0 px-2">    #[allow(unsafe_code)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22960,12 +22960,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                role="cell" aria-label="728822">
+                728822
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                new_ptr,</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn get(&amp;&#39;static self) -&gt; TypeId {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22976,12 +22976,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                role="cell" aria-label="728822">
+                728822
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                core::sync::atomic::Ordering::AcqRel,</pre>
+                <pre class="has-background-success-light py-0 px-2">        let mut ptr = self.ptr.load(core::sync::atomic::Ordering::Acquire);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -22992,12 +22992,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                role="cell" aria-label="728822">
+                728822
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                core::sync::atomic::Ordering::Acquire,</pre>
+                <pre class="has-background-success-light py-0 px-2">        if ptr.is_null() {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23008,12 +23008,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="28433">
-                28433
+                role="cell" aria-label="28586">
+                28586
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            ) {</pre>
+                <pre class="has-background-success-light py-0 px-2">            let val = (self.probe)();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23024,12 +23024,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="24502">
-                24502
+                role="cell" aria-label="28586">
+                28586
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                Ok(_) =&gt; ptr = new_ptr,</pre>
+                <pre class="has-background-success-light py-0 px-2">            let new_ptr = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(val));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23045,7 +23045,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                Err(actual) =&gt; {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23055,13 +23055,13 @@
                 <a href="#1439">1439</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="28586">
+                28586
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    // SAFETY: `new_ptr` was created via `Box::into_raw` above and lost the CAS race, so it is safe to deallocate.</pre>
+                <pre class="has-background-success-light py-0 px-2">            match self.ptr.compare_exchange(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23071,13 +23071,13 @@
                 <a href="#1440">1440</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="28586">
+                28586
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    unsafe {</pre>
+                <pre class="has-background-success-light py-0 px-2">                core::ptr::null_mut(),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23088,12 +23088,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3931">
-                3931
+                role="cell" aria-label="28586">
+                28586
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                        drop(alloc::boxed::Box::from_raw(new_ptr));</pre>
+                <pre class="has-background-success-light py-0 px-2">                new_ptr,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23103,13 +23103,13 @@
                 <a href="#1442">1442</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="28586">
+                28586
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                    }</pre>
+                <pre class="has-background-success-light py-0 px-2">                core::sync::atomic::Ordering::AcqRel,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23120,12 +23120,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="3931">
-                3931
+                role="cell" aria-label="28586">
+                28586
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">                    ptr = actual;</pre>
+                <pre class="has-background-success-light py-0 px-2">                core::sync::atomic::Ordering::Acquire,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23135,13 +23135,13 @@
                 <a href="#1444">1444</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="28586">
+                28586
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">                }</pre>
+                <pre class="has-background-success-light py-0 px-2">            ) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23151,13 +23151,13 @@
                 <a href="#1445">1445</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="24506">
+                24506
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            }</pre>
+                <pre class="has-background-success-light py-0 px-2">                Ok(_) =&gt; ptr = new_ptr,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23167,13 +23167,13 @@
                 <a href="#1446">1446</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="700381">
-                700381
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">                Err(actual) =&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23189,7 +23189,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        // SAFETY: `ptr` points to a valid, leaked `T` stored in the atomic static that lives for `&#39;static`.</pre>
+                <pre class="has-background-white py-0 px-2">                    // SAFETY: `new_ptr` was created via `Box::into_raw` above and lost the CAS race, so it is safe to deallocate.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23199,13 +23199,13 @@
                 <a href="#1448">1448</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        unsafe { &amp;*ptr }</pre>
+                <pre class="has-background-white py-0 px-2">                    unsafe {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23216,12 +23216,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="728814">
-                728814
+                role="cell" aria-label="4080">
+                4080
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-success-light py-0 px-2">                        drop(alloc::boxed::Box::from_raw(new_ptr));</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23237,7 +23237,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">}</pre>
+                <pre class="has-background-white py-0 px-2">                    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23247,13 +23247,13 @@
                 <a href="#1451">1451</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="4080">
+                4080
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">                    ptr = actual;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23269,7 +23269,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">struct SerdeEnumContent&lt;&#39;a, &#39;de: &#39;a&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">                }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23285,7 +23285,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">            }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23295,13 +23295,13 @@
                 <a href="#1454">1454</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="700236">
+                700236
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    ident: Option&lt;&amp;&#39;a str&gt;,</pre>
+                <pre class="has-background-success-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23317,7 +23317,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">}</pre>
+                <pre class="has-background-white py-0 px-2">        // SAFETY: The winning allocation is never modified or freed. The</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23333,7 +23333,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">        // acquire load or failed exchange observes the published TypeId.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23343,13 +23343,13 @@
                 <a href="#1457">1457</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="728822">
+                728822
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::MapAccess&lt;&#39;de&gt; for SerdeEnumContent&lt;&#39;a, &#39;de&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        unsafe { *ptr }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23359,13 +23359,13 @@
                 <a href="#1458">1458</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="728822">
+                728822
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    type Error = Error;</pre>
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23381,7 +23381,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23391,13 +23391,13 @@
                 <a href="#1460">1460</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt;</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23407,13 +23407,13 @@
                 <a href="#1461">1461</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    where</pre>
+                <pre class="has-background-white py-0 px-2">struct SerdeEnumContent&lt;&#39;a, &#39;de: &#39;a&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23423,13 +23423,13 @@
                 <a href="#1462">1462</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#39;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2">    de: &amp;&#39;a mut Deserializer&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23445,7 +23445,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    {</pre>
+                <pre class="has-background-white py-0 px-2">    ident: Option&lt;&amp;&#39;a str&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23455,13 +23455,13 @@
                 <a href="#1464">1464</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.ident</pre>
+                <pre class="has-background-white py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23471,13 +23471,13 @@
                 <a href="#1465">1465</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            .take()</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23487,13 +23487,13 @@
                 <a href="#1466">1466</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            .map(|ident| seed.deserialize(de::value::StrDeserializer::new(ident)))</pre>
+                <pre class="has-background-white py-0 px-2">impl&lt;&#39;de, &#39;a&gt; de::MapAccess&lt;&#39;de&gt; for SerdeEnumContent&lt;&#39;a, &#39;de&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23509,7 +23509,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            .transpose()</pre>
+                <pre class="has-background-white py-0 px-2">    type Error = Error;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23517,22 +23517,6 @@
                 id="1468"
                 role="cell">
                 <a href="#1468">1468</a>
-            </div>
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="987">
-                987
-            </div>
-            <div class="column has-background-success-light p-0"
-                 role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
-            </div>
-        </div><div class="columns p-0 m-0" role="row">
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered"
-                id="1469"
-                role="cell">
-                <a href="#1469">1469</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
@@ -23546,18 +23530,34 @@
         </div><div class="columns p-0 m-0" role="row">
             <div
                 class="column is-1 is-narrow p-0 has-text-centered"
+                id="1469"
+                role="cell">
+                <a href="#1469">1469</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="987">
+                987
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">    fn next_key_seed&lt;K&gt;(&amp;mut self, seed: K) -&gt; Result&lt;Option&lt;K::Value&gt;&gt;</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
                 id="1470"
                 role="cell">
                 <a href="#1470">1470</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                role="cell" aria-label="987">
+                987
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt;</pre>
+                <pre class="has-background-success-light py-0 px-2">    where</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23568,12 +23568,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                role="cell" aria-label="987">
+                987
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    where</pre>
+                <pre class="has-background-success-light py-0 px-2">        K: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23581,22 +23581,6 @@
                 id="1472"
                 role="cell">
                 <a href="#1472">1472</a>
-            </div>
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
-            </div>
-            <div class="column has-background-success-light p-0"
-                 role="cell">
-                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#39;de&gt;,</pre>
-            </div>
-        </div><div class="columns p-0 m-0" role="row">
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered"
-                id="1473"
-                role="cell">
-                <a href="#1473">1473</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
@@ -23610,18 +23594,34 @@
         </div><div class="columns p-0 m-0" role="row">
             <div
                 class="column is-1 is-narrow p-0 has-text-centered"
+                id="1473"
+                role="cell">
+                <a href="#1473">1473</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="987">
+                987
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">        self.ident</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
                 id="1474"
                 role="cell">
                 <a href="#1474">1474</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                role="cell" aria-label="987">
+                987
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.de.parser.skip_ws()?;</pre>
+                <pre class="has-background-success-light py-0 px-2">            .take()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23631,13 +23631,13 @@
                 <a href="#1475">1475</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">            .map(|ident| seed.deserialize(de::value::StrDeserializer::new(ident)))</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23647,13 +23647,13 @@
                 <a href="#1476">1476</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let old_serde_content_newtype = self.de.serde_content_newtype;</pre>
+                <pre class="has-background-white py-0 px-2">            .transpose()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23664,12 +23664,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                role="cell" aria-label="987">
+                987
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.de.serde_content_newtype = true;</pre>
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23679,13 +23679,13 @@
                 <a href="#1478">1478</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let result = seed.deserialize(&amp;mut *self.de);</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23701,7 +23701,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        self.de.serde_content_newtype = old_serde_content_newtype;</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn next_value_seed&lt;V&gt;(&amp;mut self, seed: V) -&gt; Result&lt;V::Value&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23711,13 +23711,13 @@
                 <a href="#1480">1480</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">    where</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23733,7 +23733,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        result</pre>
+                <pre class="has-background-success-light py-0 px-2">        V: DeserializeSeed&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23743,13 +23743,13 @@
                 <a href="#1482">1482</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="647">
-                647
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2">    {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23759,13 +23759,13 @@
                 <a href="#1483">1483</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">}</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.de.parser.skip_ws()?;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23792,12 +23792,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="54016">
-                54016
+                role="cell" aria-label="647">
+                647
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">fn is_serde_content&lt;T&gt;() -&gt; bool {</pre>
+                <pre class="has-background-success-light py-0 px-2">        let old_serde_content_newtype = self.de.serde_content_newtype;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23807,13 +23807,13 @@
                 <a href="#1486">1486</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.de.serde_content_newtype = true;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23823,13 +23823,13 @@
                 <a href="#1487">1487</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    enum A {}</pre>
+                <pre class="has-background-success-light py-0 px-2">        let result = seed.deserialize(&amp;mut *self.de);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23839,13 +23839,13 @@
                 <a href="#1488">1488</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    type B = A;</pre>
+                <pre class="has-background-success-light py-0 px-2">        self.de.serde_content_newtype = old_serde_content_newtype;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23871,13 +23871,13 @@
                 <a href="#1490">1490</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
+                <pre class="has-background-success-light py-0 px-2">        result</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23887,13 +23887,13 @@
                 <a href="#1491">1491</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="647">
+                647
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[serde(untagged)]</pre>
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23909,7 +23909,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    enum UntaggedEnum {</pre>
+                <pre class="has-background-white py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23925,7 +23925,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        A(A),</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23935,13 +23935,13 @@
                 <a href="#1494">1494</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="54016">
+                54016
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        B(B),</pre>
+                <pre class="has-background-success-light py-0 px-2">fn is_serde_content&lt;T&gt;() -&gt; bool {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23957,7 +23957,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23973,7 +23973,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    enum A {}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -23989,7 +23989,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    struct TypeIdDeserializer;</pre>
+                <pre class="has-background-white py-0 px-2">    type B = A;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24021,7 +24021,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24037,7 +24037,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
+                <pre class="has-background-white py-0 px-2">    #[serde(untagged)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24053,7 +24053,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    enum UntaggedEnum {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24063,13 +24063,13 @@
                 <a href="#1502">1502</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10527">
-                10527
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V: Visitor&lt;&#39;de&gt;&gt;(self, _visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">        A(A),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24079,13 +24079,13 @@
                 <a href="#1503">1503</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10527">
-                10527
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid::of::&lt;V::Value&gt;()))</pre>
+                <pre class="has-background-white py-0 px-2">        B(B),</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24095,13 +24095,13 @@
                 <a href="#1504">1504</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10527">
-                10527
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24133,7 +24133,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        serde::forward_to_deserialize_any! {</pre>
+                <pre class="has-background-white py-0 px-2">    struct TypeIdDeserializer;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24149,7 +24149,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24165,7 +24165,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            bytes byte_buf option unit unit_struct newtype_struct seq tuple</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24181,7 +24181,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            tuple_struct map struct enum identifier ignored_any</pre>
+                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24197,7 +24197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24207,13 +24207,13 @@
                 <a href="#1511">1511</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10759">
+                10759
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V: Visitor&lt;&#39;de&gt;&gt;(self, _visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24223,13 +24223,13 @@
                 <a href="#1512">1512</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10759">
+                10759
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid::of::&lt;V::Value&gt;()))</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24239,13 +24239,13 @@
                 <a href="#1513">1513</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10759">
+                10759
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(Debug)]</pre>
+                <pre class="has-background-success-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24261,7 +24261,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    struct TypeIdError(core::any::TypeId);</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24277,7 +24277,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">        serde::forward_to_deserialize_any! {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24293,7 +24293,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl core::fmt::Display for TypeIdError {</pre>
+                <pre class="has-background-white py-0 px-2">            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24303,13 +24303,13 @@
                 <a href="#1517">1517</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn fmt(&amp;self, _fmt: &amp;mut core::fmt::Formatter) -&gt; core::fmt::Result {</pre>
+                <pre class="has-background-white py-0 px-2">            bytes byte_buf option unit unit_struct newtype_struct seq tuple</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24319,13 +24319,13 @@
                 <a href="#1518">1518</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            Ok(())</pre>
+                <pre class="has-background-white py-0 px-2">            tuple_struct map struct enum identifier ignored_any</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24335,13 +24335,13 @@
                 <a href="#1519">1519</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24389,7 +24389,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl de::Error for TypeIdError {</pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(Debug)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24405,7 +24405,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
+                <pre class="has-background-white py-0 px-2">    struct TypeIdError(TypeId);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24415,13 +24415,13 @@
                 <a href="#1524">1524</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn custom&lt;T: core::fmt::Display&gt;(_msg: T) -&gt; Self {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24431,13 +24431,13 @@
                 <a href="#1525">1525</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
+                <pre class="has-background-white py-0 px-2">    impl core::fmt::Display for TypeIdError {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24447,13 +24447,13 @@
                 <a href="#1526">1526</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        }</pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn fmt(&amp;self, _fmt: &amp;mut core::fmt::Formatter) -&gt; core::fmt::Result {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24463,13 +24463,13 @@
                 <a href="#1527">1527</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-danger-light py-0 px-2">            Ok(())</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24479,13 +24479,13 @@
                 <a href="#1528">1528</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-danger-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24501,7 +24501,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl de::StdError for TypeIdError {}</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24527,13 +24527,13 @@
                 <a href="#1531">1531</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="219407">
-                219407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn type_id_of_untagged_enum_default_buffer() -&gt; core::any::TypeId {</pre>
+                <pre class="has-background-white py-0 px-2">    impl de::Error for TypeIdError {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24549,7 +24549,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        static TYPE_ID: OnceBox&lt;core::any::TypeId&gt; = OnceBox::new();</pre>
+                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24559,13 +24559,13 @@
                 <a href="#1533">1533</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn custom&lt;T: core::fmt::Display&gt;(_msg: T) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24575,13 +24575,13 @@
                 <a href="#1534">1534</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="219407">
-                219407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        *TYPE_ID.get_or_init(|| match Deserialize::deserialize(TypeIdDeserializer) {</pre>
+                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24597,7 +24597,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            Ok(UntaggedEnum::A(void) | UntaggedEnum::B(void)) =&gt; match void {},</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24607,13 +24607,13 @@
                 <a href="#1536">1536</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10527">
-                10527
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid)) =&gt; typeid,</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24623,13 +24623,13 @@
                 <a href="#1537">1537</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10527">
-                10527
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        })</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24639,13 +24639,13 @@
                 <a href="#1538">1538</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="219407">
-                219407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2">    impl de::StdError for TypeIdError {}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24672,12 +24672,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="54016">
-                54016
+                role="cell" aria-label="10759">
+                10759
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    typeid::of::&lt;T&gt;() == type_id_of_untagged_enum_default_buffer()</pre>
+                <pre class="has-background-success-light py-0 px-2">    fn type_id_of_untagged_enum_default_buffer() -&gt; TypeId {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24688,12 +24688,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="54016">
-                54016
+                role="cell" aria-label="10759">
+                10759
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">}</pre>
+                <pre class="has-background-success-light py-0 px-2">        match Deserialize::deserialize(TypeIdDeserializer) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24709,7 +24709,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">            Ok(UntaggedEnum::A(void) | UntaggedEnum::B(void)) =&gt; match void {},</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24720,12 +24720,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="179805">
-                179805
+                role="cell" aria-label="10759">
+                10759
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">fn is_serde_tag_or_content&lt;T&gt;() -&gt; bool {</pre>
+                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid)) =&gt; typeid,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24741,7 +24741,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24751,13 +24751,13 @@
                 <a href="#1545">1545</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10759">
+                10759
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    enum A {}</pre>
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24789,7 +24789,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
+                <pre class="has-background-white py-0 px-2">    static TYPE_ID: TypeIdCache = TypeIdCache::new(type_id_of_untagged_enum_default_buffer);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24799,13 +24799,13 @@
                 <a href="#1548">1548</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="54016">
+                54016
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[serde(tag = &quot;tag&quot;)]</pre>
+                <pre class="has-background-success-light py-0 px-2">    typeid::of::&lt;T&gt;() == TYPE_ID.get()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24815,13 +24815,13 @@
                 <a href="#1549">1549</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="54016">
+                54016
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    enum InternallyTaggedEnum {</pre>
+                <pre class="has-background-success-light py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24837,7 +24837,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        A { a: A },</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24847,13 +24847,13 @@
                 <a href="#1551">1551</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="179805">
+                179805
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-success-light py-0 px-2">fn is_serde_tag_or_content&lt;T&gt;() -&gt; bool {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24869,7 +24869,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24885,7 +24885,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    struct TypeIdDeserializer;</pre>
+                <pre class="has-background-white py-0 px-2">    enum A {}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24917,7 +24917,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(serde_derive::Deserialize)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24933,7 +24933,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
+                <pre class="has-background-white py-0 px-2">    #[serde(tag = &quot;tag&quot;)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24949,7 +24949,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    enum InternallyTaggedEnum {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24959,13 +24959,13 @@
                 <a href="#1558">1558</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V&gt;(self, visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt;</pre>
+                <pre class="has-background-white py-0 px-2">        A { a: A },</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24975,13 +24975,13 @@
                 <a href="#1559">1559</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        where</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -24991,13 +24991,13 @@
                 <a href="#1560">1560</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            V: Visitor&lt;&#39;de&gt;,</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25013,7 +25013,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        {</pre>
+                <pre class="has-background-white py-0 px-2">    struct TypeIdDeserializer;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25023,13 +25023,13 @@
                 <a href="#1562">1562</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            visitor.visit_map(self)</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25039,13 +25039,13 @@
                 <a href="#1563">1563</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::Deserializer&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25061,7 +25061,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25077,7 +25077,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        serde::forward_to_deserialize_any! {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25087,13 +25087,13 @@
                 <a href="#1566">1566</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string</pre>
+                <pre class="has-background-success-light py-0 px-2">        fn deserialize_any&lt;V&gt;(self, visitor: V) -&gt; Result&lt;V::Value, Self::Error&gt;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25103,13 +25103,13 @@
                 <a href="#1567">1567</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            bytes byte_buf option unit unit_struct newtype_struct seq tuple</pre>
+                <pre class="has-background-success-light py-0 px-2">        where</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25119,13 +25119,13 @@
                 <a href="#1568">1568</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            tuple_struct map struct enum identifier ignored_any</pre>
+                <pre class="has-background-success-light py-0 px-2">            V: Visitor&lt;&#39;de&gt;,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25141,7 +25141,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">        {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25151,13 +25151,13 @@
                 <a href="#1570">1570</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-success-light py-0 px-2">            visitor.visit_map(self)</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25167,13 +25167,13 @@
                 <a href="#1571">1571</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25189,7 +25189,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25205,7 +25205,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
+                <pre class="has-background-white py-0 px-2">        serde::forward_to_deserialize_any! {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25221,7 +25221,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">            bool i8 i16 i32 i64 i128 u8 u16 u32 u64 u128 f32 f64 char str string</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25231,13 +25231,13 @@
                 <a href="#1575">1575</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        fn next_key_seed&lt;K: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
+                <pre class="has-background-white py-0 px-2">            bytes byte_buf option unit unit_struct newtype_struct seq tuple</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25247,13 +25247,13 @@
                 <a href="#1576">1576</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            &amp;mut self,</pre>
+                <pre class="has-background-white py-0 px-2">            tuple_struct map struct enum identifier ignored_any</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25263,13 +25263,13 @@
                 <a href="#1577">1577</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            _seed: K,</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25279,13 +25279,13 @@
                 <a href="#1578">1578</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        ) -&gt; Result&lt;Option&lt;K::Value&gt;, Self::Error&gt; {</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25295,13 +25295,13 @@
                 <a href="#1579">1579</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid::of::&lt;K::Value&gt;()))</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25311,13 +25311,13 @@
                 <a href="#1580">1580</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">    impl&lt;&#39;de&gt; de::MapAccess&lt;&#39;de&gt; for TypeIdDeserializer {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25333,7 +25333,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">        type Error = TypeIdError;</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25349,7 +25349,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25359,13 +25359,13 @@
                 <a href="#1583">1583</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn next_value_seed&lt;V: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
+                <pre class="has-background-success-light py-0 px-2">        fn next_key_seed&lt;K: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25375,13 +25375,13 @@
                 <a href="#1584">1584</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            &amp;mut self,</pre>
+                <pre class="has-background-success-light py-0 px-2">            &amp;mut self,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25391,13 +25391,13 @@
                 <a href="#1585">1585</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            _seed: V,</pre>
+                <pre class="has-background-success-light py-0 px-2">            _seed: K,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25407,13 +25407,13 @@
                 <a href="#1586">1586</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        ) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
+                <pre class="has-background-success-light py-0 px-2">        ) -&gt; Result&lt;Option&lt;K::Value&gt;, Self::Error&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25423,13 +25423,13 @@
                 <a href="#1587">1587</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
+                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid::of::&lt;K::Value&gt;()))</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25439,13 +25439,13 @@
                 <a href="#1588">1588</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        }</pre>
+                <pre class="has-background-success-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25461,7 +25461,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25477,7 +25477,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25487,13 +25487,13 @@
                 <a href="#1591">1591</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    #[derive(Debug)]</pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn next_value_seed&lt;V: DeserializeSeed&lt;&#39;de&gt;&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25503,13 +25503,13 @@
                 <a href="#1592">1592</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    struct TypeIdError(core::any::TypeId);</pre>
+                <pre class="has-background-danger-light py-0 px-2">            &amp;mut self,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25519,13 +25519,13 @@
                 <a href="#1593">1593</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-danger-light py-0 px-2">            _seed: V,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25535,13 +25535,13 @@
                 <a href="#1594">1594</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl core::fmt::Display for TypeIdError {</pre>
+                <pre class="has-background-danger-light py-0 px-2">        ) -&gt; Result&lt;V::Value, Self::Error&gt; {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25557,7 +25557,7 @@
             </div>
             <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn fmt(&amp;self, _fmt: &amp;mut core::fmt::Formatter) -&gt; core::fmt::Result {</pre>
+                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25567,13 +25567,13 @@
                 <a href="#1596">1596</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            Ok(())</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25583,13 +25583,13 @@
                 <a href="#1597">1597</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        }</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25605,7 +25605,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25621,7 +25621,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    #[derive(Debug)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25637,7 +25637,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl de::Error for TypeIdError {</pre>
+                <pre class="has-background-white py-0 px-2">    struct TypeIdError(TypeId);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25653,7 +25653,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25663,13 +25663,13 @@
                 <a href="#1602">1602</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
-                role="cell" aria-label="0">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
                 
             </div>
-            <div class="column has-background-danger-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">        fn custom&lt;T: core::fmt::Display&gt;(_msg: T) -&gt; Self {</pre>
+                <pre class="has-background-white py-0 px-2">    impl core::fmt::Display for TypeIdError {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25685,7 +25685,7 @@
             </div>
             <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn fmt(&amp;self, _fmt: &amp;mut core::fmt::Formatter) -&gt; core::fmt::Result {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25695,13 +25695,13 @@
                 <a href="#1604">1604</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        }</pre>
+                <pre class="has-background-danger-light py-0 px-2">            Ok(())</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25711,13 +25711,13 @@
                 <a href="#1605">1605</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    }</pre>
+                <pre class="has-background-danger-light py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25733,7 +25733,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25749,7 +25749,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">    impl de::StdError for TypeIdError {}</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25765,7 +25765,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">    impl de::Error for TypeIdError {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25775,13 +25775,13 @@
                 <a href="#1609">1609</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="509407">
-                509407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    fn type_id_of_internally_tagged_enum_default_tag_or_buffer() -&gt; core::any::TypeId {</pre>
+                <pre class="has-background-white py-0 px-2">        #[allow(clippy::unreachable)]</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25791,13 +25791,13 @@
                 <a href="#1610">1610</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">        static TYPE_ID: OnceBox&lt;core::any::TypeId&gt; = OnceBox::new();</pre>
+                <pre class="has-background-danger-light py-0 px-2">        fn custom&lt;T: core::fmt::Display&gt;(_msg: T) -&gt; Self {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25807,13 +25807,13 @@
                 <a href="#1611">1611</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
+                class="column is-1 is-narrow p-0 has-text-centered has-text-danger-light has-background-danger"
+                role="cell" aria-label="0">
                 
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-danger-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-danger-light py-0 px-2">            unreachable!()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25823,13 +25823,13 @@
                 <a href="#1612">1612</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="509407">
-                509407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        *TYPE_ID.get_or_init(|| match Deserialize::deserialize(TypeIdDeserializer) {</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25845,7 +25845,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">            Ok(InternallyTaggedEnum::A { a: void }) =&gt; match void {},</pre>
+                <pre class="has-background-white py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25855,13 +25855,13 @@
                 <a href="#1614">1614</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid)) =&gt; typeid,</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25871,13 +25871,13 @@
                 <a href="#1615">1615</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="17906">
-                17906
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        })</pre>
+                <pre class="has-background-white py-0 px-2">    impl de::StdError for TypeIdError {}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25887,13 +25887,13 @@
                 <a href="#1616">1616</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="509407">
-                509407
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25903,13 +25903,13 @@
                 <a href="#1617">1617</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">    fn type_id_of_internally_tagged_enum_default_tag_or_buffer() -&gt; TypeId {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25920,12 +25920,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="179805">
-                179805
+                role="cell" aria-label="17823">
+                17823
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    typeid::of::&lt;T&gt;() == type_id_of_internally_tagged_enum_default_tag_or_buffer()</pre>
+                <pre class="has-background-success-light py-0 px-2">        match Deserialize::deserialize(TypeIdDeserializer) {</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25935,13 +25935,13 @@
                 <a href="#1619">1619</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="179805">
-                179805
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">}</pre>
+                <pre class="has-background-white py-0 px-2">            Ok(InternallyTaggedEnum::A { a: void }) =&gt; match void {},</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25951,13 +25951,13 @@
                 <a href="#1620">1620</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-success-light py-0 px-2">            Err(TypeIdError(typeid)) =&gt; typeid,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25973,7 +25973,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// Trim the plain (non-comment) whitespace around a `RawValue`, so that</pre>
+                <pre class="has-background-white py-0 px-2">        }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -25983,13 +25983,13 @@
                 <a href="#1622">1622</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="17823">
+                17823
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// re-serialising it, e.g. with pretty-printing, does not accumulate whitespace.</pre>
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26005,7 +26005,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// Comments are kept, and whitespace is only trimmed from the end if that does</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26021,7 +26021,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// not leave an unclosed line comment behind.</pre>
+                <pre class="has-background-white py-0 px-2">    static TYPE_ID: TypeIdCache =</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26037,7 +26037,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">///</pre>
+                <pre class="has-background-white py-0 px-2">        TypeIdCache::new(type_id_of_internally_tagged_enum_default_tag_or_buffer);</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26047,13 +26047,13 @@
                 <a href="#1626">1626</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="179805">
+                179805
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// `src_before` is the source from the start of the whitespace before the value,</pre>
+                <pre class="has-background-success-light py-0 px-2">    typeid::of::&lt;T&gt;() == TYPE_ID.get()</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26063,13 +26063,13 @@
                 <a href="#1627">1627</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="179805">
+                179805
             </div>
-            <div class="column has-background-white p-0"
+            <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// `src_value_end` the source right after the value (before the trailing</pre>
+                <pre class="has-background-success-light py-0 px-2">}</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26085,7 +26085,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2">/// whitespace), and `src_after` the source after the trailing whitespace.</pre>
+                <pre class="has-background-white py-0 px-2"></pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26095,13 +26095,13 @@
                 <a href="#1629">1629</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">fn trim_raw_value_whitespace&lt;&#39;a&gt;(</pre>
+                <pre class="has-background-white py-0 px-2">/// Trim the plain (non-comment) whitespace around a `RawValue`, so that</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26111,13 +26111,13 @@
                 <a href="#1630">1630</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    src_before: &amp;&#39;a str,</pre>
+                <pre class="has-background-white py-0 px-2">/// re-serialising it, e.g. with pretty-printing, does not accumulate whitespace.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26127,13 +26127,13 @@
                 <a href="#1631">1631</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    src_value_end: &amp;str,</pre>
+                <pre class="has-background-white py-0 px-2">/// Comments are kept, and whitespace is only trimmed from the end if that does</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26143,13 +26143,13 @@
                 <a href="#1632">1632</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    src_after: &amp;str,</pre>
+                <pre class="has-background-white py-0 px-2">/// not leave an unclosed line comment behind.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26159,13 +26159,13 @@
                 <a href="#1633">1633</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">) -&gt; &amp;&#39;a str {</pre>
+                <pre class="has-background-white py-0 px-2">///</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26175,13 +26175,13 @@
                 <a href="#1634">1634</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let start = src_before.len() - src_before.trim_start().len();</pre>
+                <pre class="has-background-white py-0 px-2">/// `src_before` is the source from the start of the whitespace before the value,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26197,7 +26197,7 @@
             </div>
             <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-white py-0 px-2"></pre>
+                <pre class="has-background-white py-0 px-2">/// `src_value_end` the source right after the value (before the trailing</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26207,13 +26207,13 @@
                 <a href="#1636">1636</a>
             </div>
             <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="10048">
-                10048
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
             </div>
-            <div class="column has-background-success-light p-0"
+            <div class="column has-background-white p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let trailing_start = src_before.len() - src_value_end.len();</pre>
+                <pre class="has-background-white py-0 px-2">/// whitespace), and `src_after` the source after the trailing whitespace.</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26229,7 +26229,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let trailing = &amp;src_before[trailing_start..src_before.len() - src_after.len()];</pre>
+                <pre class="has-background-success-light py-0 px-2">fn trim_raw_value_whitespace&lt;&#39;a&gt;(</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26245,7 +26245,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let trimmed = trailing.trim_end();</pre>
+                <pre class="has-background-success-light py-0 px-2">    src_before: &amp;&#39;a str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26261,7 +26261,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    let mut end = trailing_start + trimmed.len();</pre>
+                <pre class="has-background-success-light py-0 px-2">    src_value_end: &amp;str,</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26269,6 +26269,54 @@
                 id="1640"
                 role="cell">
                 <a href="#1640">1640</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10048">
+                10048
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">    src_after: &amp;str,</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1641"
+                role="cell">
+                <a href="#1641">1641</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10048">
+                10048
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">) -&gt; &amp;&#39;a str {</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1642"
+                role="cell">
+                <a href="#1642">1642</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10048">
+                10048
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">    let start = src_before.len() - src_before.trim_start().len();</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1643"
+                role="cell">
+                <a href="#1643">1643</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
@@ -26282,41 +26330,9 @@
         </div><div class="columns p-0 m-0" role="row">
             <div
                 class="column is-1 is-narrow p-0 has-text-centered"
-                id="1641"
+                id="1644"
                 role="cell">
-                <a href="#1641">1641</a>
-            </div>
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
-            </div>
-            <div class="column has-background-white p-0"
-                 role="cell">
-                <pre class="has-background-white py-0 px-2">    // Only the (trimmed) trailing whitespace needs to be re-parsed to find out</pre>
-            </div>
-        </div><div class="columns p-0 m-0" role="row">
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered"
-                id="1642"
-                role="cell">
-                <a href="#1642">1642</a>
-            </div>
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
-            </div>
-            <div class="column has-background-white p-0"
-                 role="cell">
-                <pre class="has-background-white py-0 px-2">    // if it ends in a line comment that the trimmed whitespace would leave open</pre>
-            </div>
-        </div><div class="columns p-0 m-0" role="row">
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered"
-                id="1643"
-                role="cell">
-                <a href="#1643">1643</a>
+                <a href="#1644">1644</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
@@ -26325,23 +26341,7 @@
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    if Parser::new(trimmed).map_or(false, |parser| parser.has_unclosed_line_comment()) {</pre>
-            </div>
-        </div><div class="columns p-0 m-0" role="row">
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered"
-                id="1644"
-                role="cell">
-                <a href="#1644">1644</a>
-            </div>
-            <div
-                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
-                role="cell" aria-label="no coverage">
-                
-            </div>
-            <div class="column has-background-white p-0"
-                 role="cell">
-                <pre class="has-background-white py-0 px-2">        // Keep the whitespace up to and including the line break that closes the comment</pre>
+                <pre class="has-background-success-light py-0 px-2">    let trailing_start = src_before.len() - src_value_end.len();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26352,12 +26352,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1570">
-                1570
+                role="cell" aria-label="10048">
+                10048
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        let rest = &amp;trailing[trimmed.len()..];</pre>
+                <pre class="has-background-success-light py-0 px-2">    let trailing = &amp;src_before[trailing_start..src_before.len() - src_after.len()];</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26368,12 +26368,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="1570">
-                1570
+                role="cell" aria-label="10048">
+                10048
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">        end += rest.find(&#39;\n&#39;).map_or(rest.len(), |i| i + 1);</pre>
+                <pre class="has-background-success-light py-0 px-2">    let trimmed = trailing.trim_end();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26384,12 +26384,12 @@
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
-                role="cell" aria-label="8478">
-                8478
+                role="cell" aria-label="10048">
+                10048
             </div>
             <div class="column has-background-success-light p-0"
                  role="cell">
-                <pre class="has-background-success-light py-0 px-2">    }</pre>
+                <pre class="has-background-success-light py-0 px-2">    let mut end = trailing_start + trimmed.len();</pre>
             </div>
         </div><div class="columns p-0 m-0" role="row">
             <div
@@ -26415,6 +26415,134 @@
                 <a href="#1649">1649</a>
             </div>
             <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
+            </div>
+            <div class="column has-background-white p-0"
+                 role="cell">
+                <pre class="has-background-white py-0 px-2">    // Only the (trimmed) trailing whitespace needs to be re-parsed to find out</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1650"
+                role="cell">
+                <a href="#1650">1650</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
+            </div>
+            <div class="column has-background-white p-0"
+                 role="cell">
+                <pre class="has-background-white py-0 px-2">    // if it ends in a line comment that the trimmed whitespace would leave open</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1651"
+                role="cell">
+                <a href="#1651">1651</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="10048">
+                10048
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">    if Parser::new(trimmed).map_or(false, |parser| parser.has_unclosed_line_comment()) {</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1652"
+                role="cell">
+                <a href="#1652">1652</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
+            </div>
+            <div class="column has-background-white p-0"
+                 role="cell">
+                <pre class="has-background-white py-0 px-2">        // Keep the whitespace up to and including the line break that closes the comment</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1653"
+                role="cell">
+                <a href="#1653">1653</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="1570">
+                1570
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">        let rest = &amp;trailing[trimmed.len()..];</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1654"
+                role="cell">
+                <a href="#1654">1654</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="1570">
+                1570
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">        end += rest.find(&#39;\n&#39;).map_or(rest.len(), |i| i + 1);</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1655"
+                role="cell">
+                <a href="#1655">1655</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
+                role="cell" aria-label="8478">
+                8478
+            </div>
+            <div class="column has-background-success-light p-0"
+                 role="cell">
+                <pre class="has-background-success-light py-0 px-2">    }</pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1656"
+                role="cell">
+                <a href="#1656">1656</a>
+            </div>
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered has-text-white has-background-white"
+                role="cell" aria-label="no coverage">
+                
+            </div>
+            <div class="column has-background-white p-0"
+                 role="cell">
+                <pre class="has-background-white py-0 px-2"></pre>
+            </div>
+        </div><div class="columns p-0 m-0" role="row">
+            <div
+                class="column is-1 is-narrow p-0 has-text-centered"
+                id="1657"
+                role="cell">
+                <a href="#1657">1657</a>
+            </div>
+            <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
                 role="cell" aria-label="10048">
                 10048
@@ -26426,9 +26554,9 @@
         </div><div class="columns p-0 m-0" role="row">
             <div
                 class="column is-1 is-narrow p-0 has-text-centered"
-                id="1650"
+                id="1658"
                 role="cell">
-                <a href="#1650">1650</a>
+                <a href="#1658">1658</a>
             </div>
             <div
                 class="column is-1 is-narrow p-0 has-text-centered has-text-success-light has-background-success"
@@ -26444,7 +26572,7 @@
         <footer class="footer">
             
                 <div class="content has-text-centered">
-                    <p class="heading">Date: 2026-12-28 09:18</p>
+                    <p class="heading">Date: 2026-12-28 19:05</p>
                 </div>
             
         </footer>
