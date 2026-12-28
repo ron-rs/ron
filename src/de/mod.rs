@@ -1406,56 +1406,21 @@ fn struct_error_name(error: Error, name: Option<&str>) -> Error {
     }
 }
 
-// OnceLock requires std and Rust 1.70. Only cache the results of the
-// Serde type probes on targets with pointer compare-and-exchange.
-struct TypeIdCache {
-    probe: fn() -> TypeId,
-    #[cfg(target_has_atomic = "ptr")]
-    ptr: core::sync::atomic::AtomicPtr<TypeId>,
-}
-
-impl TypeIdCache {
-    const fn new(probe: fn() -> TypeId) -> Self {
-        Self {
-            probe,
-            #[cfg(target_has_atomic = "ptr")]
-            ptr: core::sync::atomic::AtomicPtr::new(core::ptr::null_mut()),
+// `OnceLock` requires std and Rust 1.70, so the results of the Serde type
+// probes are cached per thread. Without std, the probe runs on every call.
+macro_rules! cached_type_id {
+    ($probe:expr) => {{
+        #[cfg(feature = "std")]
+        {
+            std::thread_local!(static TYPE_ID: TypeId = $probe());
+            TYPE_ID.with(|type_id| *type_id)
         }
-    }
 
-    #[cfg(not(target_has_atomic = "ptr"))]
-    fn get(&'static self) -> TypeId {
-        (self.probe)()
-    }
-
-    #[cfg(target_has_atomic = "ptr")]
-    #[allow(unsafe_code)]
-    fn get(&'static self) -> TypeId {
-        let mut ptr = self.ptr.load(core::sync::atomic::Ordering::Acquire);
-        if ptr.is_null() {
-            let val = (self.probe)();
-            let new_ptr = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(val));
-
-            match self.ptr.compare_exchange(
-                core::ptr::null_mut(),
-                new_ptr,
-                core::sync::atomic::Ordering::AcqRel,
-                core::sync::atomic::Ordering::Acquire,
-            ) {
-                Ok(_) => ptr = new_ptr,
-                Err(actual) => {
-                    // SAFETY: `new_ptr` was created via `Box::into_raw` above and lost the CAS race, so it is safe to deallocate.
-                    unsafe {
-                        drop(alloc::boxed::Box::from_raw(new_ptr));
-                    }
-                    ptr = actual;
-                }
-            }
+        #[cfg(not(feature = "std"))]
+        {
+            $probe()
         }
-        // SAFETY: The winning allocation is never modified or freed. The
-        // acquire load or failed exchange observes the published TypeId.
-        unsafe { *ptr }
-    }
+    }};
 }
 
 struct SerdeEnumContent<'a, 'de: 'a> {
@@ -1544,8 +1509,7 @@ fn is_serde_content<T>() -> bool {
         }
     }
 
-    static TYPE_ID: TypeIdCache = TypeIdCache::new(type_id_of_untagged_enum_default_buffer);
-    typeid::of::<T>() == TYPE_ID.get()
+    typeid::of::<T>() == cached_type_id!(type_id_of_untagged_enum_default_buffer)
 }
 
 fn is_serde_tag_or_content<T>() -> bool {
@@ -1621,9 +1585,7 @@ fn is_serde_tag_or_content<T>() -> bool {
         }
     }
 
-    static TYPE_ID: TypeIdCache =
-        TypeIdCache::new(type_id_of_internally_tagged_enum_default_tag_or_buffer);
-    typeid::of::<T>() == TYPE_ID.get()
+    typeid::of::<T>() == cached_type_id!(type_id_of_internally_tagged_enum_default_tag_or_buffer)
 }
 
 /// Trim the plain (non-comment) whitespace around a `RawValue`, so that
