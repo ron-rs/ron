@@ -4,7 +4,7 @@ use alloc::{
     string::{String, ToString},
     vec::Vec,
 };
-use core::str;
+use core::{any::TypeId, str};
 
 use serde::{
     de::{self, DeserializeSeed, Deserializer as _, Visitor},
@@ -1406,26 +1406,34 @@ fn struct_error_name(error: Error, name: Option<&str>) -> Error {
     }
 }
 
-// Note: OnceLock is only stable with MSRV 1.70 and requires std
-struct OnceBox<T> {
-    ptr: core::sync::atomic::AtomicPtr<T>,
+// OnceLock requires std and Rust 1.70. Only cache the results of the
+// Serde type probes on targets with pointer compare-and-exchange.
+struct TypeIdCache {
+    probe: fn() -> TypeId,
+    #[cfg(target_has_atomic = "ptr")]
+    ptr: core::sync::atomic::AtomicPtr<TypeId>,
 }
 
-impl<T> OnceBox<T> {
-    const fn new() -> Self {
+impl TypeIdCache {
+    const fn new(probe: fn() -> TypeId) -> Self {
         Self {
+            probe,
+            #[cfg(target_has_atomic = "ptr")]
             ptr: core::sync::atomic::AtomicPtr::new(core::ptr::null_mut()),
         }
     }
 
+    #[cfg(not(target_has_atomic = "ptr"))]
+    fn get(&'static self) -> TypeId {
+        (self.probe)()
+    }
+
+    #[cfg(target_has_atomic = "ptr")]
     #[allow(unsafe_code)]
-    fn get_or_init<F>(&self, f: F) -> &T
-    where
-        F: FnOnce() -> T,
-    {
+    fn get(&'static self) -> TypeId {
         let mut ptr = self.ptr.load(core::sync::atomic::Ordering::Acquire);
         if ptr.is_null() {
-            let val = f();
+            let val = (self.probe)();
             let new_ptr = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(val));
 
             match self.ptr.compare_exchange(
@@ -1444,8 +1452,9 @@ impl<T> OnceBox<T> {
                 }
             }
         }
-        // SAFETY: `ptr` points to a valid, leaked `T` stored in the atomic static that lives for `'static`.
-        unsafe { &*ptr }
+        // SAFETY: The winning allocation is never modified or freed. The
+        // acquire load or failed exchange observes the published TypeId.
+        unsafe { *ptr }
     }
 }
 
@@ -1511,7 +1520,7 @@ fn is_serde_content<T>() -> bool {
     }
 
     #[derive(Debug)]
-    struct TypeIdError(core::any::TypeId);
+    struct TypeIdError(TypeId);
 
     impl core::fmt::Display for TypeIdError {
         fn fmt(&self, _fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
@@ -1528,16 +1537,15 @@ fn is_serde_content<T>() -> bool {
 
     impl de::StdError for TypeIdError {}
 
-    fn type_id_of_untagged_enum_default_buffer() -> core::any::TypeId {
-        static TYPE_ID: OnceBox<core::any::TypeId> = OnceBox::new();
-
-        *TYPE_ID.get_or_init(|| match Deserialize::deserialize(TypeIdDeserializer) {
+    fn type_id_of_untagged_enum_default_buffer() -> TypeId {
+        match Deserialize::deserialize(TypeIdDeserializer) {
             Ok(UntaggedEnum::A(void) | UntaggedEnum::B(void)) => match void {},
             Err(TypeIdError(typeid)) => typeid,
-        })
+        }
     }
 
-    typeid::of::<T>() == type_id_of_untagged_enum_default_buffer()
+    static TYPE_ID: TypeIdCache = TypeIdCache::new(type_id_of_untagged_enum_default_buffer);
+    typeid::of::<T>() == TYPE_ID.get()
 }
 
 fn is_serde_tag_or_content<T>() -> bool {
@@ -1589,7 +1597,7 @@ fn is_serde_tag_or_content<T>() -> bool {
     }
 
     #[derive(Debug)]
-    struct TypeIdError(core::any::TypeId);
+    struct TypeIdError(TypeId);
 
     impl core::fmt::Display for TypeIdError {
         fn fmt(&self, _fmt: &mut core::fmt::Formatter) -> core::fmt::Result {
@@ -1606,16 +1614,16 @@ fn is_serde_tag_or_content<T>() -> bool {
 
     impl de::StdError for TypeIdError {}
 
-    fn type_id_of_internally_tagged_enum_default_tag_or_buffer() -> core::any::TypeId {
-        static TYPE_ID: OnceBox<core::any::TypeId> = OnceBox::new();
-
-        *TYPE_ID.get_or_init(|| match Deserialize::deserialize(TypeIdDeserializer) {
+    fn type_id_of_internally_tagged_enum_default_tag_or_buffer() -> TypeId {
+        match Deserialize::deserialize(TypeIdDeserializer) {
             Ok(InternallyTaggedEnum::A { a: void }) => match void {},
             Err(TypeIdError(typeid)) => typeid,
-        })
+        }
     }
 
-    typeid::of::<T>() == type_id_of_internally_tagged_enum_default_tag_or_buffer()
+    static TYPE_ID: TypeIdCache =
+        TypeIdCache::new(type_id_of_internally_tagged_enum_default_tag_or_buffer);
+    typeid::of::<T>() == TYPE_ID.get()
 }
 
 /// Trim the plain (non-comment) whitespace around a `RawValue`, so that

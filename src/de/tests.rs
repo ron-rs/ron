@@ -21,6 +21,23 @@ use crate::util::span_substring::check_error_span_inclusive;
 #[cfg(feature = "internal-span-substring-test")]
 use crate::util::span_substring::check_error_span_exclusive;
 
+#[cfg(target_has_atomic = "ptr")]
+#[test]
+fn caches_type_id() {
+    use core::any::TypeId;
+    use core::sync::atomic::{AtomicUsize, Ordering};
+
+    static CALLS: AtomicUsize = AtomicUsize::new(0);
+    static ID: super::TypeIdCache = super::TypeIdCache::new(|| {
+        CALLS.fetch_add(1, Ordering::Relaxed);
+        TypeId::of::<bool>()
+    });
+
+    assert_eq!(ID.get(), TypeId::of::<bool>());
+    assert_eq!(ID.get(), TypeId::of::<bool>());
+    assert_eq!(CALLS.load(Ordering::Relaxed), 1);
+}
+
 #[derive(Debug, PartialEq, Deserialize)]
 struct EmptyStruct1;
 
