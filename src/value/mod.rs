@@ -175,6 +175,16 @@ impl<'de> Deserializer<'de> for Value {
                 }
                 Value::Map(renamed).deserialize_any(visitor)
             }
+            Value::Map(map)
+                if matches!(name, "RangeInclusive" | "RangeToInclusive")
+                    && fields.contains(&"end")
+                    && !fields.contains(&"last")
+                    && map.get(&Value::from("end")).is_some() =>
+            {
+                Err(<Error as serde::de::Error>::custom(
+                    "expected an inclusive range bound",
+                ))
+            }
             other => other.deserialize_any(visitor),
         }
     }
