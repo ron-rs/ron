@@ -135,13 +135,26 @@ impl<'de> Deserializer<'de> for Value {
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 char str string bytes
-        byte_buf option unit unit_struct newtype_struct seq tuple
-        tuple_struct map struct enum identifier ignored_any
+        byte_buf option unit unit_struct seq tuple tuple_struct map struct enum
+        identifier ignored_any
     }
 
     #[cfg(feature = "integer128")]
     forward_to_deserialize_any! {
         i128 u128
+    }
+
+    fn deserialize_newtype_struct<V>(self, name: &'static str, visitor: V) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        if name == raw::RAW_VALUE_TOKEN {
+            // `RawValue` expects the RON of the value, not the value itself,
+            // otherwise the content of a string would be read as RON
+            return visitor.visit_string(crate::to_string(&self)?);
+        }
+
+        self.deserialize_any(visitor)
     }
 
     fn deserialize_any<V>(self, visitor: V) -> Result<V::Value>
