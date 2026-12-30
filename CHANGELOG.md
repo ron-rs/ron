@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a serialized `Number::F32` reading back as an `f64` with a drifted value, by serialising `Number::F32` through the same private token as `Value` ([#674](https://github.com/ron-rs/ron/pull/674))
 - Fixed serialising a `char` emitting control and other non-printable characters (e.g. `'\n'` or `'\0'`) raw instead of escaping them as when serialising a string ([#676](https://github.com/ron-rs/ron/pull/676))
 - Fixed deserialising a `RawValue` from a `Value`, e.g. with `ron::de::from_value`, so that the `RawValue` now contains the RON that the `Value` would serialize to ([#675](https://github.com/ron-rs/ron/pull/675))
+- Fixed deserialising adjacently and externally tagged enums from a `Value`, e.g. `Value::into_rust` on `(type: "Variant", value: (0.1, 0.1, 0.1))`, which failed with `InvalidValueForType` because the `Value` deserializer did not implement `deserialize_enum` for the string tag or single-entry map that stores the variant ([#508](https://github.com/ron-rs/ron/issues/508))
 
 ### Changes
 

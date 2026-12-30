@@ -4,7 +4,10 @@ use alloc::{borrow::Cow, boxed::Box, format, string::String, vec::Vec};
 use core::{cmp::Eq, hash::Hash};
 
 use serde::{
-    de::{DeserializeOwned, DeserializeSeed, Deserializer, MapAccess, SeqAccess, Visitor},
+    de::{
+        DeserializeOwned, DeserializeSeed, Deserializer, EnumAccess, MapAccess, SeqAccess,
+        VariantAccess, Visitor,
+    },
     forward_to_deserialize_any,
 };
 
@@ -129,14 +132,73 @@ impl Value {
 }
 
 /// Deserializer implementation for RON [`Value`].
-/// This does not support enums (because [`Value`] does not store them).
+///
+/// Enums are supported in the representations that a [`Value`] can store: a
+/// string naming a unit variant, as used for the tag of an adjacently tagged
+/// enum, and a single-entry map naming a variant with its content, as used
+/// for externally tagged enums. A bare identifier in RON is stored as
+/// [`Value::Unit`], so the variant it named cannot be recovered.
 impl<'de> Deserializer<'de> for Value {
     type Error = Error;
 
     forward_to_deserialize_any! {
         bool i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 char str string bytes
-        byte_buf option unit unit_struct seq tuple tuple_struct map struct enum
-        identifier ignored_any
+        byte_buf option unit unit_struct seq tuple tuple_struct map struct
+        ignored_any
+    }
+
+    fn deserialize_identifier<V>(self, visitor: V) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        match self {
+            Value::String(s) => visitor.visit_str(&s),
+            _ => self.deserialize_any(visitor),
+        }
+    }
+
+    fn deserialize_enum<V>(
+        self,
+        _name: &'static str,
+        _variants: &'static [&'static str],
+        visitor: V,
+    ) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        match self {
+            // A string names a unit variant. This is also how the tag of an
+            // adjacently tagged enum is stored in a `Value`, and serde asks
+            // for it with `deserialize_enum`, not `deserialize_identifier`.
+            Value::String(variant) => visitor.visit_enum(EnumAccessor {
+                variant,
+                value: None,
+            }),
+            // A single-entry map names a variant and holds its content, as
+            // in the externally tagged representation.
+            Value::Map(map) if map.len() == 1 => {
+                let (key, value) = match map.into_iter().next() {
+                    Some(pair) => pair,
+                    None => {
+                        return Err(Error::InvalidValueForType {
+                            expected: String::from("a single-entry map"),
+                            found: String::from("an empty map"),
+                        })
+                    }
+                };
+                match key {
+                    Value::String(variant) => visitor.visit_enum(EnumAccessor {
+                        variant,
+                        value: Some(value),
+                    }),
+                    _ => Err(Error::InvalidValueForType {
+                        expected: String::from("a string variant name"),
+                        found: String::from("a non-string map key"),
+                    }),
+                }
+            }
+            _ => self.deserialize_any(visitor),
+        }
     }
 
     #[cfg(feature = "integer128")]
@@ -206,6 +268,111 @@ impl<'de> Deserializer<'de> for Value {
             }
             Value::Unit => visitor.visit_unit(),
         }
+    }
+}
+
+struct EnumAccessor {
+    variant: String,
+    value: Option<Value>,
+}
+
+impl<'de> EnumAccess<'de> for EnumAccessor {
+    type Error = Error;
+    type Variant = VariantAccessor;
+
+    fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant)>
+    where
+        V: DeserializeSeed<'de>,
+    {
+        let variant = seed.deserialize(IdentifierDeserializer {
+            value: self.variant,
+        })?;
+        Ok((variant, VariantAccessor { value: self.value }))
+    }
+}
+
+struct VariantAccessor {
+    value: Option<Value>,
+}
+
+impl<'de> VariantAccess<'de> for VariantAccessor {
+    type Error = Error;
+
+    fn unit_variant(self) -> Result<()> {
+        match self.value {
+            None | Some(Value::Unit) => Ok(()),
+            Some(_) => Err(Error::InvalidValueForType {
+                expected: String::from("a unit variant"),
+                found: String::from("a variant with content"),
+            }),
+        }
+    }
+
+    fn newtype_variant_seed<T>(self, seed: T) -> Result<T::Value>
+    where
+        T: DeserializeSeed<'de>,
+    {
+        match self.value {
+            Some(value) => seed.deserialize(value),
+            None => Err(Error::InvalidValueForType {
+                expected: String::from("a newtype variant"),
+                found: String::from("a unit variant"),
+            }),
+        }
+    }
+
+    fn tuple_variant<V>(self, len: usize, visitor: V) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        match self.value {
+            Some(value) => value.deserialize_tuple(len, visitor),
+            None => Err(Error::InvalidValueForType {
+                expected: String::from("a tuple variant"),
+                found: String::from("a unit variant"),
+            }),
+        }
+    }
+
+    fn struct_variant<V>(self, fields: &'static [&'static str], visitor: V) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        match self.value {
+            Some(value) => value.deserialize_struct("", fields, visitor),
+            None => Err(Error::InvalidValueForType {
+                expected: String::from("a struct variant"),
+                found: String::from("a unit variant"),
+            }),
+        }
+    }
+}
+
+/// Deserializes a variant name as an identifier. The visitors that serde
+/// generates for variant names accept `visit_str`, but not `visit_string`.
+struct IdentifierDeserializer {
+    value: String,
+}
+
+impl<'de> Deserializer<'de> for IdentifierDeserializer {
+    type Error = Error;
+
+    fn deserialize_any<V>(self, visitor: V) -> Result<V::Value>
+    where
+        V: Visitor<'de>,
+    {
+        visitor.visit_str(&self.value)
+    }
+
+    forward_to_deserialize_any! {
+        bool i8 i16 i32 i64 u8 u16 u32 u64 f32 f64 char str string bytes
+        byte_buf option unit unit_struct newtype_struct seq tuple tuple_struct
+        map struct enum identifier ignored_any
+    }
+
+    #[cfg(feature = "integer128")]
+    forward_to_deserialize_any! {
+        i128 u128
     }
 }
 
