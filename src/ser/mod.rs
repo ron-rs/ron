@@ -716,10 +716,20 @@ impl<W: fmt::Write> Serializer<W> {
     }
 
     fn write_identifier(&mut self, name: &str) -> Result<()> {
-        self.validate_identifier(name)?;
-        let mut chars = name.chars();
-        if !chars.next().map_or(false, is_ident_first_char)
-            || !chars.all(is_xid_continue)
+        if name.is_empty() {
+            return Err(Error::InvalidIdentifier(name.into()));
+        }
+        // Validate the name and check if it must be raw in one pass
+        let mut raw = !name.starts_with(is_ident_first_char);
+        for c in name.chars() {
+            if !is_xid_continue(c) {
+                if !matches!(c, '.' | '+' | '-') {
+                    return Err(Error::InvalidIdentifier(name.into()));
+                }
+                raw = true;
+            }
+        }
+        if raw
             || [
                 "true", "false", "Some", "None", "inf", "inff32", "inff64", "NaN", "NaNf32",
                 "NaNf64",
