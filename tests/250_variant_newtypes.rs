@@ -418,6 +418,79 @@ fn test_serialise_tuple_newtypes() {
     );
 }
 
+#[test]
+fn test_implicit_some_tuple_newtype_starting_with_option() {
+    #[derive(Debug, PartialEq, Serialize, Deserialize)]
+    struct Pair(Option<u32>, Option<u32>);
+
+    #[derive(Debug, PartialEq, Serialize, Deserialize)]
+    enum Newtypes {
+        Tuple(Option<(Option<u32>, Option<u32>)>),
+        TupleStruct(Option<Pair>),
+        Nested(Option<Option<(Option<Option<u32>>, u32)>>),
+        OneTuple(Option<(Option<u32>,)>),
+        NestedOneTuple(Option<Option<(Option<u32>,)>>),
+        Option(Option<Option<u32>>),
+    }
+
+    fn check(value: Newtypes, expected: &str) {
+        let options = ron::Options::default().with_default_extension(
+            Extensions::UNWRAP_VARIANT_NEWTYPES | Extensions::IMPLICIT_SOME,
+        );
+
+        let ron = options.to_string(&value).unwrap();
+        assert_eq!(ron, expected);
+        assert_eq!(options.from_str::<Newtypes>(&ron), Ok(value));
+
+        // the serialised value can also be skipped and stored as a raw value
+        options.from_str::<serde::de::IgnoredAny>(&ron).unwrap();
+        assert_eq!(
+            options
+                .from_str::<Box<ron::value::RawValue>>(&ron)
+                .unwrap()
+                .get_ron(),
+            expected
+        );
+    }
+
+    // the leading option belongs to the tuple if more elements follow
+    check(Newtypes::Tuple(None), "Tuple(None)");
+    check(Newtypes::Tuple(Some((Some(1), None))), "Tuple(1,None)");
+    check(Newtypes::Tuple(Some((None, Some(5)))), "Tuple(None,5)");
+    check(
+        Newtypes::TupleStruct(Some(Pair(None, Some(5)))),
+        "TupleStruct(None,5)",
+    );
+    check(Newtypes::Nested(Some(Some((None, 5)))), "Nested(None,5)");
+    check(
+        Newtypes::Nested(Some(Some((Some(None), 5)))),
+        "Nested(Some(None),5)",
+    );
+    check(Newtypes::Nested(Some(None)), "Nested(Some(None))");
+
+    // a leading `None` in a one-element tuple needs an explicit `Some`
+    check(Newtypes::OneTuple(None), "OneTuple(None)");
+    check(Newtypes::OneTuple(Some((None,))), "OneTuple(Some(None))");
+    check(Newtypes::OneTuple(Some((Some(1),))), "OneTuple(1)");
+    check(
+        Newtypes::NestedOneTuple(Some(None)),
+        "NestedOneTuple(Some(None))",
+    );
+    check(
+        Newtypes::NestedOneTuple(Some(Some((None,)))),
+        "NestedOneTuple(Some(Some(None)))",
+    );
+
+    // the option around the newtype is still matched eagerly otherwise
+    check(Newtypes::Option(Some(None)), "Option(Some(None))");
+    assert_eq!(
+        from_str::<Newtypes>(
+            "#![enable(implicit_some, unwrap_variant_newtypes)] Option(None /* , */ , )"
+        ),
+        Ok(Newtypes::Option(None))
+    );
+}
+
 fn assert_eq_serialize_roundtrip<
     S: Serialize + serde::de::DeserializeOwned + PartialEq + core::fmt::Debug,
 >(

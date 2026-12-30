@@ -1077,7 +1077,12 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
     fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple> {
         let old_newtype_variant = self.newtype_variant;
         self.newtype_variant = false;
-        self.implicit_some_depth = 0;
+        // The only element of an unwrapped one-element tuple is written on its
+        // own, so if it is `None`, the implicit `Some`s around the tuple must
+        // still be written to tell it apart from the option around the tuple
+        if !old_newtype_variant || len != 1 {
+            self.implicit_some_depth = 0;
+        }
 
         if !old_newtype_variant {
             self.output.write_char('(')?;

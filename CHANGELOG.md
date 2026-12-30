@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a serialized `Number::F32` reading back as an `f64` with a drifted value, by serialising `Number::F32` through the same private token as `Value` ([#674](https://github.com/ron-rs/ron/pull/674))
 - Fixed serialising a `char` emitting control and other non-printable characters (e.g. `'\n'` or `'\0'`) raw instead of escaping them as when serialising a string ([#676](https://github.com/ron-rs/ron/pull/676))
 - Fixed deserialising a `RawValue` from a `Value`, e.g. with `ron::de::from_value`, so that the `RawValue` now contains the RON that the `Value` would serialize to ([#675](https://github.com/ron-rs/ron/pull/675))
+- Fixed round-tripping an optional tuple inside a newtype variant when both `implicit_some` and `unwrap_variant_newtypes` are enabled and the tuple starts with an option, e.g. `A(Some((None, Some(5))))` was written as `A(None,5)` but failed to deserialise, and `A(Some((None,)))` was read back as `A(None)` ([#682](https://github.com/ron-rs/ron/pull/682))
 
 ### Changes
 
