@@ -683,6 +683,10 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
             let is_nested = !self.parser.is_at_start();
             self.parser.skip_ws()?;
             let _ignored = self.deserialize_ignored_any(de::IgnoredAny)?;
+            // Parsing a bare identifier already skips the whitespace after it while
+            // looking for a `(`, so `src()` can be past the end of the value here.
+            // `pre_ws_src()` is where the last run of whitespace began, and another
+            // `skip_ws()` right after it continues the same run.
             self.parser.skip_ws()?;
             let src_value_end = self.parser.pre_ws_src();
             let src_after = self.parser.src();
@@ -1643,8 +1647,9 @@ fn trim_raw_value_whitespace<'a>(
 ) -> &'a str {
     let start = src_before.len() - src_before.trim_start_matches(is_whitespace_char).len();
 
-    // An unwrapped unit can consume no value bytes, so the tracked whitespace
-    // can start before the trimmed value.
+    // If the value is empty, e.g. in `Some(  )` with `unwrap_variant_newtypes`, the
+    // whitespace before and after it is the same run, which begins before `start`.
+    // Without the `max`, the range at the end would be `2..0` there, and panic.
     let trailing_start = (src_before.len() - src_value_end.len()).max(start);
     let trailing = &src_before[trailing_start..src_before.len() - src_after.len()];
     let trimmed = trailing.trim_end_matches(is_whitespace_char);
