@@ -531,6 +531,31 @@ fn test_raw_value_trims_surrounding_whitespace() {
 }
 
 #[test]
+fn test_raw_value_trims_whitespace_after_unit_identifier() {
+    let raw: Vec<&RawValue> = from_str("[Ready  \r\n ]").unwrap();
+    assert_eq!(raw[0].get_ron(), "Ready");
+
+    // the directional marks are whitespace in RON, but not for `str::trim`
+    let raw: Vec<&RawValue> = from_str("[\u{200E}Ready \u{200F}]").unwrap();
+    assert_eq!(raw[0].get_ron(), "Ready");
+
+    let raw: WithRawValue = from_str("(a: false, b: Ready /* c */ )").unwrap();
+    assert_eq!(raw.b.get_ron(), "Ready /* c */");
+
+    let raw: WithRawValue = from_str("(a: false, b: Ready // c\n )").unwrap();
+    assert_eq!(raw.b.get_ron(), "Ready // c\n");
+}
+
+#[test]
+fn test_raw_value_rejects_empty_unwrapped_variant() {
+    let err = ron::Options::default()
+        .with_default_extension(ron::extensions::Extensions::UNWRAP_VARIANT_NEWTYPES)
+        .from_str::<Option<&RawValue>>("Some(  )")
+        .unwrap_err();
+    assert_eq!(err.code, Error::ExpectedRawValue);
+}
+
+#[test]
 fn test_raw_value_pretty_roundtrip_is_stable() {
     let config = ron::ser::PrettyConfig::default().new_line("\n");
 
