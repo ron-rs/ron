@@ -140,7 +140,7 @@ impl RawValue {
     }
 
     /// Helper function to serialize `value` into a RON string.
-    pub fn from_rust<T: Serialize>(value: &T) -> Result<Box<Self>, Error> {
+    pub fn from_rust<T: ?Sized + Serialize>(value: &T) -> Result<Box<Self>, Error> {
         let ron = Options::default().to_string(value)?;
 
         // The serializer and deserializer count recursion differently, so the
