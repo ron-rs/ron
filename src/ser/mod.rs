@@ -765,22 +765,44 @@ impl<W: fmt::Write> Serializer<W> {
 
 macro_rules! guard_recursion {
     ($self:expr => $expr:expr) => {{
-        if let Some(limit) = &mut $self.recursion_limit {
+        $self.enter_recursion()?;
+        let result = $expr;
+        $self.leave_recursion();
+        result
+    }};
+}
+
+impl<W: fmt::Write> Serializer<W> {
+    #[inline]
+    fn enter_recursion(&mut self) -> Result<()> {
+        if let Some(limit) = &mut self.recursion_limit {
             if let Some(new_limit) = limit.checked_sub(1) {
                 *limit = new_limit;
             } else {
                 return Err(Error::ExceededRecursionLimit);
             }
         }
+        Ok(())
+    }
 
-        let result = $expr;
-
-        if let Some(limit) = &mut $self.recursion_limit {
+    #[inline]
+    fn leave_recursion(&mut self) {
+        if let Some(limit) = &mut self.recursion_limit {
             *limit = limit.saturating_add(1);
         }
+    }
 
-        result
-    }};
+    fn start_newtype_variant(&mut self, name: &'static str, variant: &'static str) -> Result<()> {
+        self.validate_identifier(name)?;
+        self.write_identifier(variant)?;
+        self.output.write_char('(')?;
+
+        self.newtype_variant = self
+            .extensions()
+            .contains(Extensions::UNWRAP_VARIANT_NEWTYPES);
+        self.implicit_some_depth = 0;
+        Ok(())
+    }
 }
 
 impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
@@ -1050,14 +1072,7 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
     where
         T: ?Sized + Serialize,
     {
-        self.validate_identifier(name)?;
-        self.write_identifier(variant)?;
-        self.output.write_char('(')?;
-
-        self.newtype_variant = self
-            .extensions()
-            .contains(Extensions::UNWRAP_VARIANT_NEWTYPES);
-        self.implicit_some_depth = 0;
+        self.start_newtype_variant(name, variant)?;
 
         guard_recursion! { self => value.serialize(&mut *self)? };
 
@@ -1269,6 +1284,195 @@ impl<'a, W: fmt::Write> Compound<'a, W> {
     }
 }
 
+// What the generic methods below do whatever the type: kept out of them, so that it is compiled
+// once and not once per type.
+impl<W: fmt::Write> Compound<'_, W> {
+    /// Buffers a field of a range, or, once the struct proves not to be one, writes its opening and
+    /// what was buffered. Whether the field was buffered, and so is not to be written.
+    fn buffer_range_field(&mut self, key: &'static str, bound: Option<RangeBound>) -> Result<bool> {
+        let range = match self.range {
+            Some(ref mut range) if !range.fallback => range,
+            _ => return Ok(false),
+        };
+
+        match bound {
+            Some(s) => {
+                // Validate that the field key matches what this range variant expects,
+                // and that we haven't received more fields than the variant allows.
+                let expected_key = match range.kind {
+                    RangeKind::RangeTo | RangeKind::RangeToInclusive => {
+                        if range.first.is_none() {
+                            "end"
+                        } else {
+                            ""
+                        }
+                    }
+                    _ => {
+                        if range.first.is_none() {
+                            "start"
+                        } else {
+                            "end"
+                        }
+                    }
+                };
+
+                let max_fields = match range.kind {
+                    RangeKind::RangeFrom | RangeKind::RangeTo | RangeKind::RangeToInclusive => 1,
+                    RangeKind::Range | RangeKind::RangeInclusive => 2,
+                };
+
+                if key != expected_key
+                    || (range.first.is_some() && max_fields < 2)
+                    || range.second.is_some()
+                {
+                    range.fallback = true;
+                } else if range.first.is_none() {
+                    // Store the actual key alongside the number so it is
+                    // replayed correctly if we later fall back to struct form.
+                    range.first = Some((key, s));
+                } else {
+                    range.second = Some((key, s));
+                }
+
+                if !range.fallback {
+                    return Ok(true);
+                }
+            }
+            None => {
+                range.fallback = true;
+            }
+        }
+
+        // Write the struct opening as `serialize_struct` would have
+        if range.newtype_variant {
+            self.newtype_variant = true;
+        } else {
+            if self.ser.struct_names() {
+                self.ser.write_identifier(range.name)?;
+            }
+            self.ser.output.write_char('(')?;
+        }
+        if !self.ser.compact_structs() {
+            self.ser.is_empty = Some(false);
+            self.ser.start_indent()?;
+        }
+
+        // Replay any buffered numeric fields using their actual stored keys.
+        let buffered: [Option<(&'static str, RangeBound)>; 2] =
+            [range.first.take(), range.second.take()];
+
+        for (bkey, bval) in buffered.into_iter().flatten() {
+            ser::SerializeStruct::serialize_field(self, bkey, &bval)?;
+        }
+
+        Ok(false)
+    }
+
+    /// Writes what stands before a field's value. `restore_field` receives the metadata that
+    /// `end_field` puts back: it is large and nearly always `None`, so it is not returned by value.
+    fn start_field(
+        &mut self,
+        key: &'static str,
+        restore_field: &mut Option<path_meta::Field>,
+    ) -> Result<()> {
+        *restore_field = self.ser.pretty.as_mut().and_then(|(config, _)| {
+            config.path_meta.take().map(|mut field| {
+                if let Some(fields) = field.fields_mut() {
+                    config.path_meta = fields.remove(key);
+                }
+                field
+            })
+        });
+
+        if let State::First = self.state {
+            self.state = State::Rest;
+        } else {
+            self.ser.output.write_char(',')?;
+
+            if let Some((ref config, ref pretty)) = self.ser.pretty {
+                if pretty.indent <= config.depth_limit && !config.compact_structs {
+                    self.ser.output.write_str(&config.new_line)?;
+                } else {
+                    self.ser.output.write_str(&config.separator)?;
+                }
+            }
+        }
+
+        if !self.ser.compact_structs() {
+            if let Some((ref config, ref pretty)) = self.ser.pretty {
+                indent(&mut self.ser.output, config, pretty)?;
+
+                if let Some(ref field) = config.path_meta {
+                    for doc_line in field.doc().lines() {
+                        self.ser.output.write_str("/// ")?;
+                        self.ser.output.write_str(doc_line)?;
+                        // A line comment only ends at `\n`, so a `new_line`
+                        // without one (e.g. "") must not be used to close it
+                        if config.new_line.contains('\n') {
+                            self.ser.output.write_str(&config.new_line)?;
+                        } else {
+                            self.ser.output.write_char('\n')?;
+                        }
+                        indent(&mut self.ser.output, config, pretty)?;
+                    }
+                }
+            }
+        }
+
+        self.ser.write_identifier(key)?;
+        self.ser.output.write_char(':')?;
+
+        if let Some((ref config, _)) = self.ser.pretty {
+            self.ser.output.write_str(&config.separator)?;
+        }
+
+        Ok(())
+    }
+
+    fn end_field(&mut self, key: &'static str, mut restore_field: Option<path_meta::Field>) {
+        if let Some((ref mut config, _)) = self.ser.pretty {
+            core::mem::swap(&mut config.path_meta, &mut restore_field);
+
+            if let Some(ref mut field) = config.path_meta {
+                if let Some(fields) = field.fields_mut() {
+                    if let Some(restore_field) = restore_field {
+                        fields.insert(key, restore_field);
+                    }
+                }
+            }
+        }
+    }
+
+    #[inline]
+    fn start_element(&mut self) -> Result<()> {
+        if let State::First = self.state {
+            self.state = State::Rest;
+        } else {
+            self.ser.output.write_char(',')?;
+            if let Some((ref config, ref mut pretty)) = self.ser.pretty {
+                if pretty.indent <= config.depth_limit && !config.compact_arrays {
+                    self.ser.output.write_str(&config.new_line)?;
+                } else {
+                    self.ser.output.write_str(&config.separator)?;
+                }
+            }
+        }
+
+        if !self.ser.compact_arrays() {
+            self.ser.indent()?;
+        }
+
+        if let Some((ref mut config, ref mut pretty)) = self.ser.pretty {
+            if pretty.indent <= config.depth_limit && config.enumerate_arrays {
+                write!(self.ser.output, "/*[{}]*/ ", self.sequence_index)?;
+                self.sequence_index += 1;
+            }
+        }
+
+        Ok(())
+    }
+}
+
 enum RangeKind {
     Range,
     RangeInclusive,
@@ -1351,29 +1555,7 @@ impl<'a, W: fmt::Write> ser::SerializeSeq for Compound<'a, W> {
     where
         T: ?Sized + Serialize,
     {
-        if let State::First = self.state {
-            self.state = State::Rest;
-        } else {
-            self.ser.output.write_char(',')?;
-            if let Some((ref config, ref mut pretty)) = self.ser.pretty {
-                if pretty.indent <= config.depth_limit && !config.compact_arrays {
-                    self.ser.output.write_str(&config.new_line)?;
-                } else {
-                    self.ser.output.write_str(&config.separator)?;
-                }
-            }
-        }
-
-        if !self.ser.compact_arrays() {
-            self.ser.indent()?;
-        }
-
-        if let Some((ref mut config, ref mut pretty)) = self.ser.pretty {
-            if pretty.indent <= config.depth_limit && config.enumerate_arrays {
-                write!(self.ser.output, "/*[{}]*/ ", self.sequence_index)?;
-                self.sequence_index += 1;
-            }
-        }
+        self.start_element()?;
 
         guard_recursion! { self.ser => value.serialize(&mut *self.ser)? };
 
@@ -1552,152 +1734,24 @@ impl<'a, W: fmt::Write> ser::SerializeStruct for Compound<'a, W> {
     type Error = Error;
     type Ok = ();
 
-    #[allow(clippy::too_many_lines)]
     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<()>
     where
         T: ?Sized + Serialize,
     {
-        if let Some(ref mut range) = self.range {
-            if !range.fallback {
-                match RangeCompound::try_serialize_number(value) {
-                    Some(s) => {
-                        // Validate that the field key matches what this range variant expects,
-                        // and that we haven't received more fields than the variant allows.
-                        let expected_key = match range.kind {
-                            RangeKind::RangeTo | RangeKind::RangeToInclusive => {
-                                if range.first.is_none() {
-                                    "end"
-                                } else {
-                                    ""
-                                }
-                            }
-                            _ => {
-                                if range.first.is_none() {
-                                    "start"
-                                } else {
-                                    "end"
-                                }
-                            }
-                        };
-
-                        let max_fields = match range.kind {
-                            RangeKind::RangeFrom
-                            | RangeKind::RangeTo
-                            | RangeKind::RangeToInclusive => 1,
-                            RangeKind::Range | RangeKind::RangeInclusive => 2,
-                        };
-
-                        if key != expected_key
-                            || (range.first.is_some() && max_fields < 2)
-                            || range.second.is_some()
-                        {
-                            range.fallback = true;
-                        } else if range.first.is_none() {
-                            // Store the actual key alongside the number so it is
-                            // replayed correctly if we later fall back to struct form.
-                            range.first = Some((key, s));
-                        } else {
-                            range.second = Some((key, s));
-                        }
-
-                        if !range.fallback {
-                            return Ok(());
-                        }
-                    }
-                    None => {
-                        range.fallback = true;
-                    }
-                }
-
-                // Write the struct opening as `serialize_struct` would have
-                if range.newtype_variant {
-                    self.newtype_variant = true;
-                } else {
-                    if self.ser.struct_names() {
-                        self.ser.write_identifier(range.name)?;
-                    }
-                    self.ser.output.write_char('(')?;
-                }
-                if !self.ser.compact_structs() {
-                    self.ser.is_empty = Some(false);
-                    self.ser.start_indent()?;
-                }
-
-                // Replay any buffered numeric fields using their actual stored keys.
-                let buffered: [Option<(&'static str, RangeBound)>; 2] =
-                    [range.first.take(), range.second.take()];
-
-                for (bkey, bval) in buffered.into_iter().flatten() {
-                    ser::SerializeStruct::serialize_field(self, bkey, &bval)?;
-                }
-                // fall through to emit the current field normally
-            }
+        if matches!(self.range, Some(ref range) if !range.fallback)
+            && self.buffer_range_field(key, RangeCompound::try_serialize_number(value))?
+        {
+            return Ok(());
         }
 
-        let mut restore_field = self.ser.pretty.as_mut().and_then(|(config, _)| {
-            config.path_meta.take().map(|mut field| {
-                if let Some(fields) = field.fields_mut() {
-                    config.path_meta = fields.remove(key);
-                }
-                field
-            })
-        });
-
-        if let State::First = self.state {
-            self.state = State::Rest;
-        } else {
-            self.ser.output.write_char(',')?;
-
-            if let Some((ref config, ref pretty)) = self.ser.pretty {
-                if pretty.indent <= config.depth_limit && !config.compact_structs {
-                    self.ser.output.write_str(&config.new_line)?;
-                } else {
-                    self.ser.output.write_str(&config.separator)?;
-                }
-            }
-        }
-
-        if !self.ser.compact_structs() {
-            if let Some((ref config, ref pretty)) = self.ser.pretty {
-                indent(&mut self.ser.output, config, pretty)?;
-
-                if let Some(ref field) = config.path_meta {
-                    for doc_line in field.doc().lines() {
-                        self.ser.output.write_str("/// ")?;
-                        self.ser.output.write_str(doc_line)?;
-                        // A line comment only ends at `\n`, so a `new_line`
-                        // without one (e.g. "") must not be used to close it
-                        if config.new_line.contains('\n') {
-                            self.ser.output.write_str(&config.new_line)?;
-                        } else {
-                            self.ser.output.write_char('\n')?;
-                        }
-                        indent(&mut self.ser.output, config, pretty)?;
-                    }
-                }
-            }
-        }
-
-        self.ser.write_identifier(key)?;
-        self.ser.output.write_char(':')?;
-
-        if let Some((ref config, _)) = self.ser.pretty {
-            self.ser.output.write_str(&config.separator)?;
-        }
+        let mut restore_field = None;
+        self.start_field(key, &mut restore_field)?;
 
         guard_recursion! { self.ser => value.serialize(&mut *self.ser)? };
 
-        if let Some((ref mut config, _)) = self.ser.pretty {
-            core::mem::swap(&mut config.path_meta, &mut restore_field);
-
-            if let Some(ref mut field) = config.path_meta {
-                if let Some(fields) = field.fields_mut() {
-                    if let Some(restore_field) = restore_field {
-                        fields.insert(key, restore_field);
-                    }
-                }
-            }
-        };
+        if self.ser.pretty.is_some() {
+            self.end_field(key, restore_field);
+        }
 
         Ok(())
     }

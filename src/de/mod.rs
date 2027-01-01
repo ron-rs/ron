@@ -151,22 +151,189 @@ where
 
 macro_rules! guard_recursion {
     ($self:expr => $expr:expr) => {{
-        if let Some(limit) = &mut $self.recursion_limit {
+        $self.enter_recursion()?;
+        let result = $expr;
+        $self.leave_recursion();
+        result
+    }};
+}
+
+// What the generic methods below do whatever the type: kept out of them, so that it is compiled
+// once and not once per type.
+impl Deserializer<'_> {
+    fn enter_recursion(&mut self) -> Result<()> {
+        if let Some(limit) = &mut self.recursion_limit {
             if let Some(new_limit) = limit.checked_sub(1) {
                 *limit = new_limit;
             } else {
                 return Err(Error::ExceededRecursionLimit);
             }
         }
+        Ok(())
+    }
 
-        let result = $expr;
-
-        if let Some(limit) = &mut $self.recursion_limit {
+    fn leave_recursion(&mut self) {
+        if let Some(limit) = &mut self.recursion_limit {
             *limit = limit.saturating_add(1);
         }
+    }
 
-        result
-    }};
+    /// A range written with `..` or `..=`, if that is what the struct `name` is and what comes next.
+    fn range_struct(
+        &mut self,
+        name: &'static str,
+        fields: &'static [&'static str],
+    ) -> Result<Option<RangeMapAccess>> {
+        // `RangeInclusive` used `last` as field name before it was renamed to `end` in a newer Rust version
+        if (name == "Range" && fields == ["start", "end"])
+            || (name == "RangeInclusive" && matches!(fields, ["start", "end" | "last"]))
+        {
+            let end_field = fields[1];
+            if self.parser.check_any_number_start() {
+                let start = self.parser.any_number()?;
+
+                let inclusive = if self.parser.consume_str("..=") {
+                    true
+                } else if self.parser.consume_str("..") {
+                    false
+                } else {
+                    return Err(Error::ExpectedRangeSyntax);
+                };
+
+                if inclusive && name == "Range" {
+                    return Err(Error::Message(String::from(
+                        "expected `..` for `Range`, found `..=`",
+                    )));
+                }
+                if !inclusive && name == "RangeInclusive" {
+                    return Err(Error::Message(String::from(
+                        "expected `..=` for `RangeInclusive`, found `..`",
+                    )));
+                }
+
+                let end = self.parser.any_number()?;
+                return Ok(Some(RangeMapAccess::new(
+                    start,
+                    end,
+                    end_field,
+                    self.parser.exts,
+                    self.recursion_limit,
+                )));
+            }
+        }
+
+        if fields == ["start"] && name == "RangeFrom" && self.parser.check_any_number_start() {
+            let start = self.parser.any_number()?;
+            if self.parser.consume_str("..=") {
+                return Err(Error::Message(String::from(
+                    "expected `..` for `RangeFrom`, found `..=`",
+                )));
+            } else if !self.parser.consume_str("..") {
+                return Err(Error::ExpectedRangeSyntax);
+            }
+            return Ok(Some(RangeMapAccess::from(
+                start,
+                self.parser.exts,
+                self.recursion_limit,
+            )));
+        }
+
+        if fields == ["end"]
+            && name == "RangeTo"
+            && (self.parser.check_str("..=") || self.parser.check_str(".."))
+        {
+            if self.parser.consume_str("..=") {
+                return Err(Error::Message(String::from(
+                    "expected `..` for `RangeTo`, found `..=`",
+                )));
+            }
+            self.parser.consume_str("..");
+            let end = self.parser.any_number()?;
+            return Ok(Some(RangeMapAccess::to(
+                end,
+                "end",
+                self.parser.exts,
+                self.recursion_limit,
+            )));
+        }
+
+        // `last` is the old field name for `RangeToInclusive`, replaced by `end` in a newer Rust version
+        if matches!(fields, ["end" | "last"])
+            && name == "RangeToInclusive"
+            && (self.parser.check_str("..=") || self.parser.check_str(".."))
+        {
+            if !self.parser.consume_str("..=") {
+                self.parser.consume_str("..");
+                return Err(Error::Message(String::from(
+                    "expected `..=` for `RangeToInclusive`, found `..`",
+                )));
+            }
+            let end = self.parser.any_number()?;
+            return Ok(Some(RangeMapAccess::to(
+                end,
+                fields[0],
+                self.parser.exts,
+                self.recursion_limit,
+            )));
+        }
+
+        Ok(None)
+    }
+
+    fn start_struct(&mut self, name: &'static str) -> Result<()> {
+        if !self.newtype_variant {
+            self.parser.consume_struct_name(name)?;
+        }
+
+        self.parser.skip_ws()
+    }
+
+    fn end_struct(&mut self, newtype_variant: bool) -> Result<()> {
+        self.parser.skip_ws()?;
+
+        if newtype_variant || self.parser.consume_char(')') {
+            Ok(())
+        } else {
+            Err(Error::ExpectedStructLikeEnd)
+        }
+    }
+
+    fn start_newtype_variant(&mut self) -> Result<()> {
+        self.parser.skip_ws()?;
+
+        if !self.parser.consume_char('(') {
+            return Err(Error::ExpectedStructLike);
+        }
+        self.parser.skip_ws()?;
+
+        self.newtype_variant = self
+            .parser
+            .exts
+            .contains(Extensions::UNWRAP_VARIANT_NEWTYPES);
+        Ok(())
+    }
+
+    fn end_newtype_variant(&mut self) -> Result<()> {
+        self.newtype_variant = false;
+
+        self.parser.comma()?;
+
+        if self.parser.consume_char(')') {
+            Ok(())
+        } else {
+            Err(Error::ExpectedStructLikeEnd)
+        }
+    }
+
+    fn map_colon(&mut self) -> Result<()> {
+        self.parser.skip_ws()?;
+
+        if self.parser.consume_char(':') {
+            self.parser.skip_ws()
+        } else {
+            Err(Error::ExpectedMapColon)
+        }
+    }
 }
 
 impl<'de> Deserializer<'de> {
@@ -273,7 +440,7 @@ impl<'de> Deserializer<'de> {
             ));
         } else if self.parser.consume_str("..") {
             if !self.parser.check_any_number_start() {
-                return visitor.visit_map(RangeFromMapAccess::new(
+                return visitor.visit_map(RangeMapAccess::from(
                     number,
                     self.parser.exts,
                     self.recursion_limit,
@@ -325,13 +492,8 @@ impl<'de> Deserializer<'de> {
                     })?
             };
 
-            self.parser.skip_ws()?;
-
-            if old_newtype_variant || self.parser.consume_char(')') {
-                Ok(value)
-            } else {
-                Err(Error::ExpectedStructLikeEnd)
-            }
+            self.end_struct(old_newtype_variant)?;
+            Ok(value)
         } else if name_for_pretty_errors_only.is_empty() {
             Err(Error::ExpectedStructLike)
         } else {
@@ -433,7 +595,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                 if self.parser.check_str("..=") {
                     self.parser.consume_str("..=");
                     let end = self.parser.any_number()?;
-                    return visitor.visit_map(RangeToMapAccess::new(
+                    return visitor.visit_map(RangeMapAccess::to(
                         end,
                         "end",
                         self.parser.exts,
@@ -444,7 +606,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                 if self.parser.consume_str("..") {
                     if self.parser.check_any_number_start() {
                         let end = self.parser.any_number()?;
-                        return visitor.visit_map(RangeToMapAccess::new(
+                        return visitor.visit_map(RangeMapAccess::to(
                             end,
                             "end",
                             self.parser.exts,
@@ -848,104 +1010,11 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     where
         V: Visitor<'de>,
     {
-        // `RangeInclusive` used `last` as field name before it was renamed to `end` in a newer Rust version
-        if (name == "Range" && fields == ["start", "end"])
-            || (name == "RangeInclusive" && matches!(fields, ["start", "end" | "last"]))
-        {
-            let end_field = fields[1];
-            if self.parser.check_any_number_start() {
-                let start = self.parser.any_number()?;
-
-                let inclusive = if self.parser.consume_str("..=") {
-                    true
-                } else if self.parser.consume_str("..") {
-                    false
-                } else {
-                    return Err(Error::ExpectedRangeSyntax);
-                };
-
-                if inclusive && name == "Range" {
-                    return Err(Error::Message(String::from(
-                        "expected `..` for `Range`, found `..=`",
-                    )));
-                }
-                if !inclusive && name == "RangeInclusive" {
-                    return Err(Error::Message(String::from(
-                        "expected `..=` for `RangeInclusive`, found `..`",
-                    )));
-                }
-
-                let end = self.parser.any_number()?;
-                return visitor.visit_map(RangeMapAccess::new(
-                    start,
-                    end,
-                    end_field,
-                    self.parser.exts,
-                    self.recursion_limit,
-                ));
-            }
+        if let Some(range) = self.range_struct(name, fields)? {
+            return visitor.visit_map(range);
         }
 
-        if fields == ["start"] && name == "RangeFrom" && self.parser.check_any_number_start() {
-            let start = self.parser.any_number()?;
-            if self.parser.consume_str("..=") {
-                return Err(Error::Message(String::from(
-                    "expected `..` for `RangeFrom`, found `..=`",
-                )));
-            } else if !self.parser.consume_str("..") {
-                return Err(Error::ExpectedRangeSyntax);
-            }
-            return visitor.visit_map(RangeFromMapAccess::new(
-                start,
-                self.parser.exts,
-                self.recursion_limit,
-            ));
-        }
-
-        if fields == ["end"]
-            && name == "RangeTo"
-            && (self.parser.check_str("..=") || self.parser.check_str(".."))
-        {
-            if self.parser.consume_str("..=") {
-                return Err(Error::Message(String::from(
-                    "expected `..` for `RangeTo`, found `..=`",
-                )));
-            }
-            self.parser.consume_str("..");
-            let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeToMapAccess::new(
-                end,
-                "end",
-                self.parser.exts,
-                self.recursion_limit,
-            ));
-        }
-
-        // `last` is the old field name for `RangeToInclusive`, replaced by `end` in a newer Rust version
-        if matches!(fields, ["end" | "last"])
-            && name == "RangeToInclusive"
-            && (self.parser.check_str("..=") || self.parser.check_str(".."))
-        {
-            if !self.parser.consume_str("..=") {
-                self.parser.consume_str("..");
-                return Err(Error::Message(String::from(
-                    "expected `..=` for `RangeToInclusive`, found `..`",
-                )));
-            }
-            let end = self.parser.any_number()?;
-            return visitor.visit_map(RangeToMapAccess::new(
-                end,
-                fields[0],
-                self.parser.exts,
-                self.recursion_limit,
-            ));
-        }
-
-        if !self.newtype_variant {
-            self.parser.consume_struct_name(name)?;
-        }
-
-        self.parser.skip_ws()?;
+        self.start_struct(name)?;
 
         self.handle_struct_after_name(name, visitor)
     }
@@ -1047,19 +1116,14 @@ impl<'a, 'de> CommaSeparated<'a, 'de> {
     }
 }
 
-enum RangeMapState {
-    StartKey,
-    StartValue,
-    EndKey,
-    EndValue,
-    Done,
-}
-
+/// The one map access for every range, so that a visitor is instantiated once for ranges and not
+/// once per kind of range.
 struct RangeMapAccess {
-    start: crate::value::Number,
-    end: crate::value::Number,
-    state: RangeMapState,
-    end_key: &'static str,
+    start: Option<crate::value::Number>,
+    end: Option<(&'static str, crate::value::Number)>,
+    /// The value of the key read last.
+    value: Option<crate::value::Number>,
+    len: usize,
     exts: Extensions,
     recursion_limit: Option<usize>,
 }
@@ -1073,10 +1137,37 @@ impl RangeMapAccess {
         recursion_limit: Option<usize>,
     ) -> Self {
         RangeMapAccess {
-            start,
-            end,
-            state: RangeMapState::StartKey,
-            end_key,
+            start: Some(start),
+            end: Some((end_key, end)),
+            value: None,
+            len: 2,
+            exts,
+            recursion_limit,
+        }
+    }
+
+    fn from(start: crate::value::Number, exts: Extensions, recursion_limit: Option<usize>) -> Self {
+        RangeMapAccess {
+            start: Some(start),
+            end: None,
+            value: None,
+            len: 1,
+            exts,
+            recursion_limit,
+        }
+    }
+
+    fn to(
+        end: crate::value::Number,
+        end_key: &'static str,
+        exts: Extensions,
+        recursion_limit: Option<usize>,
+    ) -> Self {
+        RangeMapAccess {
+            start: None,
+            end: Some((end_key, end)),
+            value: None,
+            len: 1,
             exts,
             recursion_limit,
         }
@@ -1087,141 +1178,30 @@ impl<'de> de::MapAccess<'de> for RangeMapAccess {
     type Error = Error;
 
     fn next_key_seed<K: de::DeserializeSeed<'de>>(&mut self, seed: K) -> Result<Option<K::Value>> {
-        match self.state {
-            RangeMapState::StartKey => {
-                self.state = RangeMapState::StartValue;
-                seed.deserialize(de::value::StrDeserializer::<Error>::new("start"))
-                    .map(Some)
-            }
-            RangeMapState::EndKey => {
-                self.state = RangeMapState::EndValue;
-                seed.deserialize(de::value::StrDeserializer::<Error>::new(self.end_key))
-                    .map(Some)
-            }
-            _ => Ok(None),
-        }
+        let (key, value) = if let Some(start) = self.start.take() {
+            ("start", start)
+        } else if let Some(end) = self.end.take() {
+            end
+        } else {
+            return Ok(None);
+        };
+        self.value = Some(value);
+        seed.deserialize(de::value::StrDeserializer::<Error>::new(key))
+            .map(Some)
     }
 
     fn next_value_seed<V: de::DeserializeSeed<'de>>(&mut self, seed: V) -> Result<V::Value> {
-        match self.state {
-            RangeMapState::StartValue => {
-                self.state = RangeMapState::EndKey;
-                seed.deserialize(NumberDeserializer {
-                    number: self.start,
-                    extensions: self.exts,
-                    recursion_limit: self.recursion_limit,
-                })
-            }
-            RangeMapState::EndValue => {
-                self.state = RangeMapState::Done;
-                seed.deserialize(NumberDeserializer {
-                    number: self.end,
-                    extensions: self.exts,
-                    recursion_limit: self.recursion_limit,
-                })
-            }
-            _ => Err(Error::ExpectedDifferentLength {
-                expected: String::from("map of length 2"),
-                found: 3,
+        match self.value.take() {
+            Some(number) => seed.deserialize(NumberDeserializer {
+                number,
+                extensions: self.exts,
+                recursion_limit: self.recursion_limit,
+            }),
+            None => Err(Error::ExpectedDifferentLength {
+                expected: alloc::format!("map of length {}", self.len),
+                found: self.len + 1,
             }),
         }
-    }
-}
-
-struct RangeFromMapAccess {
-    start: crate::value::Number,
-    done: bool,
-    exts: Extensions,
-    recursion_limit: Option<usize>,
-}
-
-impl RangeFromMapAccess {
-    fn new(start: crate::value::Number, exts: Extensions, recursion_limit: Option<usize>) -> Self {
-        RangeFromMapAccess {
-            start,
-            done: false,
-            exts,
-            recursion_limit,
-        }
-    }
-}
-
-impl<'de> de::MapAccess<'de> for RangeFromMapAccess {
-    type Error = Error;
-
-    fn next_key_seed<K: de::DeserializeSeed<'de>>(&mut self, seed: K) -> Result<Option<K::Value>> {
-        if self.done {
-            return Ok(None);
-        }
-        seed.deserialize(de::value::StrDeserializer::<Error>::new("start"))
-            .map(Some)
-    }
-
-    fn next_value_seed<V: de::DeserializeSeed<'de>>(&mut self, seed: V) -> Result<V::Value> {
-        if self.done {
-            return Err(Error::ExpectedDifferentLength {
-                expected: String::from("map of length 1"),
-                found: 2,
-            });
-        }
-        self.done = true;
-        seed.deserialize(NumberDeserializer {
-            number: self.start,
-            extensions: self.exts,
-            recursion_limit: self.recursion_limit,
-        })
-    }
-}
-
-struct RangeToMapAccess {
-    end: crate::value::Number,
-    end_key: &'static str,
-    done: bool,
-    exts: Extensions,
-    recursion_limit: Option<usize>,
-}
-
-impl RangeToMapAccess {
-    fn new(
-        end: crate::value::Number,
-        end_key: &'static str,
-        exts: Extensions,
-        recursion_limit: Option<usize>,
-    ) -> Self {
-        RangeToMapAccess {
-            end,
-            end_key,
-            done: false,
-            exts,
-            recursion_limit,
-        }
-    }
-}
-
-impl<'de> de::MapAccess<'de> for RangeToMapAccess {
-    type Error = Error;
-
-    fn next_key_seed<K: de::DeserializeSeed<'de>>(&mut self, seed: K) -> Result<Option<K::Value>> {
-        if self.done {
-            return Ok(None);
-        }
-        seed.deserialize(de::value::StrDeserializer::<Error>::new(self.end_key))
-            .map(Some)
-    }
-
-    fn next_value_seed<V: de::DeserializeSeed<'de>>(&mut self, seed: V) -> Result<V::Value> {
-        if self.done {
-            return Err(Error::ExpectedDifferentLength {
-                expected: String::from("map of length 1"),
-                found: 2,
-            });
-        }
-        self.done = true;
-        seed.deserialize(NumberDeserializer {
-            number: self.end,
-            extensions: self.exts,
-            recursion_limit: self.recursion_limit,
-        })
     }
 }
 
@@ -1272,27 +1252,21 @@ impl<'de, 'a> de::MapAccess<'de> for CommaSeparated<'a, 'de> {
     where
         V: DeserializeSeed<'de>,
     {
-        self.de.parser.skip_ws()?;
+        self.de.map_colon()?;
 
-        if self.de.parser.consume_char(':') {
-            self.de.parser.skip_ws()?;
-
-            let res = if self.inside_internally_tagged_enum && !is_serde_content::<V::Value>() {
-                guard_recursion! { self.de =>
-                    seed.deserialize(&mut tag::Deserializer::new(&mut *self.de))?
-                }
-            } else {
-                guard_recursion! { self.de =>
-                    seed.deserialize(&mut *self.de)?
-                }
-            };
-
-            self.had_comma = self.de.parser.comma()?;
-
-            Ok(res)
+        let res = if self.inside_internally_tagged_enum && !is_serde_content::<V::Value>() {
+            guard_recursion! { self.de =>
+                seed.deserialize(&mut tag::Deserializer::new(&mut *self.de))?
+            }
         } else {
-            Err(Error::ExpectedMapColon)
-        }
+            guard_recursion! { self.de =>
+                seed.deserialize(&mut *self.de)?
+            }
+        };
+
+        self.had_comma = self.de.parser.comma()?;
+
+        Ok(res)
     }
 }
 
@@ -1335,35 +1309,16 @@ impl<'de, 'a> de::VariantAccess<'de> for Enum<'a, 'de> {
     {
         let newtype_variant = self.de.last_identifier;
 
-        self.de.parser.skip_ws()?;
+        self.de.start_newtype_variant()?;
 
-        if self.de.parser.consume_char('(') {
-            self.de.parser.skip_ws()?;
+        let val = guard_recursion! { self.de =>
+            seed
+                .deserialize(&mut *self.de)
+                .map_err(|err| struct_error_name(err, newtype_variant))?
+        };
 
-            self.de.newtype_variant = self
-                .de
-                .parser
-                .exts
-                .contains(Extensions::UNWRAP_VARIANT_NEWTYPES);
-
-            let val = guard_recursion! { self.de =>
-                seed
-                    .deserialize(&mut *self.de)
-                    .map_err(|err| struct_error_name(err, newtype_variant))?
-            };
-
-            self.de.newtype_variant = false;
-
-            self.de.parser.comma()?;
-
-            if self.de.parser.consume_char(')') {
-                Ok(val)
-            } else {
-                Err(Error::ExpectedStructLikeEnd)
-            }
-        } else {
-            Err(Error::ExpectedStructLike)
-        }
+        self.de.end_newtype_variant()?;
+        Ok(val)
     }
 
     fn tuple_variant<V>(self, len: usize, visitor: V) -> Result<V::Value>
