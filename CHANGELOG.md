@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sped up parsing by skipping keyword, string literal and `inf`/`NaN` prefix checks that cannot match the first byte of the input ([#659](https://github.com/ron-rs/ron/pull/659))
 - Sped up parsing identifiers (struct field names, enum variants and struct names) by checking only the character after an identifier, instead of scanning the identifier a second time, that a raw identifier should not be suggested ([#668](https://github.com/ron-rs/ron/pull/668))
 - Sped up parsing numbers and tokens without leading whitespace, and stopped allocating for floats without underscores ([#616](https://github.com/ron-rs/ron/pull/616))
+- Sped up serialising identifiers (struct field names and enum variants) by validating them and checking if they must be raw in one pass ([#684](https://github.com/ron-rs/ron/pull/684))
 - Replaced the `unsafe` Serde type cache with a `thread_local!`, `no_std` builds now run the type probe on every call ([#680](https://github.com/ron-rs/ron/pull/680))
 
 ### Documentation
