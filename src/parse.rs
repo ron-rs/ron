@@ -845,12 +845,16 @@ impl<'a> Parser<'a> {
 
         // Create a temporary working copy
         let backup_cursor = self.cursor;
+        let backup_prev_cursor = self.prev_cursor;
 
         let result = check_struct_type_inner(self, newtype, tuple);
 
         if result.is_ok() {
-            // Revert the parser to before the struct type check
+            // Revert the parser to before the struct type check. This includes
+            // `prev_cursor`, where the span of the next error starts: for `Some(?)`,
+            // it would otherwise stay at the `)`, after the `?` where the span ends.
             self.set_cursor(backup_cursor);
+            self.prev_cursor = backup_prev_cursor;
         }
 
         result
@@ -1059,6 +1063,9 @@ impl<'a> Parser<'a> {
 
         if self.src()[num_bytes..].starts_with('f') {
             let backup_cursor = self.cursor;
+            // Reverted together with `cursor`: for `-f32`, the span of the error would
+            // otherwise start at the `f`, after the `-` where it ends
+            let backup_prev_cursor = self.prev_cursor;
             self.advance_bytes(num_bytes);
 
             #[allow(clippy::never_loop)]
@@ -1075,6 +1082,7 @@ impl<'a> Parser<'a> {
                     parsed
                 } else {
                     self.set_cursor(backup_cursor);
+                    self.prev_cursor = backup_prev_cursor;
                     return Err(Error::ExpectedFloat);
                 };
 
@@ -1084,6 +1092,7 @@ impl<'a> Parser<'a> {
             }
 
             self.set_cursor(backup_cursor);
+            self.prev_cursor = backup_prev_cursor;
         }
 
         let value = T::parse(&f, self.default_numeric_type)?;

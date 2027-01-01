@@ -1,6 +1,10 @@
 use std::num::NonZeroU32;
 
-use ron::error::{Error, Position, Span, SpannedError};
+use ron::{
+    error::{Error, Position, Span, SpannedError},
+    extensions::Extensions,
+    Options, Value,
+};
 use serde::{
     de::{Deserialize, Error as DeError, Unexpected},
     Deserializer,
@@ -150,4 +154,45 @@ fn test_error_positions() {
 
     #[cfg(feature = "internal-span-substring-test")]
     check_error_span_inclusive::<Test>(bogus_struct, expected_err, "a:");
+}
+
+#[test]
+fn test_unwrapped_newtype_error_positions() {
+    #[derive(Debug, serde::Deserialize, PartialEq)]
+    enum Newtype {
+        Wrapped(Value),
+    }
+
+    let options = Options::default().with_default_extension(Extensions::UNWRAP_VARIANT_NEWTYPES);
+    let expected_err = |col| SpannedError {
+        code: Error::UnexpectedChar('?'),
+        span: Span {
+            start: Position { line: 1, col },
+            end: Position { line: 1, col },
+        },
+    };
+
+    assert_eq!(options.from_str::<Value>("Some(?)"), Err(expected_err(6)));
+    assert_eq!(
+        options.from_str::<Value>("Some(?\r\n)"),
+        Err(expected_err(6)),
+    );
+    assert_eq!(
+        options.from_str::<Newtype>("Wrapped(?\r\n)"),
+        Err(expected_err(9)),
+    );
+}
+
+#[test]
+fn test_float_suffix_error_positions() {
+    let expected_err = Err(SpannedError {
+        code: Error::ExpectedFloat,
+        span: Span {
+            start: Position { line: 1, col: 1 },
+            end: Position { line: 1, col: 1 },
+        },
+    });
+
+    assert_eq!(ron::from_str::<f32>("-f32"), expected_err);
+    assert_eq!(ron::from_str::<f32>("-f"), expected_err);
 }
