@@ -570,6 +570,74 @@ enum MaybeFloatRange {
 }
 
 #[test]
+fn test_untyped_inclusive_range_bounds_are_preserved() {
+    let exclusive = ron::from_str::<ron::Value>("1..5").unwrap();
+    let inclusive = ron::from_str::<ron::Value>("1..=5").unwrap();
+    assert_ne!(exclusive, inclusive);
+    assert_eq!(
+        exclusive
+            .clone()
+            .into_rust::<std::ops::Range<i32>>()
+            .unwrap(),
+        1..5
+    );
+    assert_eq!(
+        inclusive
+            .clone()
+            .into_rust::<std::ops::RangeInclusive<i32>>()
+            .unwrap(),
+        1..=5
+    );
+    // The bound kind must not be silently changed in either direction.
+    assert!(inclusive.into_rust::<std::ops::Range<i32>>().is_err());
+    assert!(exclusive
+        .into_rust::<std::ops::RangeInclusive<i32>>()
+        .is_err());
+
+    #[derive(Debug, Deserialize, PartialEq)]
+    #[serde(rename = "RangeToInclusive")]
+    struct RangeToInclusive {
+        end: i32,
+    }
+
+    let exclusive_to = ron::from_str::<ron::Value>("..5").unwrap();
+    let inclusive_to = ron::from_str::<ron::Value>("..=5").unwrap();
+    assert_ne!(exclusive_to, inclusive_to);
+    assert_eq!(
+        exclusive_to
+            .clone()
+            .into_rust::<std::ops::RangeTo<i32>>()
+            .unwrap(),
+        ..5
+    );
+    assert_eq!(
+        inclusive_to
+            .clone()
+            .into_rust::<RangeToInclusive>()
+            .unwrap(),
+        RangeToInclusive { end: 5 }
+    );
+    assert!(inclusive_to.into_rust::<std::ops::RangeTo<i32>>().is_err());
+    assert!(exclusive_to.into_rust::<RangeToInclusive>().is_err());
+
+    #[derive(Debug, Deserialize, PartialEq)]
+    #[serde(untagged)]
+    enum UntaggedRange {
+        Exclusive(std::ops::Range<i32>),
+        Inclusive(std::ops::RangeInclusive<i32>),
+    }
+
+    assert_eq!(
+        ron::from_str::<UntaggedRange>("1..5").unwrap(),
+        UntaggedRange::Exclusive(1..5)
+    );
+    // Serde buffers untagged variants through its private content type,
+    // which cannot translate the historical `last` key. This fails closed
+    // instead of silently reading `1..=5` as the exclusive variant.
+    assert!(ron::from_str::<UntaggedRange>("1..=5").is_err());
+}
+
+#[test]
 fn test_untyped_range_inf_nan_end_bound() {
     // `inf` and `NaN` start with a letter, so they were not recognised as
     // the end bound of an untyped range, and e.g. `0.0..inf` was read as
@@ -581,10 +649,10 @@ fn test_untyped_range_inf_nan_end_bound() {
         ("1..NaN", "(start: 1, end: NaN)"),
         ("0.0..inff64", "(start: 0.0, end: inff64)"),
         ("0.0..NaNf32", "(start: 0.0, end: NaNf32)"),
-        ("inf..=inf", "(start: inf, end: inf)"),
+        ("inf..=inf", "(start: inf, last: inf)"),
         ("..inf", "(end: inf)"),
         ("..NaN", "(end: NaN)"),
-        ("..=inff64", "(end: inff64)"),
+        ("..=inff64", "(last: inff64)"),
         ("..b'z'", "(end: b'z')"),
     ] {
         assert_eq!(

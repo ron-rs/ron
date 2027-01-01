@@ -59,6 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
+- Fixed untyped inclusive ranges (e.g. `1..=5` and `..=5`) collapsing into exclusive ranges when read as `Value`, by using the historical `last` key for the inclusive bound and translating it back in `Value::into_rust` ([#678](https://github.com/ron-rs/ron/pull/678))
+
 - Fixed deserializing compact ranges with newtype bounds when `unwrap_newtypes` is enabled ([#627](https://github.com/ron-rs/ron/pull/627))
 - Fixed round-tripping of compact ranges whose start bound is `inf` or `NaN` ([#605](https://github.com/ron-rs/ron/pull/605))
 - Fixed enforcement of `recursion_limit` for nested enum variants deserialised through `serde`'s `Content` (e.g. untagged enums) ([#632](https://github.com/ron-rs/ron/pull/632))
