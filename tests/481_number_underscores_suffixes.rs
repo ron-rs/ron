@@ -646,9 +646,8 @@ fn invalid_float() {
         ron::from_str::<f32>("1ee3f32").unwrap_err(),
         ron::error::SpannedError {
             code: ron::Error::ExpectedFloat,
-            // ? Start before end ?
             span: ron::error::Span {
-                start: ron::error::Position { line: 1, col: 5 },
+                start: ron::error::Position { line: 1, col: 1 },
                 end: ron::error::Position { line: 1, col: 1 },
             }
         }
@@ -657,9 +656,8 @@ fn invalid_float() {
         ron::from_str::<f64>("1ee3f64").unwrap_err(),
         ron::error::SpannedError {
             code: ron::Error::ExpectedFloat,
-            // ? Start before end ?
             span: ron::error::Span {
-                start: ron::error::Position { line: 1, col: 5 },
+                start: ron::error::Position { line: 1, col: 1 },
                 end: ron::error::Position { line: 1, col: 1 },
             }
         }
