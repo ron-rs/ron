@@ -259,6 +259,41 @@ impl<'a> Parser<'a> {
         Ok(false)
     }
 
+    /// Check for a `None`, which may be nested inside `Some(..)`s, that is
+    /// followed by another element, e.g. `None, 1` or `Some(None), 1`. Does not
+    /// change state unless it fails.
+    pub fn check_none_before_element(&mut self) -> Result<bool> {
+        let backup_cursor = self.cursor;
+        let backup_prev_cursor = self.prev_cursor;
+
+        let mut some_depth = 0_usize;
+        while self.consume_ident("Some") {
+            self.skip_ws()?;
+            if !self.consume_char('(') {
+                self.set_cursor(backup_cursor);
+                self.prev_cursor = backup_prev_cursor;
+
+                return Ok(false);
+            }
+            self.skip_ws()?;
+            some_depth += 1;
+        }
+
+        let mut is_none = self.consume_ident("None");
+        while is_none && some_depth > 0 {
+            self.comma()?;
+            is_none = self.consume_char(')');
+            some_depth -= 1;
+        }
+
+        let before_element = is_none && self.comma()? && !self.check_char(')');
+
+        self.set_cursor(backup_cursor);
+        self.prev_cursor = backup_prev_cursor;
+
+        Ok(before_element)
+    }
+
     fn consume_all(&mut self, all: &[&str]) -> Result<bool> {
         all.iter()
             .map(|elem| {

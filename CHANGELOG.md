@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed deserialising a `RawValue` from a `Value`, e.g. with `ron::de::from_value`, so that the `RawValue` now contains the RON that the `Value` would serialize to ([#675](https://github.com/ron-rs/ron/pull/675))
 - Fixed nested `RawValue`s keeping the whitespace after a bare identifier, e.g. a unit variant, and the directional marks U+200E and U+200F around a value ([#683](https://github.com/ron-rs/ron/pull/683))
 - Fixed reversed error spans when deserialising malformed unwrapped newtype contents (e.g. `Some(?)` with `unwrap_variant_newtypes`) or malformed floats with a type suffix (e.g. `-f32`) ([#688](https://github.com/ron-rs/ron/pull/688))
+- Fixed round-tripping an optional tuple inside a newtype variant when both `implicit_some` and `unwrap_variant_newtypes` are enabled and the tuple starts with an option, e.g. `A(Some((None, Some(5))))` was written as `A(None,5)` but failed to deserialise, and `A(Some((None,)))` was read back as `A(None)` ([#682](https://github.com/ron-rs/ron/pull/682))
 
 ### Changes
 

@@ -607,6 +607,16 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
     where
         V: Visitor<'de>,
     {
+        // With an implicit `Some` around an unwrapped tuple, a leading `None`
+        // that is followed by another element, e.g. in `A(None, 1)`, is not the
+        // option itself but the first element of the tuple
+        if self.newtype_variant
+            && self.parser.exts.contains(Extensions::IMPLICIT_SOME)
+            && self.parser.check_none_before_element()?
+        {
+            return guard_recursion! { self => visitor.visit_some(&mut *self) };
+        }
+
         if self.parser.consume_ident("None") {
             visitor.visit_none()
         } else if self.parser.consume_ident("Some") {
