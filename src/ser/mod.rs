@@ -411,27 +411,37 @@ impl PrettyConfig {
         self.compact_ranges = compact_ranges;
         self
     }
-    /// Configures whether structs or struct variants with named fields should
-    /// be printed using braced syntax (`true`) or parenthesised syntax
-    /// (`false`).
+
+    /// Configures whether structs and struct variants with named fields should
+    /// be printed using braced syntax (`true`), like in Rust, or parenthesised
+    /// syntax (`false`).
     ///
-    /// When `false`, the struct `Person { age: 42 }` will serialize to
+    /// When `false`, `Person { age: 42 }` will serialize to
     /// ```ignore
-    /// Person(age: 42)
+    /// Person(
+    ///     age: 42,
+    /// )
     /// # ;
     /// ```
-    /// if printing struct names is turned on, or
+    /// if [`struct_names`](Self::struct_names) is enabled, or to
     /// ```ignore
-    /// (age: 42)
+    /// (
+    ///     age: 42,
+    /// )
     /// # ;
     /// ```
-    /// if struct names are turned off.
+    /// otherwise.
     ///
-    /// When `true`, the struct `Person { age: 42 }` will serialize to
+    /// When `true`, `Person { age: 42 }` will instead serialize to
     /// ```ignore
-    /// Person {age: 42}
+    /// Person {
+    ///     age: 42,
+    /// }
     /// # ;
     /// ```
+    /// Braced structs always include their name, even if
+    /// [`struct_names`](Self::struct_names) is disabled, since they could
+    /// otherwise not be told apart from maps.
     ///
     /// Default: `false`
     #[must_use]
@@ -596,6 +606,29 @@ impl<W: fmt::Write> Serializer<W> {
         self.pretty
             .as_ref()
             .map_or(false, |(ref config, _)| config.braced_structs)
+    }
+
+    /// Writes everything before the first field of the struct `name` and
+    /// returns the closing bracket, if any, that must follow the last one.
+    fn start_struct(&mut self, name: &'static str, newtype_variant: bool) -> Result<Option<char>> {
+        if self.braced_structs() {
+            self.write_identifier(name)?;
+            self.output.write_str(" {")?;
+            return Ok(Some('}'));
+        }
+
+        if self.struct_names() && !newtype_variant {
+            self.write_identifier(name)?;
+        } else {
+            self.validate_identifier(name)?;
+        }
+
+        if newtype_variant {
+            return Ok(None);
+        }
+
+        self.output.write_char('(')?;
+        Ok(Some(')'))
     }
 
     fn extensions(&self) -> Extensions {
@@ -1233,22 +1266,7 @@ impl<'a, W: fmt::Write> ser::Serializer for &'a mut Serializer<W> {
         self.newtype_variant = false;
         self.implicit_some_depth = 0;
 
-        let closing = if self.braced_structs() {
-            self.write_identifier(name)?;
-            self.output.write_str(" {")?;
-            Some('}')
-        } else if old_newtype_variant {
-            self.validate_identifier(name)?;
-            None
-        } else {
-            if self.struct_names() {
-                self.write_identifier(name)?;
-            } else {
-                self.validate_identifier(name)?;
-            }
-            self.output.write_char('(')?;
-            Some(')')
-        };
+        let closing = self.start_struct(name, old_newtype_variant)?;
 
         if !self.compact_structs() {
             self.is_empty = Some(len == 0);
@@ -1322,7 +1340,7 @@ impl<'a, W: fmt::Write> Compound<'a, W> {
         Compound {
             ser,
             state: State::First,
-            closing: Some(')'),
+            closing: None,
             sequence_index: 0,
             range: Some(RangeCompound::new(name, newtype_variant, kind)),
         }
@@ -1674,14 +1692,7 @@ impl<'a, W: fmt::Write> ser::SerializeStruct for Compound<'a, W> {
                 }
 
                 // Write the struct opening as `serialize_struct` would have
-                if range.newtype_variant {
-                    self.closing = None;
-                } else {
-                    if self.ser.struct_names() {
-                        self.ser.write_identifier(range.name)?;
-                    }
-                    self.ser.output.write_char('(')?;
-                }
+                self.closing = self.ser.start_struct(range.name, range.newtype_variant)?;
                 if !self.ser.compact_structs() {
                     self.ser.is_empty = Some(false);
                     self.ser.start_indent()?;
@@ -1800,7 +1811,7 @@ impl<'a, W: fmt::Write> ser::SerializeStruct for Compound<'a, W> {
                 }
                 return Ok(());
             }
-            // fallback: close the struct normally (end_indent + ')' handled below)
+            // fallback: close the struct normally (end_indent + closing bracket handled below)
         }
 
         if let State::Rest = self.state {

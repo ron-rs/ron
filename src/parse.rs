@@ -760,20 +760,13 @@ impl<'a> Parser<'a> {
         &mut self,
         newtype: NewtypeMode,
         tuple: TupleMode,
-        has_name: bool,
     ) -> Result<StructType> {
         fn check_struct_type_inner(
             parser: &mut Parser,
             newtype: NewtypeMode,
             tuple: TupleMode,
-            has_name: bool,
         ) -> Result<StructType> {
-            let open_brace = parser.check_char('{');
-
-            if matches!(newtype, NewtypeMode::NoParensMeanUnit)
-                && !parser.consume_char('(')
-                && !(has_name && parser.consume_char('{'))
-            {
+            if matches!(newtype, NewtypeMode::NoParensMeanUnit) && !parser.consume_char('(') {
                 return Ok(StructType::Unit);
             }
 
@@ -786,31 +779,12 @@ impl<'a> Parser<'a> {
                 return Ok(StructType::EmptyTuple);
             }
 
-            // Check for `Ident {}` which is a braced struct
-            if matches!(newtype, NewtypeMode::NoParensMeanUnit)
-                && has_name
-                && open_brace
-                && parser.check_char('}')
-            {
-                return Ok(StructType::BracedNamed);
-            }
-
             if parser.skip_identifier().is_some() {
                 parser.skip_ws()?;
 
                 match parser.peek_char() {
                     // Definitely a struct with named fields
-                    Some(':') => {
-                        return if has_name && open_brace {
-                            Ok(StructType::BracedNamed)
-                        } else {
-                            Ok(StructType::Named)
-                        }
-                    }
-                    // Definitely a braced struct inside a newtype
-                    Some('{') if matches!(newtype, NewtypeMode::InsideNewtype) => {
-                        return Ok(StructType::BracedNamed)
-                    }
+                    Some(':') => return Ok(StructType::Named),
                     // Definitely a tuple-like struct with fields
                     Some(',') => {
                         parser.skip_next_char();
@@ -894,7 +868,7 @@ impl<'a> Parser<'a> {
         let backup_cursor = self.cursor;
         let backup_prev_cursor = self.prev_cursor;
 
-        let result = check_struct_type_inner(self, newtype, tuple, has_name);
+        let result = check_struct_type_inner(self, newtype, tuple);
 
         if result.is_ok() {
             // Revert the parser to before the struct type check. This includes
@@ -905,6 +879,23 @@ impl<'a> Parser<'a> {
         }
 
         result
+    }
+
+    /// Check for an identifier that is followed by an opening brace, e.g.
+    /// `Person { age: 42 }`. Does not change state unless it fails.
+    pub fn check_braced_struct(&mut self) -> Result<bool> {
+        let backup_cursor = self.cursor;
+        let backup_prev_cursor = self.prev_cursor;
+
+        let braced = self.skip_identifier().is_some() && {
+            self.skip_ws()?;
+            self.check_char('{')
+        };
+
+        self.set_cursor(backup_cursor);
+        self.prev_cursor = backup_prev_cursor;
+
+        Ok(braced)
     }
 
     /// Only returns true if the char after `ident` cannot belong
@@ -1199,28 +1190,6 @@ impl<'a> Parser<'a> {
         }
 
         None
-    }
-
-    pub fn check_braced_identifier(&mut self) -> Result<Option<&'a str>> {
-        // Create a temporary working copy
-        let backup_cursor = self.cursor;
-
-        let ident = if let Some(ident) = self.skip_identifier() {
-            self.skip_ws()?;
-
-            if self.peek_char() == Some('{') {
-                Some(ident)
-            } else {
-                None
-            }
-        } else {
-            None
-        };
-
-        // Revert the parser to before the peek
-        self.set_cursor(backup_cursor);
-
-        Ok(ident)
     }
 
     pub fn identifier(&mut self) -> Result<&'a str> {
@@ -2038,7 +2007,6 @@ pub enum StructType {
     NewtypeTuple,
     NonNewtypeTuple,
     Named,
-    BracedNamed,
     Unit,
 }
 
