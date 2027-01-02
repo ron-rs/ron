@@ -144,3 +144,49 @@ fn test_dec() {
         })
     );
 }
+
+#[test]
+fn test_untyped_huge_integer_does_not_overflow_to_infinity() {
+    // An out-of-range integer literal is read as a float while it stays
+    // finite, e.g. the decimal expansion of `f64::MAX`.
+    assert_eq!(
+        from_str::<ron::Value>(&format!("{}", f64::MAX)),
+        Ok(ron::Value::Number(f64::MAX.into()))
+    );
+    assert_eq!(
+        from_str::<ron::Value>(&format!("{}", f64::MIN)),
+        Ok(ron::Value::Number(f64::MIN.into()))
+    );
+
+    // But a very long integer literal must not silently overflow to
+    // infinity, in a list or as a range bound either.
+    let huge = format!("1{}", "0".repeat(400));
+    for input in [
+        huge.clone(),
+        format!("-{huge}"),
+        format!("+{huge}"),
+        format!("[{huge}]"),
+        format!("{huge}..{huge}"),
+        format!("1{}", "_000".repeat(134)),
+    ] {
+        assert_eq!(
+            from_str::<ron::Value>(&input).map_err(|err| err.code),
+            Err(Error::IntegerOutOfBounds),
+            "{input}"
+        );
+    }
+
+    // Explicit infinity and float notation are unchanged, as are
+    // signed `inf`/`NaN` literals.
+    for input in ["inf", "-inf", "+inf", "1e999", "-1e999"] {
+        assert!(matches!(
+            from_str::<ron::Value>(input),
+            Ok(ron::Value::Number(_))
+        ));
+    }
+    assert!(matches!(
+        from_str::<ron::Value>("-NaN"),
+        Ok(ron::Value::Number(_))
+    ));
+    assert_eq!(from_str::<f64>(&huge), Ok(f64::INFINITY));
+}

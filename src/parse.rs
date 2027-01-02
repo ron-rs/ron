@@ -622,10 +622,26 @@ impl<'a> Parser<'a> {
 
         self.set_cursor(backup_cursor);
 
-        // Fall-back to parse an out-of-range integer as a float
+        // Fall-back to parse an out-of-range integer as a float, but only
+        //  while it stays finite: a very long integer literal must not
+        //  silently overflow to infinity, which is only written by RON
+        //  explicitly as `inf` or by the user with float notation such as
+        //  `1e999`.
+        // The fallback is also responsible for parsing signed `inf`/`NaN`
+        //  literals.
         match self.float::<ParsedFloat>() {
-            Ok(ParsedFloat::F32(v)) if self.cursor >= integer_cursor => Ok(Number::F32(v.into())),
-            Ok(ParsedFloat::F64(v)) if self.cursor >= integer_cursor => Ok(Number::F64(v.into())),
+            Ok(ParsedFloat::F32(v))
+                if (v.is_finite() || integer_err != Error::IntegerOutOfBounds)
+                    && self.cursor >= integer_cursor =>
+            {
+                Ok(Number::F32(v.into()))
+            }
+            Ok(ParsedFloat::F64(v))
+                if (v.is_finite() || integer_err != Error::IntegerOutOfBounds)
+                    && self.cursor >= integer_cursor =>
+            {
+                Ok(Number::F64(v.into()))
+            }
             _ => {
                 // Return the more precise integer error
                 self.set_cursor(integer_cursor);
