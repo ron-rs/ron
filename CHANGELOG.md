@@ -30,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- Replaced whole-box transmutes in `RawValue` conversions with explicit ownership transfers that preserve the original allocation.
+- Replaced transmutes in `RawValue` conversions with explicit ownership transfers that preserve the original allocation and provenance ([#686](https://github.com/ron-rs/ron/pull/686))
 - Sped up serialising escaped strings by writing runs of printable ASCII in one go instead of escaping each character separately ([#657](https://github.com/ron-rs/ron/pull/657))
 - Sped up parsing by skipping keyword, string literal and `inf`/`NaN` prefix checks that cannot match the first byte of the input ([#659](https://github.com/ron-rs/ron/pull/659))
 - Sped up parsing identifiers (struct field names, enum variants and struct names) by checking only the character after an identifier, instead of scanning the identifier a second time, that a raw identifier should not be suggested ([#668](https://github.com/ron-rs/ron/pull/668))

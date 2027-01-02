@@ -25,23 +25,26 @@ pub struct RawValue {
 impl RawValue {
     #[allow(unsafe_code)]
     fn from_borrowed_str(ron: &str) -> &Self {
-        // SAFETY: RawValue is transparent over str. The cast preserves the
-        // byte length, and the returned reference borrows the input.
+        // SAFETY: RawValue is a transparent newtype around str. The cast preserves the
+        // byte length, and the returned reference borrows the input. The input is
+        // assumed to be valid RON.
         unsafe { &*(ron as *const str as *const RawValue) }
     }
 
     #[allow(unsafe_code)]
     fn from_boxed_str(ron: Box<str>) -> Box<Self> {
         let ptr = Box::into_raw(ron);
-        // SAFETY: RawValue is transparent over str, so the layout and byte
-        // length are unchanged. Rebuild the sole owner of the allocation.
+        // SAFETY: RawValue is a transparent newtype around str, so the layout
+        // is unchanged. Exclusive ownership of the allocation is moved. The input
+        // is assumed be valid RON.
         unsafe { Box::from_raw(ptr as *mut RawValue) }
     }
 
     #[allow(unsafe_code)]
     fn into_boxed_str(raw_value: Box<Self>) -> Box<str> {
         let ptr = Box::into_raw(raw_value);
-        // SAFETY: The sole field is a str with the same layout and byte
+        // SAFETY: RawValue is a transparent newtype around str, so the layout
+        // is unchanged. Exclusive ownership of the allocation is moved.
         // length. The pointer from into_raw is consumed exactly once.
         unsafe { Box::from_raw(ptr as *mut str) }
     }
