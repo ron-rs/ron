@@ -881,6 +881,23 @@ impl<'a> Parser<'a> {
         result
     }
 
+    /// Check for an identifier that is followed by an opening brace, e.g.
+    /// `Person { age: 42 }`. Does not change state unless it fails.
+    pub fn check_braced_struct(&mut self) -> Result<bool> {
+        let backup_cursor = self.cursor;
+        let backup_prev_cursor = self.prev_cursor;
+
+        let braced = self.skip_identifier().is_some() && {
+            self.skip_ws()?;
+            self.check_char('{')
+        };
+
+        self.set_cursor(backup_cursor);
+        self.prev_cursor = backup_prev_cursor;
+
+        Ok(braced)
+    }
+
     /// Only returns true if the char after `ident` cannot belong
     /// to an identifier.
     pub fn consume_ident(&mut self, ident: &str) -> bool {

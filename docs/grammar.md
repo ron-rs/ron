@@ -217,9 +217,13 @@ tuple = "(", ws, [value, { comma, value }, [comma]], ws, ")";
 struct = unit_struct | tuple_struct | named_struct;
 unit_struct = ident | ("(", ws, ")");
 tuple_struct = [ident], ws, tuple;
-named_struct = [ident], ws, "(", ws, [named_field, { comma, named_field }, [comma]], ws, ")";
+named_struct = ([ident], ws, "(", ws, [named_fields], ws, ")") | (ident, ws, "{", ws, [named_fields], ws, "}");
+named_fields = named_field, { comma, named_field }, [comma];
 named_field = ident, ws, ":", ws, value;
 ```
+
+> Note: A named struct can only be written with braces, e.g. `Person { age: 42 }`,
+  if its name is present, since `{ age: 42 }` is a map.
 
 ## Enum
 
@@ -227,7 +231,7 @@ named_field = ident, ws, ":", ws, value;
 enum_variant = enum_variant_unit | enum_variant_tuple | enum_variant_named;
 enum_variant_unit = ident;
 enum_variant_tuple = ident, ws, tuple;
-enum_variant_named = ident, ws, "(", ws, [named_field, { comma, named_field }, [comma]], ws, ")";
+enum_variant_named = ident, ws, (("(", ws, [named_fields], ws, ")") | ("{", ws, [named_fields], ws, "}"));
 ```
 
 ## Identifier

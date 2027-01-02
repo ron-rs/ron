@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added `Options::default_numeric_type` to choose which numeric type a number literal without a type suffix deserializes to ([#673](https://github.com/ron-rs/ron/pull/673))
 - Allowed `RawValue::from_rust` to take unsized values such as strings and slices, like `ron::to_string` ([#687](https://github.com/ron-rs/ron/pull/687))
+- Added `PrettyConfig::braced_structs` to serialise structs and struct variants with named fields like in Rust, e.g. `Person { age: 42 }` instead of `Person(age: 42)` ([#691](https://github.com/ron-rs/ron/pull/691))
+
+### Format Changes
+
+- Allowed named structs and struct variants to be written with braces when their name is present, e.g. `Person { age: 42 }`, so that most `#[derive(Debug)]` output can be deserialised ([#691](https://github.com/ron-rs/ron/pull/691))
 
 ### Bug Fixes
 

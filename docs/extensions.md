@@ -133,7 +133,7 @@ With the `unwrap_variant_newtypes` extension, the first structural layer inside 
 )
 ```
 
-Note that when the `unwrap_variant_newtypes` extension is enabled, the first layer inside a newtype variant will **always** be unwrapped, i.e. it is no longer possible to write `A(Inner(a: 4, b: true))` or `A((a: 4, b: true))`.
+Note that when the `unwrap_variant_newtypes` extension is enabled, the first layer inside a newtype variant will **always** be unwrapped, i.e. it is no longer possible to write `A(Inner(a: 4, b: true))` or `A((a: 4, b: true))`. A struct with braces is the exception and keeps its name, i.e. `A(Inner { a: 4, b: true })`.
 
 # explicit_struct_names
 During serialization, this extension emits struct names. For instance, this would be emitted:

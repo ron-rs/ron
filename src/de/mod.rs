@@ -199,7 +199,10 @@ impl<'de> Deserializer<'de> {
         let old_serde_content_newtype = self.serde_content_newtype;
         self.serde_content_newtype = false;
 
-        match (
+        let struct_type = if ident.is_some() && self.parser.check_char('{') {
+            // only structs with named fields can be braced
+            StructType::Named
+        } else {
             self.parser.check_struct_type(
                 NewtypeMode::NoParensMeanUnit,
                 if old_serde_content_newtype {
@@ -207,9 +210,10 @@ impl<'de> Deserializer<'de> {
                 } else {
                     TupleMode::ImpreciseTupleOrNewtype // Tuple and NewtypeOrTuple match equally
                 },
-            )?,
-            ident,
-        ) {
+            )?
+        };
+
+        match (struct_type, ident) {
             (StructType::Unit, Some(ident)) if is_serde_content => {
                 // serde's Content type needs the ident for unit variants
                 visitor.visit_str(ident)
@@ -226,7 +230,7 @@ impl<'de> Deserializer<'de> {
             }
             (StructType::Named, _) => {
                 // giving no name results in worse errors but is necessary here
-                self.handle_struct_after_name("", visitor)
+                self.handle_struct_after_name(ident.is_some(), "", visitor)
             }
             (StructType::NewtypeTuple, _) if old_serde_content_newtype => {
                 // deserialize a newtype struct or variant
@@ -295,47 +299,60 @@ impl<'de> Deserializer<'de> {
     /// [`deserialize_struct`][serde::Deserializer::deserialize_struct],
     /// [`struct_variant`][serde::de::VariantAccess::struct_variant], and
     /// [`handle_any_struct`][Self::handle_any_struct]. Handles
-    /// deserialising the enclosing parentheses and everything in between.
+    /// deserialising the enclosing parentheses, or braces if the struct
+    /// name was present, and everything in between.
     ///
     /// This method assumes there is no struct name identifier left.
     fn handle_struct_after_name<V>(
         &mut self,
+        struct_name_was_present: bool,
         name_for_pretty_errors_only: &'static str,
         visitor: V,
     ) -> Result<V::Value>
     where
         V: Visitor<'de>,
     {
-        if self.newtype_variant || self.parser.consume_char('(') {
-            let old_newtype_variant = self.newtype_variant;
-            self.newtype_variant = false;
+        let old_newtype_variant = self.newtype_variant;
+        self.newtype_variant = false;
 
-            let value = guard_recursion! { self =>
-                visitor
-                    .visit_map(CommaSeparated::new(Terminator::Struct, self))
-                    .map_err(|err| {
-                        struct_error_name(
-                            err,
-                            if !old_newtype_variant && !name_for_pretty_errors_only.is_empty() {
-                                Some(name_for_pretty_errors_only)
-                            } else {
-                                None
-                            },
-                        )
-                    })?
-            };
+        let terminator = if old_newtype_variant || self.parser.consume_char('(') {
+            Terminator::Struct
+        } else if struct_name_was_present && self.parser.consume_char('{') {
+            Terminator::BracedStruct
+        } else if name_for_pretty_errors_only.is_empty() {
+            return Err(Error::ExpectedStructLike);
+        } else {
+            return Err(Error::ExpectedNamedStructLike(name_for_pretty_errors_only));
+        };
+        let braced = matches!(terminator, Terminator::BracedStruct);
 
-            self.parser.skip_ws()?;
+        let value = guard_recursion! { self =>
+            visitor
+                .visit_map(CommaSeparated::new(terminator, self))
+                .map_err(|err| {
+                    struct_error_name(
+                        err,
+                        if !old_newtype_variant && !name_for_pretty_errors_only.is_empty() {
+                            Some(name_for_pretty_errors_only)
+                        } else {
+                            None
+                        },
+                    )
+                })?
+        };
 
-            if old_newtype_variant || self.parser.consume_char(')') {
+        self.parser.skip_ws()?;
+
+        if braced {
+            if self.parser.consume_char('}') {
                 Ok(value)
             } else {
-                Err(Error::ExpectedStructLikeEnd)
+                Err(Error::ExpectedMapEnd)
             }
-        } else if name_for_pretty_errors_only.is_empty() {
-            Err(Error::ExpectedStructLike)
+        } else if old_newtype_variant || self.parser.consume_char(')') {
+            Ok(value)
         } else {
-            Err(Error::ExpectedNamedStructLike(name_for_pretty_errors_only))
+            Err(Error::ExpectedStructLikeEnd)
         }
     }
 }
@@ -361,7 +378,7 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
                 StructType::Named => {
                     // newtype variant wraps a named struct
                     // giving no name results in worse errors but is necessary here
-                    return self.handle_struct_after_name("", visitor);
+                    return self.handle_struct_after_name(false, "", visitor);
                 }
                 StructType::EmptyTuple | StructType::NonNewtypeTuple => {
                     // newtype variant wraps a tuple (struct)
@@ -951,13 +968,17 @@ impl<'de, 'a> de::Deserializer<'de> for &'a mut Deserializer<'de> {
             ));
         }
 
-        if !self.newtype_variant {
-            self.parser.consume_struct_name(name)?;
+        if self.newtype_variant && self.parser.check_braced_struct()? {
+            // a braced struct keeps its name and braces inside a newtype variant
+            self.newtype_variant = false;
         }
+
+        let struct_name_was_present =
+            !self.newtype_variant && self.parser.consume_struct_name(name)?;
 
         self.parser.skip_ws()?;
 
-        self.handle_struct_after_name(name, visitor)
+        self.handle_struct_after_name(struct_name_was_present, name, visitor)
     }
 
     fn deserialize_enum<V>(
@@ -1010,13 +1031,14 @@ enum Terminator {
     MapAsStruct,
     Tuple,
     Struct,
+    BracedStruct,
     Seq,
 }
 
 impl Terminator {
     fn as_char(&self) -> char {
         match self {
-            Terminator::Map | Terminator::MapAsStruct => '}',
+            Terminator::Map | Terminator::MapAsStruct | Terminator::BracedStruct => '}',
             Terminator::Tuple | Terminator::Struct => ')',
             Terminator::Seq => ']',
         }
@@ -1265,7 +1287,7 @@ impl<'de, 'a> de::MapAccess<'de> for CommaSeparated<'a, 'de> {
             self.inside_internally_tagged_enum = is_serde_tag_or_content::<K::Value>();
 
             match self.terminator {
-                Terminator::Struct => guard_recursion! { self.de =>
+                Terminator::Struct | Terminator::BracedStruct => guard_recursion! { self.de =>
                     seed.deserialize(&mut id::Deserializer::new(&mut *self.de, false)).map(Some)
                 },
                 Terminator::MapAsStruct => guard_recursion! { self.de =>
@@ -1394,7 +1416,7 @@ impl<'de, 'a> de::VariantAccess<'de> for Enum<'a, 'de> {
         self.de.parser.skip_ws()?;
 
         self.de
-            .handle_struct_after_name("", visitor)
+            .handle_struct_after_name(true, "", visitor)
             .map_err(|err| struct_error_name(err, struct_variant))
     }
 }
