@@ -430,6 +430,7 @@ impl<'a> Parser<'a> {
 
         if self.src()[num_bytes..].starts_with(['i', 'u']) {
             let int_cursor = self.cursor;
+            let int_prev_cursor = self.prev_cursor;
             self.advance_bytes(num_bytes);
 
             #[allow(clippy::never_loop)]
@@ -523,12 +524,16 @@ impl<'a> Parser<'a> {
                     }
                 };
 
-                if !matches!(
-                    &res,
-                    Err(Error::UnderscoreAtBeginning | Error::InvalidIntegerDigit { .. })
-                ) {
+                match &res {
+                    // The cursor is still at the underscore, so also revert `prev_cursor`:
+                    // for `_1u8`, the span of the error would otherwise start at the `u`,
+                    // after the `_` where it ends
+                    Err(Error::UnderscoreAtBeginning) => self.prev_cursor = int_prev_cursor,
+                    Err(Error::InvalidIntegerDigit { .. }) => (),
                     // Advance past the number suffix
-                    self.skip_identifier();
+                    _ => {
+                        self.skip_identifier();
+                    }
                 }
 
                 let integer_ron = &src_backup[..src_backup.len() - suffix_bytes.len()];

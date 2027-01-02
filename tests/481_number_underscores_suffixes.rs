@@ -20,9 +20,8 @@ fn de_integer_underscores() {
         ron::from_str::<u8>("_0b1_u8"),
         Err(ron::error::SpannedError {
             code: ron::Error::UnderscoreAtBeginning,
-            // ? Start before end ?
             span: ron::error::Span {
-                start: ron::error::Position { line: 1, col: 6 },
+                start: ron::error::Position { line: 1, col: 1 },
                 end: ron::error::Position { line: 1, col: 1 },
             }
         })

@@ -29,11 +29,8 @@ fn base_8() {
         Err(ron::error::SpannedError {
             code: ron::error::Error::UnderscoreAtBeginning,
             span: ron::error::Span {
-                start: ron::error::Position { line: 1, col: 7 },
-                end: ron::error::Position {
-                    line: 1,
-                    col: 3, // FIXME
-                }
+                start: ron::error::Position { line: 1, col: 1 },
+                end: ron::error::Position { line: 1, col: 3 },
             }
         })
     );
