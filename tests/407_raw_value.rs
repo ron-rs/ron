@@ -13,6 +13,21 @@ struct WithRawValue {
 }
 
 #[test]
+fn boxed_raw_value_preserves_allocation_and_utf8_length() {
+    let text = " /* café */ [\"水\", \"🦀\"] ";
+    let input = Box::<str>::from(text);
+    let ptr = input.as_ptr();
+
+    let raw = RawValue::from_boxed_ron(input).unwrap();
+    assert_eq!(raw.get_ron(), text);
+    assert_eq!(raw.get_ron().as_ptr(), ptr);
+
+    let output: Box<str> = raw.into();
+    assert_eq!(output.as_ptr(), ptr);
+    assert_eq!(&*output, text);
+}
+
+#[test]
 fn test_raw_value_simple() {
     let raw: &RawValue = from_str("true").unwrap();
     assert_eq!(raw.get_ron(), "true");

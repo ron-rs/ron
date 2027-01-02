@@ -22,21 +22,31 @@ pub struct RawValue {
     ron: str,
 }
 
-#[allow(unsafe_code)]
 impl RawValue {
+    #[allow(unsafe_code)]
     fn from_borrowed_str(ron: &str) -> &Self {
-        // Safety: RawValue is a transparent newtype around str
+        // SAFETY: RawValue is a transparent newtype around str. The cast preserves the
+        // byte length, and the returned reference borrows the input. The input is
+        // assumed to be valid RON.
         unsafe { &*(ron as *const str as *const RawValue) }
     }
 
+    #[allow(unsafe_code)]
     fn from_boxed_str(ron: Box<str>) -> Box<Self> {
-        // Safety: RawValue is a transparent newtype around str
-        unsafe { core::mem::transmute::<Box<str>, Box<RawValue>>(ron) }
+        let ptr = Box::into_raw(ron);
+        // SAFETY: RawValue is a transparent newtype around str, so the layout
+        // is unchanged. Exclusive ownership of the allocation is moved. The input
+        // is assumed be valid RON.
+        unsafe { Box::from_raw(ptr as *mut RawValue) }
     }
 
+    #[allow(unsafe_code)]
     fn into_boxed_str(raw_value: Box<Self>) -> Box<str> {
-        // Safety: RawValue is a transparent newtype around str
-        unsafe { core::mem::transmute::<Box<RawValue>, Box<str>>(raw_value) }
+        let ptr = Box::into_raw(raw_value);
+        // SAFETY: RawValue is a transparent newtype around str, so the layout
+        // is unchanged. Exclusive ownership of the allocation is moved.
+        // length. The pointer from into_raw is consumed exactly once.
+        unsafe { Box::from_raw(ptr as *mut str) }
     }
 
     #[allow(clippy::expect_used)]
