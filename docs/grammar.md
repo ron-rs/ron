@@ -10,8 +10,11 @@ If extensions are enabled, some rules will be replaced. For that, see the
 ## RON file
 
 ```ebnf
-RON = ws, [extensions], ws, value, ws;
+RON = ws, [extensions], ws, value, ws, ["//", { no_newline }];
 ```
+
+> Note: The last line comment in a file may end at the end of the file without
+  a newline.
 
 ## Whitespace and comments
 
@@ -56,7 +59,7 @@ digit_hexadecimal = digit | "A" | "a" | "B" | "b" | "C" | "c" | "D" | "d" | "E" 
 number = integer | byte | float;
 
 integer = ["+" | "-"], unsigned, [integer_suffix];
-integer_suffix = ("i", "u"), ("8", "16", "32", "64", "128");
+integer_suffix = ("i" | "u"), ("8" | "16" | "32" | "64" | "128");
 
 unsigned = unsigned_binary | unsigned_octal | unsigned_hexadecimal | unsigned_decimal;
 unsigned_binary = "0b", digit_binary, { digit_binary | "_" };
@@ -74,8 +77,10 @@ float_int = digit, { digit | "_" };
 float_std = digit, { digit | "_" }, ".", [digit, { digit | "_" }];
 float_frac = ".", digit, { digit | "_" };
 float_exp = ("e" | "E"), ["+" | "-"], { digit | "_" }, digit, { digit | "_" };
-float_suffix = "f", ("32", "64");
+float_suffix = "f", ("32" | "64");
 ```
+
+> Note: The `i128` and `u128` suffixes require the `integer128` Cargo feature.
 
 > Note: `ascii_without_apostrophe_or_backslash` refers to any ASCII character,
   i.e. any byte in range `0x00 ..= 0x7F`, except for `'` and `\`, which have
