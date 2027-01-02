@@ -196,3 +196,25 @@ fn test_float_suffix_error_positions() {
     assert_eq!(ron::from_str::<f32>("-f32"), expected_err);
     assert_eq!(ron::from_str::<f32>("-f"), expected_err);
 }
+
+#[test]
+fn test_integer_suffix_error_positions() {
+    let expected_err = |start, end| SpannedError {
+        code: Error::UnderscoreAtBeginning,
+        span: Span {
+            start: Position {
+                line: 1,
+                col: start,
+            },
+            end: Position { line: 1, col: end },
+        },
+    };
+
+    // the span is the same as without the suffix
+    assert_eq!(ron::from_str::<u8>("_1"), Err(expected_err(1, 1)));
+    assert_eq!(ron::from_str::<u8>("_1u8"), Err(expected_err(1, 1)));
+    assert_eq!(ron::from_str::<i32>("-0x_1"), Err(expected_err(2, 4)));
+    assert_eq!(ron::from_str::<i32>("-0x_1i32"), Err(expected_err(2, 4)));
+    assert_eq!(ron::from_str::<Vec<u8>>("[_1]"), Err(expected_err(2, 2)));
+    assert_eq!(ron::from_str::<Vec<u8>>("[_1u8]"), Err(expected_err(2, 2)));
+}
