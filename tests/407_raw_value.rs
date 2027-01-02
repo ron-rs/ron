@@ -639,3 +639,18 @@ fn test_raw_value_from_value_exceeding_recursion_limit() {
         Error::ExceededRecursionLimit
     );
 }
+
+#[test]
+fn test_raw_value_from_unsized_rust() {
+    for value in ["", "hello", "hello \"world\"", "café"] {
+        let raw = RawValue::from_rust(value).unwrap();
+        assert_eq!(raw.get_ron(), to_string(value).unwrap());
+        assert_eq!(raw.into_rust::<String>().unwrap(), value);
+    }
+
+    for value in [&[][..], &[1u32][..], &[1u32, 2, 3][..]] {
+        let raw = RawValue::from_rust(value).unwrap();
+        assert_eq!(raw.get_ron(), to_string(value).unwrap());
+        assert_eq!(raw.into_rust::<Vec<u32>>().unwrap(), value);
+    }
+}
